@@ -1,0 +1,10 @@
+Swift-GraphViz
+Copyright 2026 Thor Fuchs
+
+This product links graphviz-pure 1.2.0, a Rust port of Graphviz 16.1.0.
+Graphviz is Copyright (c) AT&T Corp. and the Graphviz authors; graphviz-pure
+is distributed under the Eclipse Public License 2.0, with parts derived from
+CORE-MATH and expat under the MIT License. The unmodified source archives of
+the graphviz-pure crates are in Licenses/Source/graphviz-pure. Every crate the
+bridge links and its license texts are listed in THIRD-PARTY.md and
+Licenses/Rust/.

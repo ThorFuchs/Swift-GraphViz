@@ -1,0 +1,12 @@
+_gvz_render
+_gvz_result_free
+_gvz_result_message
+_gvz_result_message_length
+_gvz_result_position
+_gvz_result_size
+_gvz_result_status
+_gvz_result_svg
+_gvz_result_svg_length
+_gvz_result_warnings
+_gvz_result_warnings_length
+_gvz_version

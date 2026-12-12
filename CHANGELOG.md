@@ -1,0 +1,14 @@
+# Changelog
+
+## Unreleased (0.1.0)
+
+- `GraphvizEngine` lays out DOT graphs with graphviz-pure 1.2.0, a Rust port of
+  Graphviz 16.1.0, with all eight layout engines, and returns a standalone,
+  deterministic SVG with its size and Graphviz's warnings.
+- Links, images, files and style sheets are rejected before layout, font names
+  are checked, Graphviz's server switch keeps files closed, and the SVG is
+  checked to contain only drawing elements.
+- Limits on source length, nodes, edges, layout iterations and drawing size.
+- Errors carry 1-based lines and UTF-16 columns.
+- The Rust bridge ships as an XCFramework prelinked to export only its C API,
+  with the license inventory and the graphviz-pure source archives inside.

@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: Apache-2.0
+import CGraphVizBridge
+import CoreGraphics
+import Foundation
+
+/// A Graphviz layout engine.
+public enum GraphvizLayout: String, Sendable, Codable, CaseIterable {
+    /// Hierarchical layouts of directed graphs.
+    case dot
+    /// Spring model layouts that minimize a global energy.
+    case neato
+    /// Force-directed layouts with clusters.
+    case fdp
+    /// Multiscale force-directed layouts of large graphs.
+    case sfdp
+    /// Radial layouts around a root node.
+    case twopi
+    /// Circular layouts.
+    case circo
+    /// Nested-box layouts of clustered graphs.
+    case osage
+    /// Squarified treemaps of clustered graphs.
+    case patchwork
+
+    /// The engine's number in the bridge's C interface.
+    var bridgeValue: UInt32 {
+        UInt32(Self.allCases.firstIndex(of: self)! + 1)
+    }
+}
+
+/// Options that control how ``GraphvizEngine`` lays out a graph.
+public struct GraphvizOptions: Hashable, Sendable, Codable {
+    /// The layout engine. A `layout` attribute in the graph takes precedence, as in Graphviz.
+    public var layout: GraphvizLayout
+    /// The largest number of nodes a graph may have.
+    public var maximumNodes: Int
+    /// The largest number of edges a graph may have.
+    public var maximumEdges: Int
+
+    /// The largest width or height of a drawing, in points.
+    public static let maximumDimension: Double = 16_384
+
+    /// Creates options.
+    /// - Parameters:
+    ///   - layout: The layout engine, unless the graph sets `layout`.
+    ///   - maximumNodes: The largest number of nodes a graph may have.
+    ///   - maximumEdges: The largest number of edges a graph may have.
+    public init(layout: GraphvizLayout = .dot, maximumNodes: Int = 5_000, maximumEdges: Int = 10_000) {
+        self.layout = layout
+        self.maximumNodes = maximumNodes
+        self.maximumEdges = maximumEdges
+    }
+}
+
+/// A graph drawn as SVG, with its size and Graphviz's warnings.
+public struct GraphvizSVG: Hashable, Sendable {
+    /// The SVG: a standalone `svg` element without links, images, scripts or
+    /// external references, and with a transparent background unless the graph sets `bgcolor`.
+    public let svg: String
+    /// The drawing's size in points.
+    public let size: CGSize
+    /// Warnings Graphviz reported, such as unknown attributes or colors, one per element.
+    public let warnings: [String]
+}
+
+/// Lays out DOT graphs and draws them as SVG, from any thread, without WebKit.
+///
+/// The engine is graphviz-pure, a Rust port of Graphviz 16.1.0, linked into
+/// the app: no process is started, nothing is downloaded, and no file is
+/// opened. Output is deterministic: the same source and options give the same
+/// SVG on every platform.
+///
+/// ```swift
+/// let drawing = try GraphvizEngine().svg("digraph { a -> b }")
+/// print(drawing.size, drawing.svg)
+/// ```
+///
+/// See <doc:SecurityAndLimits> for what a graph may contain.
+public struct GraphvizEngine: Sendable {
+    /// The Graphviz version the bundled port reproduces, and the port's version.
+    public static let graphvizVersion: String = String(cString: gvz_version())
+    /// The largest accepted source, in UTF-8 bytes.
+    public static let maximumSourceLength = 1_000_000
+
+    /// Creates an engine. Engines share the linked Graphviz and are cheap to create.
+    public init() {}
+
+    /// Lays out a graph and draws it as SVG.
+    /// - Parameters:
+    ///   - source: The graph in the DOT language.
+    ///   - options: The layout engine and limits.
+    /// - Returns: The SVG, its size and Graphviz's warnings.
+    /// - Throws: ``GraphvizError``.
+    public func svg(_ source: String, options: GraphvizOptions = GraphvizOptions()) throws -> GraphvizSVG {
+        guard source.utf8.count <= Self.maximumSourceLength else { throw GraphvizError.tooLong }
+        guard options.maximumNodes > 0, options.maximumEdges > 0 else {
+            throw GraphvizError.invalidOptions("maximumNodes and maximumEdges must be positive")
+        }
+        var bridgeOptions = GVZRenderOptions(
+            engine: options.layout.bridgeValue,
+            maximum_length: UInt64(Self.maximumSourceLength),
+            maximum_nodes: UInt32(clamping: options.maximumNodes),
+            maximum_edges: UInt32(clamping: options.maximumEdges),
+            maximum_dimension: GraphvizOptions.maximumDimension
+        )
+        var bytes = Array(source.utf8)
+        let result = bytes.withUnsafeMutableBufferPointer { buffer in
+            gvz_render(buffer.baseAddress, buffer.count, &bridgeOptions)
+        }
+        defer { gvz_result_free(result) }
+        func text(_ pointer: UnsafePointer<UInt8>?, _ length: Int) -> String {
+            guard let pointer, length > 0 else { return "" }
+            return String(decoding: UnsafeBufferPointer(start: pointer, count: length), as: UTF8.self)
+        }
+        let status = Int(gvz_result_status(result))
+        guard status == GVZ_STATUS_OK else {
+            let message = text(gvz_result_message(result), gvz_result_message_length(result))
+            var line: UInt32 = 0
+            var column: UInt32 = 0
+            gvz_result_position(result, &line, &column)
+            switch status {
+            case GVZ_STATUS_INVALID_INPUT, GVZ_STATUS_LIMIT_EXCEEDED:
+                throw GraphvizError.parse(GraphvizDiagnostic(message: message, line: Int(line), byteColumn: Int(column), in: source))
+            case GVZ_STATUS_RENDER_FAILED:
+                throw GraphvizError.parse(GraphvizDiagnostic(message: message))
+            default:
+                throw GraphvizError.engine(message)
+            }
+        }
+        var width = 0.0
+        var height = 0.0
+        gvz_result_size(result, &width, &height)
+        let warnings = text(gvz_result_warnings(result), gvz_result_warnings_length(result))
+        return GraphvizSVG(
+            svg: text(gvz_result_svg(result), gvz_result_svg_length(result)),
+            size: CGSize(width: width, height: height),
+            warnings: warnings.isEmpty ? [] : warnings.components(separatedBy: "\n")
+        )
+    }
+}

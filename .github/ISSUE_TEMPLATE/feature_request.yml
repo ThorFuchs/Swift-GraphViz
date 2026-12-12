@@ -1,0 +1,14 @@
+name: Feature request
+description: A missing SVG feature, output format or API
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need and why
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example SVG or usage

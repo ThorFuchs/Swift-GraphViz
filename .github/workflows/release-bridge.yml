@@ -1,0 +1,72 @@
+name: Release bridge
+
+# Builds the XCFramework asset for every Apple target, tests it, and keeps it as
+# a workflow artifact. With `release`, it also uploads the asset to that existing
+# GitHub release (create the release first; this workflow never creates tags).
+on:
+  # Also validates the pipeline whenever it changes.
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - .github/workflows/release-bridge.yml
+      - Scripts/make-release-asset.sh
+      - Scripts/build-xcframework.sh
+      - Scripts/build-artifact.sh
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Existing release to upload to, such as bridge-v0.1.0 (empty to only build)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  asset:
+    name: Build and test the bridge asset
+    runs-on: xcode-27
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.94.1 --profile minimal
+          rustup default 1.94.1
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+          cargo fetch --manifest-path Rust/Cargo.toml --locked
+      - name: Build the asset
+        run: Scripts/make-release-asset.sh
+      - name: Test macOS against the asset
+        run: swift test
+      - name: Build for iOS devices against the asset
+        run: >-
+          xcodebuild build -scheme Swift-GraphViz -destination 'generic/platform=iOS'
+          CODE_SIGNING_ALLOWED=NO
+      - name: Summarize
+        run: |
+          {
+            echo "### CGraphVizBridge.xcframework.zip"
+            echo
+            echo "Checksum: \`$(cat Artifacts/CGraphVizBridge.xcframework.zip.sha256)\`"
+            echo
+            echo "Point Package.swift at the release with:"
+            echo
+            echo "    Scripts/set-bridge-release.py ${{ inputs.release || 'bridge-vX.Y.Z' }} $(cat Artifacts/CGraphVizBridge.xcframework.zip.sha256)"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CGraphVizBridge
+          path: |
+            Artifacts/CGraphVizBridge.xcframework.zip
+            Artifacts/CGraphVizBridge.xcframework.zip.sha256
+      - name: Upload to the release
+        if: inputs.release != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release }}
+        run: gh release upload "$RELEASE" Artifacts/CGraphVizBridge.xcframework.zip --clobber

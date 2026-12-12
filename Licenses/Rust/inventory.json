@@ -1,0 +1,154 @@
+[
+ {
+  "license": "EPL-2.0",
+  "name": "graphviz-pure",
+  "repository": "https://github.com/graphviz-pure/graphviz-pure",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "0becf16567beb77fa252b7664631dd177c8f9a1889e48995b45379c7130e5303"
+   },
+   {
+    "file": "NOTICE",
+    "sha256": "52ecb70978c5074cb881d173466580541ddd98322f880e8dc610a169f9583362"
+   }
+  ],
+  "version": "1.2.0"
+ },
+ {
+  "license": "EPL-2.0 AND MIT",
+  "name": "graphviz-pure-core",
+  "repository": "https://github.com/graphviz-pure/graphviz-pure",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "0becf16567beb77fa252b7664631dd177c8f9a1889e48995b45379c7130e5303"
+   },
+   {
+    "file": "LICENSES/MIT-CORE-MATH.txt",
+    "sha256": "fc7877cc23cd27bac15d8b1f8871a2991b411b8083b802ec7b68a0654c738098"
+   },
+   {
+    "file": "NOTICE",
+    "sha256": "52ecb70978c5074cb881d173466580541ddd98322f880e8dc610a169f9583362"
+   }
+  ],
+  "version": "1.2.0"
+ },
+ {
+  "license": "EPL-2.0 AND MIT",
+  "name": "graphviz-pure-geom",
+  "repository": "https://github.com/graphviz-pure/graphviz-pure",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "0becf16567beb77fa252b7664631dd177c8f9a1889e48995b45379c7130e5303"
+   },
+   {
+    "file": "LICENSES/MIT-EXPAT.txt",
+    "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87"
+   },
+   {
+    "file": "NOTICE",
+    "sha256": "52ecb70978c5074cb881d173466580541ddd98322f880e8dc610a169f9583362"
+   }
+  ],
+  "version": "1.2.0"
+ },
+ {
+  "license": "EPL-2.0",
+  "name": "graphviz-pure-layout",
+  "repository": "https://github.com/graphviz-pure/graphviz-pure",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "0becf16567beb77fa252b7664631dd177c8f9a1889e48995b45379c7130e5303"
+   },
+   {
+    "file": "NOTICE",
+    "sha256": "52ecb70978c5074cb881d173466580541ddd98322f880e8dc610a169f9583362"
+   }
+  ],
+  "version": "1.2.0"
+ },
+ {
+  "license": "EPL-2.0",
+  "name": "graphviz-pure-parser",
+  "repository": "https://github.com/graphviz-pure/graphviz-pure",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "0becf16567beb77fa252b7664631dd177c8f9a1889e48995b45379c7130e5303"
+   },
+   {
+    "file": "NOTICE",
+    "sha256": "52ecb70978c5074cb881d173466580541ddd98322f880e8dc610a169f9583362"
+   }
+  ],
+  "version": "1.2.0"
+ },
+ {
+  "license": "EPL-2.0",
+  "name": "graphviz-pure-render",
+  "repository": "https://github.com/graphviz-pure/graphviz-pure",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "0becf16567beb77fa252b7664631dd177c8f9a1889e48995b45379c7130e5303"
+   },
+   {
+    "file": "NOTICE",
+    "sha256": "52ecb70978c5074cb881d173466580541ddd98322f880e8dc610a169f9583362"
+   }
+  ],
+  "version": "1.2.0"
+ },
+ {
+  "license": "MIT",
+  "name": "libm",
+  "repository": "https://github.com/rust-lang/compiler-builtins",
+  "texts": [
+   {
+    "file": "LICENSE.txt",
+    "sha256": "3823dda7cf046602f4b4e77ec8e227863dc4736037cc85bb33d9f19febe16bb7"
+   }
+  ],
+  "version": "0.2.16"
+ },
+ {
+  "license": "Unlicense OR MIT",
+  "name": "memchr",
+  "repository": "https://github.com/BurntSushi/memchr",
+  "texts": [
+   {
+    "file": "COPYING",
+    "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+   },
+   {
+    "file": "UNLICENSE",
+    "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+   }
+  ],
+  "version": "2.8.3"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "roxmltree",
+  "repository": "https://github.com/RazrFalcon/roxmltree",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "fffe218c1e349e1d482a05677f2ce850502f88298174d77f6ac7c04821db7899"
+   }
+  ],
+  "version": "0.21.2"
+ }
+]
