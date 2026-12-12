@@ -11,6 +11,8 @@ import json
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -20,9 +22,18 @@ AGENT = {"User-Agent": "dependency-age-check (https://github.com/ThorFuchs)"}
 
 
 def versions(name: str) -> list:
+    """The crate's versions from crates.io, retrying rate limits and server errors."""
     request = urllib.request.Request(f"https://crates.io/api/v1/crates/{name}/versions", headers=AGENT)
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response)["versions"]
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.load(response)["versions"]
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as error:
+            status = getattr(error, "code", None)
+            if attempt == 5 or (status is not None and status != 429 and status < 500):
+                raise
+            time.sleep(2 ** attempt)
+    raise AssertionError("unreachable")
 
 
 def published(entry: dict) -> datetime.datetime:
@@ -44,6 +55,7 @@ def main() -> int:
     locked = re.findall(r'name = "([^"]+)"\nversion = "([^"]+)"\nsource = "registry', lock)
     young = []
     for name, version in locked:
+        time.sleep(1)  # the crates.io crawler policy: at most one request per second
         entries = versions(name)
         entry = next((e for e in entries if e["num"] == version), None)
         if entry is None or now - published(entry) >= MINIMUM_AGE:
