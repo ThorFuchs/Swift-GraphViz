@@ -53,7 +53,7 @@ public struct GraphvizOptions: Hashable, Sendable, Codable {
 }
 
 /// A graph drawn as SVG, with its size and Graphviz's warnings.
-public struct GraphvizSVG: Hashable, Sendable {
+public struct GraphvizSVG: Equatable, Sendable {
     /// The SVG: a standalone `svg` element without links, images, scripts or
     /// external references, and with a transparent background unless the graph sets `bgcolor`.
     public let svg: String
