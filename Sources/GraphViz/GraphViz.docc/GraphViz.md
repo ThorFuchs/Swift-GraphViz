@@ -17,9 +17,13 @@ digraph { rankdir=LR; parse -> layout -> render }
 """)
 drawing.svg     // SVG without links, images or external references
 drawing.size    // in points
+try drawing.pdf().data          // vector PDF, through Swift-VectorKit
+try drawing.png(scale: 2).data  // PNG
 ```
 
-Pass the SVG to Swift-VectorKit for vector PDF and PNG.
+``GraphvizSVG/pdf(renderer:)`` and ``GraphvizSVG/png(scale:renderer:)`` draw
+the SVG with [Swift-VectorKit](https://github.com/ThorFuchs/Swift-VectorKit),
+also without WebKit and on any thread.
 
 ## Topics
 

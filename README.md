@@ -14,12 +14,15 @@ Graphviz 16.1.0 linked into the app, and drawn as SVG.
 import GraphViz
 
 let drawing = try GraphvizEngine().svg("digraph { rankdir=LR; parse -> layout -> render }")
-drawing.svg    // a standalone SVG
-drawing.size   // in points
+drawing.svg              // a standalone SVG
+drawing.size             // in points
+try drawing.pdf().data   // vector PDF with searchable text
+try drawing.png().data   // PNG at 2x
 ```
 
-Use [Swift-VectorKit](https://github.com/ThorFuchs/Swift-VectorKit) to turn the
-SVG into vector PDF or PNG.
+PDF and PNG come from [Swift-VectorKit](https://github.com/ThorFuchs/Swift-VectorKit),
+also without WebKit; the two Rust bridges share an app because each exports
+only its C API.
 
 ## Requirements
 
