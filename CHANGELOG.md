@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.1.0)
+## 0.1.0 — 2026-12-12
 
 - `GraphvizEngine` lays out DOT graphs with graphviz-pure 1.2.0, a Rust port of
   Graphviz 16.1.0, with all eight layout engines, and returns a standalone,

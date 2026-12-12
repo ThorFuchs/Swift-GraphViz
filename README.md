@@ -24,6 +24,17 @@ PDF and PNG come from [Swift-VectorKit](https://github.com/ThorFuchs/Swift-Vecto
 also without WebKit; the two Rust bridges share an app because each exports
 only its C API.
 
+## Installation
+
+Add the package to `Package.swift`:
+
+```swift
+.package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.1.0"),
+```
+
+and the product `GraphViz` to your target. SwiftPM downloads the prebuilt
+bridge from the GitHub release; no Rust toolchain is needed.
+
 ## Requirements
 
 - Swift 6.4 tools and Xcode 27.2 or newer.
