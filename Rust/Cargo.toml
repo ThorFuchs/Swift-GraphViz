@@ -1,0 +1,28 @@
+[package]
+name = "graphviz-bridge"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+description = "C bridge of Swift-GraphViz: DOT to SVG with graphviz-pure, validated and offline."
+
+[lib]
+name = "graphviz_bridge"
+# staticlib only: with an additional rlib crate type, rustc skips LTO.
+crate-type = ["staticlib"]
+
+[dependencies]
+graphviz-pure = "=1.2.0"
+graphviz-pure-core = "=1.2.0"
+graphviz-pure-parser = "=1.2.0"
+roxmltree = "=0.21.2"
+
+# The release profile of the Swift-VectorKit bridge: fat LTO and one codegen
+# unit keep the archive small; unwinding stays enabled because every FFI entry
+# point catches panics.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+panic = "unwind"

@@ -1,0 +1,26 @@
+name: Bug report
+description: A wrong rendering, a crash or an error
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+      description: Expected and actual behavior. Attach the SVG (or a minimal excerpt) and the output if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The API called, its options and the font set.
+      render: swift
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Swift-GraphViz, Xcode, and OS versions
+    validations:
+      required: true

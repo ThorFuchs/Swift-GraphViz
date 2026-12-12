@@ -1,0 +1,4 @@
+module CGraphVizBridge {
+    header "graphviz_bridge.h"
+    export *
+}
