@@ -58,8 +58,9 @@ awk -v v="$version" '
   found && /^## / { exit }
   found { print }
 ' CHANGELOG.md > "$notes"
-grep -q "^## $version — [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\$" CHANGELOG.md && [ -s "$notes" ] || {
-  echo "CHANGELOG.md needs a dated entry '## $version — YYYY-MM-DD'." >&2; exit 1; }
+if ! grep -q "^## $version — [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\$" CHANGELOG.md || [ ! -s "$notes" ]; then
+  echo "CHANGELOG.md needs a dated entry '## $version — YYYY-MM-DD'." >&2; exit 1
+fi
 echo "Changelog entry for $version found."
 
 step "3/4 Tagging and creating the release $version"
