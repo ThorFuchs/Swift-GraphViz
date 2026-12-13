@@ -1,0 +1,43 @@
+digraph archipelago {
+  graph [fontname="Helvetica", fontcolor="#334155", rankdir=LR, nodesep=0.55, ranksep=1.15, pad=0.3,
+         label=<<FONT POINT-SIZE="16"><B>Routes of the Saltmere archipelago</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Line style, color, width and arrowheads each carry meaning</FONT><BR/> >,
+         labelloc=t];
+  node  [fontname="Helvetica", fontsize=10, fontcolor="#334155", shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#CBD5E1",
+         penwidth=1.2, margin="0.16,0.07"];
+  edge  [fontname="Helvetica", fontsize=8.5, arrowsize=0.75];
+
+  port     [label=<<B>Port Calder</B><BR/><FONT POINT-SIZE="8" COLOR="#64748B">main harbour</FONT>>, fillcolor="#EEF2FF", color="#4F46E5", penwidth=2];
+  brine    [label="Brine Key"];
+  gull     [label="Gull Rock"];
+  marram   [label="Marram"];
+  tern     [label="Tern Isle"];
+  lantern  [label=<<B>Lantern Point</B><BR/><FONT POINT-SIZE="8" COLOR="#64748B">lighthouse</FONT>>, fillcolor="#FFFBEB", color="#F59E0B"];
+  skerry   [label="Outer Skerry", style="rounded,dashed", fillcolor="none"];
+
+  // Cargo: thick indigo, two-way
+  port -> brine  [label="cargo  daily", color="#4F46E5", fontcolor="#4F46E5", penwidth=3, dir=both, arrowtail=normal];
+  // Shared lane: cargo and passenger ferries side by side
+  port -> marram [label="cargo + ferry", color="#4F46E5:#0D9488", fontcolor="#334155", penwidth=1.6];
+  // Passenger ferry: teal, open arrow
+  brine -> gull  [label="ferry  3x a week", color="#0D9488", fontcolor="#0D9488", arrowhead=onormal, penwidth=1.6];
+  marram -> tern [label="ferry", color="#0D9488", fontcolor="#0D9488", arrowhead=onormal, penwidth=1.6];
+  // Water taxi on request: dashed coral, vee
+  gull -> skerry [label="water taxi\non request", style=dashed, color="#F97362", fontcolor="#F97362", arrowhead=vee];
+  tern -> skerry [style=dashed, color="#F97362", arrowhead=vee];
+  // Undersea power cable: dotted amber, no arrows, dots at both ends
+  port -> lantern [label="power cable", style=dotted, color="#D97706", fontcolor="#D97706", penwidth=2,
+                   dir=both, arrowhead=dot, arrowtail=dot, arrowsize=0.6];
+  // Seasonal route: thin rose, ends marked with tee and odot
+  lantern -> tern [label="summer only", color="#E11D48", fontcolor="#E11D48", arrowhead=odot,
+                   headlabel="Jun", taillabel="Sep", labelfontcolor="#E11D48", labelfontsize=8];
+
+  legend [shape=plain, label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="2">
+      <TR><TD ALIGN="LEFT" COLSPAN="2"><FONT POINT-SIZE="9"><B>Legend</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#4F46E5" POINT-SIZE="9">thick, solid</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">cargo</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#0D9488" POINT-SIZE="9">open arrow</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">passenger ferry</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#F97362" POINT-SIZE="9">dashed</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">water taxi</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#D97706" POINT-SIZE="9">dotted</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">power cable</FONT></TD></TR>
+    </TABLE>>];
+  skerry -> legend [style=invis];
+}

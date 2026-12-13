@@ -1,0 +1,32 @@
+digraph mixing_desk {
+  graph [fontname="Helvetica", fontsize=12, fontcolor="#334155", rankdir=LR, nodesep=0.4, ranksep=0.9,
+         label="Signal flow of a small mixing desk", labelloc=t, splines=polyline];
+  node  [fontname="Helvetica", fontsize=10, fontcolor="#334155", shape=record, style="rounded,filled", fillcolor="#F8FAFC", color="#64748B"];
+  edge  [color="#475569", arrowsize=0.6, fontname="Helvetica", fontsize=8.5, fontcolor="#64748B"];
+
+  mic    [label="Vocal mic", shape=box, fillcolor="#FFF1EE", color="#F97362"];
+  guitar [label="Guitar DI", shape=box, fillcolor="#FFF1EE", color="#F97362"];
+  keys   [label="{Keys|{<l> L|<r> R}}", fillcolor="#FFF1EE", color="#F97362"];
+
+  ch1 [label="{<in> in|Ch 1\ngain|<eq> EQ|<aux> aux|<out> fader}", fillcolor="#EEF2FF", color="#4F46E5"];
+  ch2 [label="{<in> in|Ch 2\ngain|<eq> EQ|<aux> aux|<out> fader}", fillcolor="#EEF2FF", color="#4F46E5"];
+  ch34 [label="{{<l> in L|<r> in R}|Ch 3/4\nstereo|<eq> EQ|<out> fader}", fillcolor="#EEF2FF", color="#4F46E5"];
+
+  reverb [label="{<in> send|Reverb|<ret> return}", fillcolor="#F5F3FF", color="#8B5CF6"];
+  bus    [label="<a> |<b> Main bus|<c> ", fillcolor="#F0FDFA", color="#0D9488"];
+  wedge  [label="Stage wedge", shape=box, fillcolor="#FFFBEB", color="#D97706"];
+  pa     [label="<l> PA left|<r> PA right", fillcolor="#FFFBEB", color="#D97706"];
+
+  mic -> ch1:in:w;
+  guitar -> ch2:in:w;
+  keys:l:e -> ch34:l:w;
+  keys:r:e -> ch34:r:w;
+  ch1:out:e -> bus:a:w;
+  ch2:out:e -> bus:b:w;
+  ch34:out:e -> bus:c:w;
+  ch1:aux:s -> reverb:in:n [label="aux 1", style=dashed, color="#8B5CF6"];
+  ch2:aux:s -> wedge:w [label="aux 2", style=dashed, color="#D97706"];
+  reverb:ret:e -> bus:b:w [color="#8B5CF6"];
+  bus:b:e -> pa:l:w;
+  bus:b:e -> pa:r:w;
+}

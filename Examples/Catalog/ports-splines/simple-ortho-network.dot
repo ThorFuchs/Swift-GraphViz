@@ -1,0 +1,8 @@
+digraph home_network {
+  splines=ortho;
+  node [shape=box];
+  modem -> router;
+  router -> laptop;
+  router -> printer;
+  router -> "smart speaker";
+}

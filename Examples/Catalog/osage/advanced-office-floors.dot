@@ -1,0 +1,38 @@
+graph office {
+  graph [layout=osage, pack=12, fontname="Helvetica", fontsize=12, fontcolor="#334155", label="Who sits where in the studio", labelloc=t];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9, fontcolor="#334155", fillcolor="#FFFFFF", color="#94A3B8", width=0.7, height=0.35];
+
+  subgraph cluster_floor2 {
+    label="Second floor"; style="rounded,filled"; fillcolor="#EEF2FF"; color="#4F46E5"; fontcolor="#4F46E5";
+    subgraph cluster_design {
+      label="Design"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#A5B4FC";
+      Mina; Theo; Ines;
+    }
+    subgraph cluster_research {
+      label="Research"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#A5B4FC";
+      Ola; Rui;
+    }
+    meeting2 [label="Meeting room", fillcolor="#E0E7FF", color="#4F46E5", width=1.2];
+  }
+  subgraph cluster_floor1 {
+    label="First floor"; style="rounded,filled"; fillcolor="#F0FDFA"; color="#0D9488"; fontcolor="#0D9488";
+    subgraph cluster_backend {
+      label="Backend"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#5EEAD4";
+      Ada; Bram; Cyd; Dana;
+    }
+    subgraph cluster_mobile {
+      label="Mobile"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#5EEAD4";
+      Femi; Gil; Hana;
+    }
+    subgraph cluster_support {
+      label="Support"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#5EEAD4";
+      Ivo; June;
+    }
+  }
+  subgraph cluster_ground {
+    label="Ground floor"; style="rounded,filled"; fillcolor="#FFFBEB"; color="#D97706"; fontcolor="#D97706";
+    reception [label="Reception", fillcolor="#FEF3C7", color="#D97706"];
+    kitchen [label="Kitchen", fillcolor="#FEF3C7", color="#D97706"];
+    bikes [label="Bike store", fillcolor="#FEF3C7", color="#D97706"];
+  }
+}

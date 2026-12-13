@@ -1,0 +1,7 @@
+digraph garden {
+  seeds -> sprout -> plant;
+  plant -> flower;
+  plant -> fruit;
+  water -> sprout;
+  { rank=same; seeds; water; }
+}

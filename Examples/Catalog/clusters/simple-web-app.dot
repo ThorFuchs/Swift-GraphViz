@@ -1,0 +1,12 @@
+digraph web_app {
+  rankdir=LR;
+  subgraph cluster_client {
+    label="Browser";
+    page -> script;
+  }
+  subgraph cluster_server {
+    label="Server";
+    api -> database;
+  }
+  script -> api [label="fetch"];
+}

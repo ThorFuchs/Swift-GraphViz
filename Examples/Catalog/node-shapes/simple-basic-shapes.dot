@@ -1,0 +1,9 @@
+digraph shapes {
+  start  [shape=circle];
+  form   [shape=box, label="Fill in form"];
+  valid  [shape=diamond, label="Valid?"];
+  store  [shape=cylinder, label="Save"];
+  done   [shape=doublecircle, label="Done"];
+  start -> form -> valid -> store -> done;
+  valid -> form [label="no"];
+}

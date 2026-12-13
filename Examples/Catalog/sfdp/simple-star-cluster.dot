@@ -1,0 +1,6 @@
+graph stars {
+  layout=sfdp;
+  Sol -- Vega; Sol -- Altair; Sol -- Rigel;
+  Vega -- Deneb; Altair -- Deneb;
+  Rigel -- Mira; Mira -- Castor; Castor -- Pollux; Pollux -- Rigel;
+}

@@ -1,0 +1,34 @@
+digraph playlist {
+  graph [fontname="Helvetica", fontcolor="#334155", rankdir=LR, nodesep=0.5, ranksep=0.45, pad=0.3,
+         label=<<FONT POINT-SIZE="16"><B>A playlist as a doubly linked list</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Each Mrecord holds prev, the track and next; the cursor marks the track that is playing</FONT><BR/> >,
+         labelloc=t];
+  node  [shape=Mrecord, fontname="Helvetica", fontsize=10, fontcolor="#334155", style=filled, penwidth=1.4];
+  edge  [arrowsize=0.6, penwidth=1.2, fontname="Helvetica", fontsize=8.5];
+
+  head [shape=plaintext, style="", label="head", fontcolor="#64748B"];
+  tail [shape=plaintext, style="", label="tail", fontcolor="#64748B"];
+
+  t1 [label="{<prev> null|{<x> Morning Tide|3:42}|<next> next}", fillcolor="#F0FDFA", color="#0D9488"];
+  t2 [label="{<prev> prev|{<x> Paper Lanterns|4:10}|<next> next}", fillcolor="#EEF2FF", color="#4F46E5", penwidth=2.6];
+  t3 [label="{<prev> prev|{<x> Quiet Engine|5:01}|<next> next}", fillcolor="#FFF1EE", color="#F97362"];
+  t4 [label="{<prev> prev|{<x> Last Ferry Home|3:27}|<next> null}", fillcolor="#FFFBEB", color="#D97706"];
+
+  cursor [shape=cds, style=filled, fillcolor="#4F46E5", color="#4F46E5", fontcolor="#FFFFFF", label="now playing", margin="0.12,0.05"];
+
+  // next pointers: solid, from the middle of each "next" field
+  edge [color="#334155"];
+  t1:next:c -> t2:prev [tailclip=false];
+  t2:next:c -> t3:prev [tailclip=false];
+  t3:next:c -> t4:prev [tailclip=false];
+  // prev pointers: dashed, written backwards so every edge runs left to right
+  edge [color="#94A3B8", style=dashed, dir=back, headclip=false];
+  t1:next -> t2:prev:c;
+  t2:next -> t3:prev:c;
+  t3:next -> t4:prev:c;
+
+  // list ends and the cursor
+  edge [style=solid, dir=forward, headclip=true, color="#64748B"];
+  head -> t1:prev:w;
+  t4:next:e -> tail [dir=back];
+  cursor -> t2:x:n [color="#4F46E5", penwidth=1.6];
+}

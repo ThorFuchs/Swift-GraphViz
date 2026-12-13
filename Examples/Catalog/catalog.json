@@ -1,0 +1,757 @@
+{
+  "schemaVersion": 1,
+  "engine": "graphviz",
+  "tiers": [
+    "simple",
+    "advanced",
+    "showcase"
+  ],
+  "types": [
+    {
+      "id": "dot",
+      "title": "Hierarchical (dot)",
+      "symbol": "rectangle.connected.to.line.below",
+      "summary": "Directed graphs drawn in layers, with edges flowing one way.",
+      "examples": [
+        {
+          "file": "dot/simple-brew-tea.dot",
+          "tier": "simple",
+          "title": "Brewing tea",
+          "summary": "Five steps and one side question, with Graphviz's default styling.",
+          "features": [
+            "digraph",
+            "edge chain",
+            "dashed edge",
+            "edge label"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "dot/advanced-pull-request-review.dot",
+          "tier": "advanced",
+          "title": "Pull request review",
+          "summary": "A review loop with decisions, back edges and same-rank pairs.",
+          "features": [
+            "node and edge defaults",
+            "diamond decisions",
+            "back edges",
+            "rank=same",
+            "graph label"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "dot/showcase-seed-to-cup.dot",
+          "tier": "showcase",
+          "title": "From seed to cup",
+          "summary": "A coffee supply chain left to right with gradient-filled stages in four palette colors.",
+          "features": [
+            "rankdir=LR",
+            "gradient fills",
+            "HTML-like title",
+            "constraint=false",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        }
+      ]
+    },
+    {
+      "id": "clusters",
+      "title": "Clusters and subgraphs",
+      "symbol": "rectangle.dashed",
+      "summary": "Group nodes into labelled boxes, nested as deep as you need.",
+      "examples": [
+        {
+          "file": "clusters/simple-web-app.dot",
+          "tier": "simple",
+          "title": "Browser and server",
+          "summary": "Two clusters and one labelled edge between them.",
+          "features": [
+            "subgraph cluster",
+            "cluster label",
+            "edge between clusters"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "clusters/advanced-delivery-pipeline.dot",
+          "tier": "advanced",
+          "title": "Delivery pipeline",
+          "summary": "Build, verify and ship stages as filled clusters, with an edge from cluster to cluster.",
+          "features": [
+            "filled clusters",
+            "compound=true",
+            "lhead and ltail",
+            "per-cluster node defaults"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "clusters/showcase-airport-journey.dot",
+          "tier": "showcase",
+          "title": "Through the airport",
+          "summary": "Landside, security and airside zones with a nested cluster and gradient backgrounds.",
+          "features": [
+            "nested clusters",
+            "gradient cluster fills",
+            "labeljust",
+            "newrank=true",
+            "edges to and from clusters"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        }
+      ]
+    },
+    {
+      "id": "node-shapes",
+      "title": "Node shapes and styles",
+      "symbol": "square.on.circle",
+      "summary": "The built-in shapes and fill styles, from box and cylinder to wedged and striped.",
+      "examples": [
+        {
+          "file": "node-shapes/simple-basic-shapes.dot",
+          "tier": "simple",
+          "title": "Five basic shapes",
+          "summary": "A form flow that uses circle, box, diamond, cylinder and double circle.",
+          "features": [
+            "shape",
+            "circle",
+            "diamond",
+            "cylinder",
+            "doublecircle"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "node-shapes/advanced-shape-sampler.dot",
+          "tier": "advanced",
+          "title": "Shape sampler",
+          "summary": "Twenty-four shapes and styles in a grid held by rank=same rows.",
+          "features": [
+            "polygon shapes",
+            "special shapes",
+            "style=striped",
+            "style=wedged",
+            "invisible edges"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "node-shapes/showcase-greenhouse-controller.dot",
+          "tier": "showcase",
+          "title": "Greenhouse controller",
+          "summary": "Sensors, controller and actuators, each kind of part with its own shape and color.",
+          "features": [
+            "semantic shapes",
+            "component and note",
+            "star and rarrow",
+            "fixedsize",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        }
+      ]
+    },
+    {
+      "id": "edge-styles",
+      "title": "Edge styles and arrowheads",
+      "symbol": "arrow.up.right",
+      "summary": "Line styles, arrowheads, directions and multi-colored edges.",
+      "examples": [
+        {
+          "file": "edge-styles/simple-line-styles.dot",
+          "tier": "simple",
+          "title": "Line styles",
+          "summary": "Solid, dashed, bold and dotted edges between four people.",
+          "features": [
+            "style=dashed",
+            "style=bold",
+            "style=dotted",
+            "arrowhead=empty"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "edge-styles/advanced-arrowhead-sampler.dot",
+          "tier": "advanced",
+          "title": "Arrowhead sampler",
+          "summary": "Eighteen edges showing arrowheads, modifiers, dir and parallel colors.",
+          "features": [
+            "arrowhead",
+            "arrowtail",
+            "dir=both and back",
+            "arrow modifiers",
+            "color lists"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "edge-styles/showcase-archipelago-routes.dot",
+          "tier": "showcase",
+          "title": "Archipelago routes",
+          "summary": "Island routes where line style, width, color and arrowheads each carry meaning, with a legend.",
+          "features": [
+            "penwidth",
+            "parallel colors",
+            "headlabel and taillabel",
+            "HTML-like legend",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        }
+      ]
+    },
+    {
+      "id": "html-labels",
+      "title": "HTML-like labels",
+      "symbol": "chevron.left.forwardslash.chevron.right",
+      "summary": "Tables, fonts and colors inside nodes with Graphviz's HTML-like labels.",
+      "examples": [
+        {
+          "file": "html-labels/simple-recipe-card.dot",
+          "tier": "simple",
+          "title": "Recipe card",
+          "summary": "A table with a bold header and an italic plain label.",
+          "features": [
+            "TABLE",
+            "B and I",
+            "shape=plaintext"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "html-labels/advanced-ticketing-schema.dot",
+          "tier": "advanced",
+          "title": "Ticketing schema",
+          "summary": "Four database tables joined by crow's-foot edges between cell ports.",
+          "features": [
+            "table cells",
+            "PORT",
+            "BGCOLOR",
+            "crow and tee arrows",
+            "dir=both"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "html-labels/showcase-mission-telemetry.dot",
+          "tier": "showcase",
+          "title": "Rover telemetry",
+          "summary": "Rounded dashboard cards with gradient headers, status swatches and ports.",
+          "features": [
+            "STYLE=rounded",
+            "gradient BGCOLOR",
+            "ROWSPAN and COLSPAN",
+            "FONT sizes and colors",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        }
+      ]
+    },
+    {
+      "id": "record-shapes",
+      "title": "Record shapes",
+      "symbol": "tablecells",
+      "summary": "Fields in rows and columns, with ports for edges, using record and Mrecord.",
+      "examples": [
+        {
+          "file": "record-shapes/simple-book-record.dot",
+          "tier": "simple",
+          "title": "Book and author",
+          "summary": "Two records joined from a named field.",
+          "features": [
+            "shape=record",
+            "vertical fields",
+            "port"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "record-shapes/advanced-hash-table.dot",
+          "tier": "advanced",
+          "title": "Hash table",
+          "summary": "Buckets and chained entries with edges from field centres.",
+          "features": [
+            "nested fields",
+            "ports with compass c",
+            "tailclip=false",
+            "shape=note"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "record-shapes/showcase-playlist-linked-list.dot",
+          "tier": "showcase",
+          "title": "Playlist linked list",
+          "summary": "A doubly linked list of tracks in rounded Mrecords, with next, prev and cursor pointers.",
+          "features": [
+            "shape=Mrecord",
+            "dir=back",
+            "headclip and tailclip",
+            "compass ports",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        }
+      ]
+    },
+    {
+      "id": "ranks",
+      "title": "Ranks and ordering",
+      "symbol": "list.number",
+      "summary": "Control which nodes share a level with rank=same and newrank.",
+      "examples": [
+        {
+          "file": "ranks/simple-same-rank.dot",
+          "tier": "simple",
+          "title": "Garden growth",
+          "summary": "Seeds and water held on the same level.",
+          "features": [
+            "rank=same",
+            "subgraph"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "ranks/advanced-release-timeline.dot",
+          "tier": "advanced",
+          "title": "Release timeline",
+          "summary": "Releases pinned to a year axis with rank=same groups.",
+          "features": [
+            "time axis",
+            "rank=same groups",
+            "newrank=true",
+            "plaintext labels"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "ranks/showcase-cup-bracket.dot",
+          "tier": "showcase",
+          "title": "Cup bracket",
+          "summary": "A knockout bracket, one round per rank, with winners in team colors and a gradient champion.",
+          "features": [
+            "rankdir=LR",
+            "rank=same columns",
+            "ordering=out",
+            "invisible header chain",
+            "gradient fill"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        }
+      ]
+    },
+    {
+      "id": "ports-splines",
+      "title": "Ports and splines",
+      "symbol": "point.topleft.down.to.point.bottomright.curvepath",
+      "summary": "Where edges attach and how they are routed: compass ports, cell ports and spline modes.",
+      "examples": [
+        {
+          "file": "ports-splines/simple-ortho-network.dot",
+          "tier": "simple",
+          "title": "Home network",
+          "summary": "A router and four devices with right-angled edges.",
+          "features": [
+            "splines=ortho",
+            "shape=box"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "ports-splines/advanced-mixing-desk.dot",
+          "tier": "advanced",
+          "title": "Mixing desk",
+          "summary": "Signal flow between record fields with compass points and polyline routing.",
+          "features": [
+            "splines=polyline",
+            "record ports",
+            "compass points",
+            "edge labels"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "ports-splines/showcase-synth-patch.dot",
+          "tier": "showcase",
+          "title": "Synth patch",
+          "summary": "Colored cables between named ports on HTML-like synthesizer modules.",
+          "features": [
+            "HTML ports",
+            "port:compass",
+            "splines=true",
+            "radial gradient",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        }
+      ]
+    },
+    {
+      "id": "neato",
+      "title": "Spring model (neato)",
+      "symbol": "point.3.filled.connected.trianglepath.dotted",
+      "summary": "Undirected graphs laid out by a spring model; edge lengths and pinned positions shape it.",
+      "examples": [
+        {
+          "file": "neato/simple-book-club.dot",
+          "tier": "simple",
+          "title": "Book club",
+          "summary": "Six friends and who talks to whom.",
+          "features": [
+            "layout=neato",
+            "undirected graph"
+          ],
+          "darkSafe": false,
+          "layout": "neato"
+        },
+        {
+          "file": "neato/advanced-island-ferries.dot",
+          "tier": "advanced",
+          "title": "Island ferries",
+          "summary": "Ferry crossings where each edge's len follows the sailing time.",
+          "features": [
+            "len",
+            "splines=true",
+            "edge labels",
+            "styled hub"
+          ],
+          "darkSafe": false,
+          "layout": "neato"
+        },
+        {
+          "file": "neato/showcase-tram-map.dot",
+          "tier": "showcase",
+          "title": "Tram map",
+          "summary": "A schematic tram map with four colored lines, interchanges and pinned stops.",
+          "features": [
+            "pos with !",
+            "xlabel",
+            "colored lines",
+            "penwidth",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "neato"
+        }
+      ]
+    },
+    {
+      "id": "fdp",
+      "title": "Force-directed (fdp)",
+      "symbol": "circle.hexagongrid",
+      "summary": "Force-directed layouts that keep clusters together and can join whole clusters.",
+      "examples": [
+        {
+          "file": "fdp/simple-kitchen-stations.dot",
+          "tier": "simple",
+          "title": "Kitchen stations",
+          "summary": "A pass, a hot line cluster and three stations.",
+          "features": [
+            "layout=fdp",
+            "cluster"
+          ],
+          "darkSafe": false,
+          "layout": "fdp"
+        },
+        {
+          "file": "fdp/advanced-team-communities.dot",
+          "tier": "advanced",
+          "title": "Team communities",
+          "summary": "Three teams as filled clusters with dashed links between them.",
+          "features": [
+            "K",
+            "filled clusters",
+            "fixedsize circles",
+            "dashed cross links"
+          ],
+          "darkSafe": false,
+          "layout": "fdp"
+        },
+        {
+          "file": "fdp/showcase-food-coop.dot",
+          "tier": "showcase",
+          "title": "Food co-op",
+          "summary": "Four gradient clusters and a shared compost heap, with edges that join whole clusters.",
+          "features": [
+            "edges to clusters",
+            "gradient clusters",
+            "HTML-like labels",
+            "K",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "fdp"
+        }
+      ]
+    },
+    {
+      "id": "sfdp",
+      "title": "Large graphs (sfdp)",
+      "symbol": "circle.grid.3x3",
+      "summary": "Multiscale force-directed layouts for graphs with hundreds of nodes.",
+      "examples": [
+        {
+          "file": "sfdp/simple-star-cluster.dot",
+          "tier": "simple",
+          "title": "Star chart",
+          "summary": "Nine stars joined in two small loops.",
+          "features": [
+            "layout=sfdp",
+            "undirected graph"
+          ],
+          "darkSafe": false,
+          "layout": "sfdp"
+        },
+        {
+          "file": "sfdp/advanced-recipe-wiki.dot",
+          "tier": "advanced",
+          "title": "Recipe wiki",
+          "summary": "Fourteen dishes linked to their ingredients and techniques.",
+          "features": [
+            "overlap=prism",
+            "K",
+            "shapes by category",
+            "edge groups"
+          ],
+          "darkSafe": false,
+          "layout": "sfdp"
+        },
+        {
+          "file": "sfdp/showcase-pollinator-network.dot",
+          "tier": "showcase",
+          "title": "Pollinator network",
+          "summary": "A 155-node network across five habitats, node size by number of partners.",
+          "features": [
+            "repulsiveforce",
+            "outputorder=edgesfirst",
+            "sized nodes",
+            "community colors",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "sfdp"
+        }
+      ]
+    },
+    {
+      "id": "twopi",
+      "title": "Radial (twopi)",
+      "symbol": "target",
+      "summary": "Rings around a root node, one ring per step away from it.",
+      "examples": [
+        {
+          "file": "twopi/simple-home-wifi.dot",
+          "tier": "simple",
+          "title": "Home Wi-Fi",
+          "summary": "A router with six devices around it.",
+          "features": [
+            "layout=twopi",
+            "root"
+          ],
+          "darkSafe": false,
+          "layout": "twopi"
+        },
+        {
+          "file": "twopi/advanced-music-genres.dot",
+          "tier": "advanced",
+          "title": "Music genres",
+          "summary": "A radial family tree of music genres in three tiers.",
+          "features": [
+            "root",
+            "ranksep",
+            "overlap=false",
+            "tiered colors"
+          ],
+          "darkSafe": false,
+          "layout": "twopi"
+        },
+        {
+          "file": "twopi/showcase-coffee-tasting-wheel.dot",
+          "tier": "showcase",
+          "title": "Coffee tasting wheel",
+          "summary": "Six flavour families, their groups and single notes on three rings.",
+          "features": [
+            "ranksep list",
+            "style=radial",
+            "plaintext leaves",
+            "per-family colors",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "twopi"
+        }
+      ]
+    },
+    {
+      "id": "circo",
+      "title": "Circular (circo)",
+      "symbol": "circle.dashed",
+      "summary": "Each cycle drawn as a circle, with its branches around it.",
+      "examples": [
+        {
+          "file": "circo/simple-water-cycle.dot",
+          "tier": "simple",
+          "title": "Water cycle",
+          "summary": "Four stages of the water cycle on one circle.",
+          "features": [
+            "layout=circo",
+            "directed cycle"
+          ],
+          "darkSafe": false,
+          "layout": "circo"
+        },
+        {
+          "file": "circo/advanced-hash-ring.dot",
+          "tier": "advanced",
+          "title": "Hash ring",
+          "summary": "A consistent-hashing ring with virtual nodes and keys.",
+          "features": [
+            "mindist",
+            "ring of nodes",
+            "attached leaves",
+            "fixedsize circles"
+          ],
+          "darkSafe": false,
+          "layout": "circo"
+        },
+        {
+          "file": "circo/showcase-board-game-turn.dot",
+          "tier": "showcase",
+          "title": "Board game turn",
+          "summary": "The phases of a turn on one circle, each with its own loop of steps.",
+          "features": [
+            "biconnected blocks",
+            "mindist",
+            "dashed loops",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "circo"
+        }
+      ]
+    },
+    {
+      "id": "osage",
+      "title": "Packed clusters (osage)",
+      "symbol": "square.grid.2x2",
+      "summary": "Clusters packed into rectangles, nested inside each other.",
+      "examples": [
+        {
+          "file": "osage/simple-pantry-shelves.dot",
+          "tier": "simple",
+          "title": "Pantry shelves",
+          "summary": "Three shelves of jars packed side by side.",
+          "features": [
+            "layout=osage",
+            "clusters"
+          ],
+          "darkSafe": false,
+          "layout": "osage"
+        },
+        {
+          "file": "osage/advanced-office-floors.dot",
+          "tier": "advanced",
+          "title": "Office floors",
+          "summary": "Floors, teams and desks as nested packed clusters.",
+          "features": [
+            "nested clusters",
+            "pack",
+            "filled clusters"
+          ],
+          "darkSafe": false,
+          "layout": "osage"
+        },
+        {
+          "file": "osage/showcase-festival-site.dot",
+          "tier": "showcase",
+          "title": "Festival site",
+          "summary": "Festival zones packed three to a row in a chosen order, each area sized to scale.",
+          "features": [
+            "packmode=array_u3",
+            "sortv",
+            "fixedsize areas",
+            "gradient clusters",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "osage"
+        }
+      ]
+    },
+    {
+      "id": "patchwork",
+      "title": "Treemaps (patchwork)",
+      "symbol": "rectangle.split.3x3",
+      "summary": "Squarified treemaps where each node's area is its size.",
+      "examples": [
+        {
+          "file": "patchwork/simple-monthly-budget.dot",
+          "tier": "simple",
+          "title": "Monthly budget",
+          "summary": "Six budget lines as tiles of proportional area.",
+          "features": [
+            "layout=patchwork",
+            "area"
+          ],
+          "darkSafe": false,
+          "layout": "patchwork"
+        },
+        {
+          "file": "patchwork/advanced-disk-usage.dot",
+          "tier": "advanced",
+          "title": "Disk usage",
+          "summary": "Four groups of folders as colored clusters, labelled with their sizes.",
+          "features": [
+            "clusters",
+            "area",
+            "per-cluster colors",
+            "multi-line labels"
+          ],
+          "darkSafe": false,
+          "layout": "patchwork"
+        },
+        {
+          "file": "patchwork/showcase-photo-editor-codebase.dot",
+          "tier": "showcase",
+          "title": "Photo editor codebase",
+          "summary": "A two-level treemap of 421 thousand lines of code with captioned tiles.",
+          "features": [
+            "nested clusters",
+            "HTML-like labels",
+            "area",
+            "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "patchwork"
+        }
+      ]
+    }
+  ]
+}

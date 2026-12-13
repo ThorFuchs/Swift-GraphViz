@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //! Checks a parsed graph before layout: no links, images or files, safe font
-//! names, bounded work.
+//! names, bounded work. After layout, finds the edges the drawing left out.
+
+use std::collections::HashSet;
 
 use graphviz_pure_core::Graph;
 use graphviz_pure_core::graph::AttrMap;
@@ -204,4 +206,53 @@ fn position(source: &str, offset: usize) -> (u32, u32) {
     let line = before.matches('\n').count() + 1;
     let column = before.rsplit('\n').next().unwrap_or("").len() + 1;
     (line as u32, column as u32)
+}
+
+/// The edges of `graph` that the SVG doesn't draw, as `tail -> head` (with ports), in
+/// source order. Graphviz leaves an edge out of the SVG when it can't route it
+/// (for example a flat edge to a record port between adjacent nodes), and only says
+/// so in a warning that doesn't name a missing drawing.
+///
+/// `drawn` holds the `id` of every SVG group whose class includes `edge`. Graphviz
+/// names an edge's group `edge<n>`, `n` being the edge's place in the source, unless
+/// the edge sets `id`. Edges that are meant to be absent aren't reported: invisible
+/// ones, and every edge of a layout or graph that doesn't draw all of them
+/// (patchwork, layers, a viewport). An edge to a node named like a cluster isn't
+/// checked: fdp draws it to the cluster as a new edge with a new number.
+pub fn missing_edges(graph: &Graph, engine: &str, drawn: &HashSet<String>) -> Vec<String> {
+    let attribute = |map: &AttrMap, key: &str| map.get(key).is_some_and(|value| !value.trim().is_empty());
+    let layout = graph.graph_attrs.get("layout").map(|value| value.trim()).filter(|value| !value.is_empty()).unwrap_or(engine);
+    if layout == "patchwork" || ["layers", "layerselect", "viewport"].iter().any(|key| attribute(&graph.graph_attrs, key)) {
+        return Vec::new();
+    }
+    let name = |node: graphviz_pure_core::graph::NodeId, port: &graphviz_pure_core::graph::Port| {
+        let mut text = graph.nodes.get(node.0 as usize).map_or_else(String::new, |node| node.name.clone());
+        for part in [&port.name, &port.compass].into_iter().flatten() {
+            text.push(':');
+            text.push_str(part);
+        }
+        text
+    };
+    let clusters: HashSet<&str> = graph.subgraphs.iter().filter(|subgraph| subgraph.is_cluster).map(|subgraph| subgraph.name.as_str()).collect();
+    let is_cluster = |node: graphviz_pure_core::graph::NodeId| graph.nodes.get(node.0 as usize).is_some_and(|node| clusters.contains(node.name.as_str()));
+    let arrow = if matches!(graph.kind, graphviz_pure_core::graph::GraphKind::Directed) { "->" } else { "--" };
+    let mut missing = Vec::new();
+    for (index, edge) in graph.edges.iter().enumerate() {
+        if is_cluster(edge.tail) || is_cluster(edge.head) {
+            continue;
+        }
+        let invisible = edge.attrs.get("style").is_some_and(|style| {
+            style.split(|c: char| c == ',' || c.is_whitespace()).any(|item| item.trim().eq_ignore_ascii_case("invis"))
+        });
+        // An `id` may hold escapes such as `\E`, which Graphviz expands; such an edge can't be looked up.
+        let id = match edge.attrs.get("id").filter(|id| !id.is_empty()) {
+            Some(id) if id.contains('\\') => continue,
+            Some(id) => id.clone(),
+            None => format!("edge{}", edge.layout.seq.unwrap_or(index + 1)),
+        };
+        if !invisible && !drawn.contains(&id) {
+            missing.push(format!("{} {arrow} {}", name(edge.tail, &edge.tail_port), name(edge.head, &edge.head_port)));
+        }
+    }
+    missing
 }

@@ -1,0 +1,44 @@
+digraph bracket {
+  graph [fontname="Helvetica", fontcolor="#334155", rankdir=LR, nodesep=0.18, ranksep=0.7, pad=0.3, ordering=out, newrank=true,
+         label=<<FONT POINT-SIZE="16"><B>Riverside Cup, five-a-side</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Each round is one rank, pinned with rank=same</FONT><BR/> >,
+         labelloc=t];
+  node  [fontname="Helvetica", fontsize=10, fontcolor="#334155", shape=box, style="rounded,filled", fillcolor="#F8FAFC",
+         color="#CBD5E1", width=1.55, height=0.36, penwidth=1.2];
+  edge  [color="#CBD5E1", arrowhead=none, penwidth=1.6, fontname="Helvetica", fontsize=8.5, fontcolor="#64748B"];
+
+  node [shape=box, style="rounded,filled", fontsize=10, fontcolor="#334155", height=0.36];
+  // Quarter-finals
+  otters [label="Harbour Otters"]; comets [label="Kiln St Comets"];
+  owls [label="Mill Lane Owls"];   foxes [label="Red Fern Foxes"];
+  larks [label="Larkspur FC"];     tigers [label="Quay Tigers"];
+  rovers [label="Old Town Rovers"]; bees [label="Bramble Bees"];
+  // Semi-finals: winners carry their team color
+  s1 [label="Harbour Otters", fillcolor="#F0FDFA", color="#0D9488"];
+  s2 [label="Red Fern Foxes", fillcolor="#FFF1EE", color="#F97362"];
+  s3 [label="Larkspur FC", fillcolor="#EEF2FF", color="#4F46E5"];
+  s4 [label="Bramble Bees", fillcolor="#FFFBEB", color="#D97706"];
+  // Final
+  f1 [label="Harbour Otters", fillcolor="#F0FDFA", color="#0D9488", penwidth=1.6];
+  f2 [label="Larkspur FC", fillcolor="#EEF2FF", color="#4F46E5", penwidth=1.6];
+  // Champion
+  champ [label=<<B>Larkspur FC</B>>, fillcolor="#4F46E5:#818CF8", gradientangle=0, color="#4F46E5", fontcolor="#FFFFFF",
+         shape=box, style="rounded,filled", width=1.7, height=0.55, fontsize=11];
+
+  otters -> s1 [label="3-1", color="#0D9488"]; comets -> s1;
+  owls -> s2;  foxes -> s2 [label="2-2 (pens)", color="#F97362"];
+  larks -> s3 [label="4-0", color="#4F46E5"]; tigers -> s3;
+  rovers -> s4; bees -> s4 [label="1-0", color="#D97706"];
+  s1 -> f1 [label="2-1", color="#0D9488"]; s2 -> f1;
+  s3 -> f2 [label="3-2", color="#4F46E5"]; s4 -> f2;
+  f1 -> champ; f2 -> champ [label="2-0", color="#4F46E5", penwidth=2.4];
+
+  // Column headers, declared last and chained invisibly
+  node [shape=plaintext, style="", fontsize=9, fontcolor="#64748B", height=0.2];
+  h1 [label="QUARTER-FINALS"]; h2 [label="SEMI-FINALS"]; h3 [label="FINAL"]; h4 [label="CHAMPION"];
+  h1 -> h2 -> h3 -> h4 [style=invis];
+
+  { rank=same; h1; otters; comets; owls; foxes; larks; tigers; rovers; bees; }
+  { rank=same; h2; s1; s2; s3; s4; }
+  { rank=same; h3; f1; f2; }
+  { rank=same; h4; champ; }
+}

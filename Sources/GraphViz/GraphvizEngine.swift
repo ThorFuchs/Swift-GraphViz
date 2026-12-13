@@ -60,6 +60,10 @@ public struct GraphvizSVG: Equatable, Sendable {
     /// The drawing's size in points.
     public let size: CGSize
     /// Warnings Graphviz reported, such as unknown attributes or colors, one per element.
+    ///
+    /// When Graphviz can't route an edge and leaves it out of the SVG, a warning
+    /// names it: `Warning: the edge c -> a:x could not be drawn and is missing from the SVG`.
+    /// Invisible edges aren't reported. Check for warnings before you treat a drawing as complete.
     public let warnings: [String]
 }
 

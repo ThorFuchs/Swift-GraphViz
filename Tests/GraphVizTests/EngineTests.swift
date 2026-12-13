@@ -98,6 +98,18 @@ enum Samples {
         #expect(drawing.warnings.contains { $0.contains("not-a-color") }, "\(drawing.warnings)")
     }
 
+    @Test func edgesLeftOutOfTheDrawingAreReported() throws {
+        // dot can't route a flat edge to a record port between adjacent nodes and leaves it out.
+        let dropped = try engine.svg(#"digraph { node [shape=record]; a [label="<x> x|y"]; {rank=same; a; c} c -> a:x }"#)
+        #expect(
+            dropped.warnings.contains("Warning: the edge c -> a:x could not be drawn and is missing from the SVG"),
+            "\(dropped.warnings)"
+        )
+        let drawn = try engine.svg(#"digraph { node [shape=record]; a [label="<x> x|y"]; c -> a:x; d -> e [style=invis] }"#)
+        #expect(!drawn.warnings.contains { $0.contains("could not be drawn") }, "\(drawn.warnings)")
+        #expect(drawn.svg.contains(#"class="edge""#))
+    }
+
     @Test func unicodeSurvives() throws {
         let svg = try engine.svg(#"digraph { label="Größe & Maß"; "äöü" -> "日本語" [label="→ λ"] }"#).svg
         for text in ["Größe &amp; Maß", "äöü", "日本語", "→ λ"] { #expect(svg.contains(text), "\(text)") }

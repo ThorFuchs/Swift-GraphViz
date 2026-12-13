@@ -1,0 +1,35 @@
+digraph pipeline {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.55, compound=true,
+         label="Continuous delivery pipeline", labelloc=t, fontcolor="#334155"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, color="#4F46E5", fillcolor="#EEF2FF"];
+  edge  [color="#475569", arrowsize=0.7, fontname="Helvetica", fontsize=9];
+
+  push [label="git push", shape=circle, fillcolor="#4F46E5", fontcolor=white, width=0.8, fixedsize=true];
+
+  subgraph cluster_build {
+    label="Build"; style="rounded,filled"; fillcolor="#F8FAFC"; color="#CBD5E1";
+    checkout -> deps -> compile;
+    deps [label="resolve\ndependencies"];
+  }
+  subgraph cluster_test {
+    label="Verify (in parallel)"; style="rounded,filled"; fillcolor="#F0FDFA"; color="#99F6E4";
+    node [fillcolor="#CCFBF1", color="#0D9488"];
+    unit [label="unit tests"]; lint; snapshot [label="snapshot\ntests"]; audit [label="licence\naudit"];
+  }
+  subgraph cluster_ship {
+    label="Ship"; style="rounded,filled"; fillcolor="#FFFBEB"; color="#FDE68A";
+    node [fillcolor="#FEF3C7", color="#D97706"];
+    package [label="sign and\npackage"]; staging;
+    approve [label="manual\napproval", shape=diamond, style=filled, height=0.9];
+    prod [label="production", fillcolor="#D97706", fontcolor=white];
+    package -> staging -> approve;
+    approve -> prod [label="yes"];
+  }
+  rollback [label="roll back", shape=octagon, fillcolor="#FFF1F2", color="#E11D48"];
+
+  push -> checkout;
+  compile -> {unit lint snapshot audit};
+  lint -> package [ltail=cluster_test, lhead=cluster_ship];
+  approve -> rollback [label="no", style=dashed, color="#E11D48", fontcolor="#E11D48"];
+  prod -> rollback [label="alerts", style=dotted, color="#E11D48", fontcolor="#E11D48", constraint=false];
+}

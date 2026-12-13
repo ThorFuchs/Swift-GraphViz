@@ -22,7 +22,7 @@ let bridge: Target = FileManager.default.fileExists(atPath: Context.packageDirec
 let package = Package(
     name: "Swift-GraphViz",
     // visionOS needs Rust's standard library built from source (a tier 3 target).
-    platforms: [.macOS(.v14), .iOS(.v17)],
+    platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "GraphViz", targets: ["GraphViz"]),
     ],

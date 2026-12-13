@@ -1,0 +1,12 @@
+digraph recipe {
+  node [shape=plaintext];
+  card [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+      <TR><TD><B>Pancakes</B></TD></TR>
+      <TR><TD ALIGN="LEFT">2 eggs</TD></TR>
+      <TR><TD ALIGN="LEFT">250 ml milk</TD></TR>
+      <TR><TD ALIGN="LEFT">120 g flour</TD></TR>
+    </TABLE>>];
+  pan [label=<Hot pan, <I>medium heat</I>>];
+  card -> pan;
+}

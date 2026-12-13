@@ -25,6 +25,14 @@ The XML declaration, the doctype (which names an external DTD) and Graphviz's
 comments before the root element are removed, so the SVG can be embedded in
 HTML or passed to usvg as it is.
 
+The drawn edges are compared with the graph's edges. Graphviz leaves an edge
+out when it can't route it — for example dot's flat edge to a record field
+between two adjacent nodes of the same rank — and its own message doesn't say
+that the drawing is incomplete, so ``GraphvizSVG/warnings`` then names every
+missing edge: `Warning: the edge c -> a:x could not be drawn and is missing
+from the SVG`. Invisible edges, patchwork (which draws no edges), graphs with
+`layers` or a `viewport`, and fdp's edges to clusters aren't checked.
+
 ## Limits
 
 ``GraphvizEngine/maximumSourceLength`` is 1,000,000 UTF-8 bytes. A graph has at

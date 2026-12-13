@@ -1,0 +1,7 @@
+digraph lines {
+  rankdir=LR;
+  author -> editor [label="draft"];
+  editor -> author [label="notes", style=dashed];
+  editor -> printer [label="final", style=bold];
+  printer -> archive [label="copy", style=dotted, arrowhead=empty];
+}

@@ -1,0 +1,10 @@
+graph wifi {
+  layout=twopi;
+  root=router;
+  router -- laptop;
+  router -- phone;
+  router -- tablet;
+  router -- "smart TV";
+  router -- thermostat;
+  router -- printer;
+}

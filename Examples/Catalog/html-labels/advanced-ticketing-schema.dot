@@ -1,0 +1,43 @@
+digraph schema {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.6, ranksep=1.1, label="Ticketing schema", labelloc=t, fontsize=13, fontcolor="#334155"];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=10, fontcolor="#334155"];
+  edge  [color="#475569", arrowsize=0.7, arrowhead=crow, arrowtail=tee, dir=both];
+
+  event [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#4F46E5">
+      <TR><TD BGCOLOR="#4F46E5" COLSPAN="2"><FONT COLOR="white"><B>event</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>id</U></TD><TD PORT="id" ALIGN="LEFT"><FONT COLOR="#64748B">uuid</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">title</TD><TD ALIGN="LEFT"><FONT COLOR="#64748B">text</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">starts_at</TD><TD ALIGN="LEFT"><FONT COLOR="#64748B">timestamptz</FONT></TD></TR>
+      <TR><TD PORT="venue" ALIGN="LEFT" BGCOLOR="#EEF2FF">venue_id</TD><TD ALIGN="LEFT" BGCOLOR="#EEF2FF"><FONT COLOR="#64748B">uuid</FONT></TD></TR>
+    </TABLE>>];
+
+  venue [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#0D9488">
+      <TR><TD BGCOLOR="#0D9488" COLSPAN="2"><FONT COLOR="white"><B>venue</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>id</U></TD><TD PORT="id" ALIGN="LEFT"><FONT COLOR="#64748B">uuid</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT"><FONT COLOR="#64748B">text</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">capacity</TD><TD ALIGN="LEFT"><FONT COLOR="#64748B">int</FONT></TD></TR>
+    </TABLE>>];
+
+  ticket [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#D97706">
+      <TR><TD BGCOLOR="#D97706" COLSPAN="2"><FONT COLOR="white"><B>ticket</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>id</U></TD><TD ALIGN="LEFT"><FONT COLOR="#64748B">uuid</FONT></TD></TR>
+      <TR><TD PORT="event" ALIGN="LEFT" BGCOLOR="#FFFBEB">event_id</TD><TD ALIGN="LEFT" BGCOLOR="#FFFBEB"><FONT COLOR="#64748B">uuid</FONT></TD></TR>
+      <TR><TD PORT="buyer" ALIGN="LEFT" BGCOLOR="#FFFBEB">buyer_id</TD><TD ALIGN="LEFT" BGCOLOR="#FFFBEB"><FONT COLOR="#64748B">uuid</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">seat</TD><TD ALIGN="LEFT"><FONT COLOR="#64748B">varchar(8)</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">price</TD><TD ALIGN="LEFT"><FONT COLOR="#64748B">numeric(8,2)</FONT></TD></TR>
+    </TABLE>>];
+
+  buyer [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#E11D48">
+      <TR><TD BGCOLOR="#E11D48" COLSPAN="2"><FONT COLOR="white"><B>buyer</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>id</U></TD><TD PORT="id" ALIGN="LEFT"><FONT COLOR="#64748B">uuid</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">email</TD><TD ALIGN="LEFT"><FONT COLOR="#64748B">citext</FONT></TD></TR>
+    </TABLE>>];
+
+  venue:id:e -> event:venue:w;
+  event:id:e -> ticket:event:w;
+  buyer:id:e -> ticket:buyer:w;
+}

@@ -24,6 +24,10 @@ PDF and PNG come from [Swift-VectorKit](https://github.com/ThorFuchs/Swift-Vecto
 also without WebKit; the two Rust bridges share an app because each exports
 only its C API.
 
+[`Examples/Catalog`](Examples/Catalog) holds 45 example graphs, a simple, an
+advanced and a showcase graph for every layout engine and for clusters, shapes,
+edge styles, HTML-like and record labels, ranks and ports.
+
 ## Installation
 
 Add the package to `Package.swift`:
@@ -38,7 +42,7 @@ bridge from the GitHub release; no Rust toolchain is needed.
 ## Requirements
 
 - Swift 6.4 tools and Xcode 27.2 or newer.
-- macOS 14 or iOS 17. visionOS isn't supported yet: Rust has no prebuilt
+- macOS 15 or iOS 18. visionOS isn't supported yet: Rust has no prebuilt
   standard library for it.
 
 ## How it works
@@ -48,6 +52,11 @@ every attribute, lays the graph out and checks the SVG before returning it.
 It is prelinked into an XCFramework that exports only its C API, so it can
 share an app with other Rust libraries such as the Swift-VectorKit and
 Swift-Typst bridges. See [RELEASING.md](RELEASING.md) for the bridge release.
+
+When Graphviz can't route an edge and leaves it out, `GraphvizSVG.warnings`
+names the missing edge. Known limitations of the bundled engine, such as text
+measurement of non-ASCII characters, are listed with reproductions in
+[Documentation/KNOWN-UPSTREAM-ISSUES.md](Documentation/KNOWN-UPSTREAM-ISSUES.md).
 
 ## License
 

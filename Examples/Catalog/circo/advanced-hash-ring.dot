@@ -1,0 +1,17 @@
+graph ring {
+  graph [layout=circo, fontname="Helvetica", fontcolor="#334155", label="Consistent hashing ring with virtual nodes", labelloc=t, fontsize=13, mindist=0.5];
+  node  [shape=circle, style=filled, fontname="Helvetica", fontsize=9, width=0.55, fixedsize=true, color="#FFFFFF", penwidth=2, fontcolor="#FFFFFF"];
+  edge  [color="#CBD5E1", penwidth=3];
+
+  node [fillcolor="#4F46E5"]; a1 [label="A1"]; a2 [label="A2"]; a3 [label="A3"];
+  node [fillcolor="#0D9488"]; b1 [label="B1"]; b2 [label="B2"]; b3 [label="B3"];
+  node [fillcolor="#D97706"]; c1 [label="C1"]; c2 [label="C2"]; c3 [label="C3"];
+  node [fillcolor="#E11D48"]; d1 [label="D1"]; d2 [label="D2"]; d3 [label="D3"];
+
+  a1 -- b1 -- c1 -- a2 -- d1 -- b2 -- c2 -- d2 -- a3 -- b3 -- c3 -- d3 -- a1;
+
+  node [shape=box, style="rounded,filled", fillcolor="#FFFBEB", color="#F59E0B", fontcolor="#334155", fixedsize=false, fontsize=8, penwidth=1, width=0, height=0];
+  edge [penwidth=1, style=dashed, color="#F59E0B"];
+  k1 [label="user:42"]; k2 [label="cart:9f"]; k3 [label="img:avatar"];
+  k1 -- b2; k2 -- a3; k3 -- d1;
+}

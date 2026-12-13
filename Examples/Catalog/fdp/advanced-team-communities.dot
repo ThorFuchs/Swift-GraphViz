@@ -1,0 +1,26 @@
+graph communities {
+  graph [layout=fdp, fontname="Helvetica", fontcolor="#334155", label="Who talks to whom: three teams", labelloc=t, fontsize=13, K=0.7];
+  node  [shape=circle, style=filled, fontname="Helvetica", fontsize=9, width=0.45, fixedsize=true, color="#FFFFFF", penwidth=1.5];
+  edge  [color="#94A3B8"];
+
+  subgraph cluster_design {
+    label="Design"; style="rounded,filled"; fillcolor="#FFF1F2"; color="#FDA4AF"; fontcolor="#E11D48";
+    node [fillcolor="#E11D48", fontcolor="#FFFFFF"];
+    Ana; Bo; Cleo; Dev;
+    Ana -- Bo; Ana -- Cleo; Bo -- Cleo; Cleo -- Dev;
+  }
+  subgraph cluster_eng {
+    label="Engineering"; style="rounded,filled"; fillcolor="#EEF2FF"; color="#A5B4FC"; fontcolor="#4F46E5";
+    node [fillcolor="#4F46E5", fontcolor="#FFFFFF"];
+    Eli; Fay; Gus; Hal; Ivy;
+    Eli -- Fay; Eli -- Gus; Fay -- Gus; Gus -- Hal; Hal -- Ivy; Fay -- Ivy;
+  }
+  subgraph cluster_ops {
+    label="Operations"; style="rounded,filled"; fillcolor="#F0FDFA"; color="#5EEAD4"; fontcolor="#0D9488";
+    node [fillcolor="#0D9488", fontcolor="#FFFFFF"];
+    Jo; Kai; Lu;
+    Jo -- Kai; Kai -- Lu; Jo -- Lu;
+  }
+  edge [style=dashed, color="#F59E0B", penwidth=1.5];
+  Dev -- Eli; Cleo -- Fay; Ivy -- Jo; Hal -- Kai;
+}

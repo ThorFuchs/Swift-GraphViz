@@ -1,0 +1,77 @@
+graph codebase {
+  graph [layout=patchwork, pad=0.2, fontname="Helvetica", fontcolor="#334155",
+         label=<<FONT POINT-SIZE="16"><B>Inside Glimmer, an open-source photo editor</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">421 thousand lines of code by module, area and file; tile area is proportional to size</FONT><BR/> >,
+         labelloc=t];
+  node  [style=filled, shape=box, fontname="Helvetica", fontsize=10, fontcolor="#334155", penwidth=1.5, color="#FFFFFF"];
+
+  subgraph cluster_core {
+    label="Core"; style=filled; fillcolor="#4F46E5"; color="#FFFFFF"; penwidth=3;
+    subgraph cluster_core_image_buffers {
+      label="Image buffers"; style=filled; fillcolor="#4F46E5"; color="#FFFFFF"; penwidth=1.5;
+      "tiles" [area=42, fillcolor="#E0E7FF", label=<<FONT POINT-SIZE="7" COLOR="#4F46E5"><B>CORE</B><BR/>image buffers</FONT><BR/>tiles<BR/><FONT COLOR="#64748B">42k lines</FONT>>];
+      "color spaces" [area=28, fillcolor="#E0E7FF", label=<<FONT POINT-SIZE="7" COLOR="#4F46E5"><B>CORE</B><BR/>image buffers</FONT><BR/>color spaces<BR/><FONT COLOR="#64748B">28k lines</FONT>>];
+      "undo history" [area=19, fillcolor="#E0E7FF", label=<<FONT POINT-SIZE="7" COLOR="#4F46E5"><B>CORE</B><BR/>image buffers</FONT><BR/>undo history<BR/><FONT COLOR="#64748B">19k lines</FONT>>];
+    }
+    subgraph cluster_core_file_formats {
+      label="File formats"; style=filled; fillcolor="#4F46E5"; color="#FFFFFF"; penwidth=1.5;
+      "raw decoder" [area=36, fillcolor="#C7D2FE", label=<<FONT POINT-SIZE="7" COLOR="#4F46E5"><B>CORE</B><BR/>file formats</FONT><BR/>raw decoder<BR/><FONT COLOR="#64748B">36k lines</FONT>>];
+      "jpeg" [area=14, fillcolor="#C7D2FE", label=<<FONT POINT-SIZE="7" COLOR="#4F46E5"><B>CORE</B><BR/>file formats</FONT><BR/>jpeg<BR/><FONT COLOR="#64748B">14k lines</FONT>>];
+      "png" [area=13, fillcolor="#C7D2FE", label=<<FONT POINT-SIZE="7" COLOR="#4F46E5"><B>CORE</B><BR/>file formats</FONT><BR/>png<BR/><FONT COLOR="#64748B">13k lines</FONT>>];
+      "tiff" [area=11, fillcolor="#C7D2FE", label=<<FONT POINT-SIZE="7" COLOR="#4F46E5"><B>CORE</B><BR/>file formats</FONT><BR/>tiff<BR/><FONT COLOR="#64748B">11k lines</FONT>>];
+    }
+  }
+  subgraph cluster_filters {
+    label="Filters"; style=filled; fillcolor="#0D9488"; color="#FFFFFF"; penwidth=3;
+    subgraph cluster_filters_tonal {
+      label="Tonal"; style=filled; fillcolor="#0D9488"; color="#FFFFFF"; penwidth=1.5;
+      "curves" [area=17, fillcolor="#CCFBF1", label=<<FONT POINT-SIZE="7" COLOR="#0D9488"><B>FILTERS</B><BR/>tonal</FONT><BR/>curves<BR/><FONT COLOR="#64748B">17k lines</FONT>>];
+      "levels" [area=8, fillcolor="#CCFBF1", label=<<FONT POINT-SIZE="7" COLOR="#0D9488"><B>FILTERS</B><BR/>tonal</FONT><BR/>levels<BR/><FONT COLOR="#64748B">8k lines</FONT>>];
+      "exposure" [area=6, fillcolor="#CCFBF1", label=<<FONT POINT-SIZE="7" COLOR="#0D9488"><B>FILTERS</B><BR/>tonal</FONT><BR/>exposure<BR/><FONT COLOR="#64748B">6k lines</FONT>>];
+    }
+    subgraph cluster_filters_spatial {
+      label="Spatial"; style=filled; fillcolor="#0D9488"; color="#FFFFFF"; penwidth=1.5;
+      "blur" [area=12, fillcolor="#99F6E4", label=<<FONT POINT-SIZE="7" COLOR="#0D9488"><B>FILTERS</B><BR/>spatial</FONT><BR/>blur<BR/><FONT COLOR="#64748B">12k lines</FONT>>];
+      "sharpen" [area=9, fillcolor="#99F6E4", label=<<FONT POINT-SIZE="7" COLOR="#0D9488"><B>FILTERS</B><BR/>spatial</FONT><BR/>sharpen<BR/><FONT COLOR="#64748B">9k lines</FONT>>];
+      "denoise" [area=31, fillcolor="#99F6E4", label=<<FONT POINT-SIZE="7" COLOR="#0D9488"><B>FILTERS</B><BR/>spatial</FONT><BR/>denoise<BR/><FONT COLOR="#64748B">31k lines</FONT>>];
+    }
+  }
+  subgraph cluster_interface {
+    label="Interface"; style=filled; fillcolor="#F97362"; color="#FFFFFF"; penwidth=3;
+    subgraph cluster_interface_canvas {
+      label="Canvas"; style=filled; fillcolor="#F97362"; color="#FFFFFF"; penwidth=1.5;
+      "zoom and pan" [area=15, fillcolor="#FFE4DE", label=<<FONT POINT-SIZE="7" COLOR="#F97362"><B>INTERFACE</B><BR/>canvas</FONT><BR/>zoom and pan<BR/><FONT COLOR="#64748B">15k lines</FONT>>];
+      "overlays" [area=10, fillcolor="#FFE4DE", label=<<FONT POINT-SIZE="7" COLOR="#F97362"><B>INTERFACE</B><BR/>canvas</FONT><BR/>overlays<BR/><FONT COLOR="#64748B">10k lines</FONT>>];
+    }
+    subgraph cluster_interface_panels {
+      label="Panels"; style=filled; fillcolor="#F97362"; color="#FFFFFF"; penwidth=1.5;
+      "layers" [area=18, fillcolor="#FECDD3", label=<<FONT POINT-SIZE="7" COLOR="#F97362"><B>INTERFACE</B><BR/>panels</FONT><BR/>layers<BR/><FONT COLOR="#64748B">18k lines</FONT>>];
+      "histogram" [area=7, fillcolor="#FECDD3", label=<<FONT POINT-SIZE="7" COLOR="#F97362"><B>INTERFACE</B><BR/>panels</FONT><BR/>histogram<BR/><FONT COLOR="#64748B">7k lines</FONT>>];
+      "presets" [area=9, fillcolor="#FECDD3", label=<<FONT POINT-SIZE="7" COLOR="#F97362"><B>INTERFACE</B><BR/>panels</FONT><BR/>presets<BR/><FONT COLOR="#64748B">9k lines</FONT>>];
+    }
+  }
+  subgraph cluster_plugins {
+    label="Plugins"; style=filled; fillcolor="#D97706"; color="#FFFFFF"; penwidth=3;
+    subgraph cluster_plugins_scripting {
+      label="Scripting"; style=filled; fillcolor="#D97706"; color="#FFFFFF"; penwidth=1.5;
+      "bindings" [area=16, fillcolor="#FEF3C7", label=<<FONT POINT-SIZE="7" COLOR="#D97706"><B>PLUGINS</B><BR/>scripting</FONT><BR/>bindings<BR/><FONT COLOR="#64748B">16k lines</FONT>>];
+      "sandbox" [area=11, fillcolor="#FEF3C7", label=<<FONT POINT-SIZE="7" COLOR="#D97706"><B>PLUGINS</B><BR/>scripting</FONT><BR/>sandbox<BR/><FONT COLOR="#64748B">11k lines</FONT>>];
+    }
+    subgraph cluster_plugins_bundled {
+      label="Bundled"; style=filled; fillcolor="#D97706"; color="#FFFFFF"; penwidth=1.5;
+      "film looks" [area=12, fillcolor="#FDE68A", label=<<FONT POINT-SIZE="7" COLOR="#D97706"><B>PLUGINS</B><BR/>bundled</FONT><BR/>film looks<BR/><FONT COLOR="#64748B">12k lines</FONT>>];
+      "panorama" [area=21, fillcolor="#FDE68A", label=<<FONT POINT-SIZE="7" COLOR="#D97706"><B>PLUGINS</B><BR/>bundled</FONT><BR/>panorama<BR/><FONT COLOR="#64748B">21k lines</FONT>>];
+    }
+  }
+  subgraph cluster_tests {
+    label="Tests"; style=filled; fillcolor="#8B5CF6"; color="#FFFFFF"; penwidth=3;
+    subgraph cluster_tests_golden_images {
+      label="Golden images"; style=filled; fillcolor="#8B5CF6"; color="#FFFFFF"; penwidth=1.5;
+      "fixtures" [area=24, fillcolor="#EDE9FE", label=<<FONT POINT-SIZE="7" COLOR="#8B5CF6"><B>TESTS</B><BR/>golden images</FONT><BR/>fixtures<BR/><FONT COLOR="#64748B">24k lines</FONT>>];
+    }
+    subgraph cluster_tests_unit {
+      label="Unit"; style=filled; fillcolor="#8B5CF6"; color="#FFFFFF"; penwidth=1.5;
+      "core tests" [area=19, fillcolor="#DDD6FE", label=<<FONT POINT-SIZE="7" COLOR="#8B5CF6"><B>TESTS</B><BR/>unit</FONT><BR/>core tests<BR/><FONT COLOR="#64748B">19k lines</FONT>>];
+      "filter tests" [area=13, fillcolor="#DDD6FE", label=<<FONT POINT-SIZE="7" COLOR="#8B5CF6"><B>TESTS</B><BR/>unit</FONT><BR/>filter tests<BR/><FONT COLOR="#64748B">13k lines</FONT>>];
+    }
+  }
+}

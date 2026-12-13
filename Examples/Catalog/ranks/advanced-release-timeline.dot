@@ -1,0 +1,32 @@
+digraph timeline {
+  graph [fontname="Helvetica", fontsize=12, fontcolor="#334155", label="Lumen editor: four years of releases", labelloc=t,
+         nodesep=0.3, ranksep=0.35, newrank=true];
+  node  [fontname="Helvetica", fontsize=10, fontcolor="#334155", shape=box, style="rounded,filled", fillcolor="#EEF2FF", color="#4F46E5"];
+  edge  [color="#94A3B8", arrowsize=0.6];
+
+  // The time axis: one node per year, chained invisibly from top to bottom
+  node [shape=plaintext, style="", fontsize=11, fontcolor="#64748B"];
+  y2023 [label="2023"]; y2024 [label="2024"]; y2025 [label="2025"]; y2026 [label="2026"];
+  y2023 -> y2024 -> y2025 -> y2026 [color="#CBD5E1", arrowhead=none, penwidth=2];
+
+  node [shape=box, style="rounded,filled", fontsize=10, fontcolor="#334155"];
+  v01 [label="0.1 first preview"];
+  v05 [label="0.5 plugins"];
+  v10 [label="1.0 stable", fillcolor="#F0FDFA", color="#0D9488", penwidth=2];
+  v11 [label="1.1 split view"];
+  v12 [label="1.2 themes"];
+  v20 [label="2.0 new core", fillcolor="#F0FDFA", color="#0D9488", penwidth=2];
+  lsp [label="language server", fillcolor="#FFFBEB", color="#D97706"];
+  mobile [label="tablet app", fillcolor="#FFFBEB", color="#D97706"];
+  v21 [label="2.1 collaboration"];
+
+  v01 -> v05 -> v10 -> v11 -> v12 -> v20 -> v21;
+  v05 -> lsp -> v20 [style=dashed];
+  v12 -> mobile [style=dashed];
+
+  // Pin each release to its year
+  { rank=same; y2023; v01; v05; }
+  { rank=same; y2024; v10; lsp; }
+  { rank=same; y2025; v11; v12; mobile; }
+  { rank=same; y2026; v20; v21; }
+}

@@ -1,0 +1,6 @@
+digraph book {
+  node [shape=record];
+  book   [label="{Book|title: The Salt Road|<a> author|pages: 312}"];
+  author [label="{Author|name: M. Okoro|born: 1971}"];
+  book:a -> author;
+}

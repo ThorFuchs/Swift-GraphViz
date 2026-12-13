@@ -1,0 +1,91 @@
+graph pollinators {
+  graph [layout=sfdp, overlap=prism, K=0.35, repulsiveforce=1.6, pad=0.3, outputorder=edgesfirst,
+         fontname="Helvetica", fontcolor="#334155",
+         label=<<FONT POINT-SIZE="16"><B>Pollinator visits across five habitats</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">155 plant and insect species, 201 observed visits; node size follows the number of partners</FONT><BR/> >,
+         labelloc=t];
+  node  [shape=circle, style=filled, label="", fixedsize=true, penwidth=1.2, fontname="Helvetica", fontsize=9];
+  edge  [color="#CBD5E1", penwidth=0.7];
+
+  // Meadow
+  node [color="#0D9488", fillcolor="#CCFBF1"];
+  me0 [label="Meadow", fillcolor="#0D9488", fontcolor="#FFFFFF", fixedsize=false, shape=box, style="rounded,filled"]; me1 [width=0.31]; me2 [width=0.31]; me3 [width=0.38];
+  me4 [width=0.21]; me5 [width=0.21]; me6 [width=0.17]; me7 [width=0.21];
+  me8 [width=0.17]; me9 [width=0.21]; me10 [width=0.14]; me11 [width=0.14];
+  me12 [width=0.17]; me13 [width=0.21]; me14 [width=0.14]; me15 [width=0.14];
+  me16 [width=0.14]; me17 [width=0.17]; me18 [width=0.17]; me19 [width=0.14];
+  me20 [width=0.14]; me21 [width=0.14]; me22 [width=0.21]; me23 [width=0.14];
+  me24 [width=0.14]; me25 [width=0.17]; me26 [width=0.14];
+
+  // Orchard
+  node [color="#4F46E5", fillcolor="#E0E7FF"];
+  or0 [label="Orchard", fillcolor="#4F46E5", fontcolor="#FFFFFF", fixedsize=false, shape=box, style="rounded,filled"]; or1 [width=0.50]; or2 [width=0.24]; or3 [width=0.21];
+  or4 [width=0.31]; or5 [width=0.21]; or6 [width=0.24]; or7 [width=0.28];
+  or8 [width=0.14]; or9 [width=0.21]; or10 [width=0.17]; or11 [width=0.17];
+  or12 [width=0.14]; or13 [width=0.14]; or14 [width=0.14]; or15 [width=0.17];
+  or16 [width=0.17]; or17 [width=0.17]; or18 [width=0.14]; or19 [width=0.14];
+  or20 [width=0.14]; or21 [width=0.14]; or22 [width=0.14]; or23 [width=0.14];
+  or24 [width=0.21]; or25 [width=0.14]; or26 [width=0.17]; or27 [width=0.14];
+  or28 [width=0.17]; or29 [width=0.14]; or30 [width=0.14]; or31 [width=0.17];
+  or32 [width=0.14];
+
+  // Wetland
+  node [color="#0EA5E9", fillcolor="#E0F2FE"];
+  we0 [label="Wetland", fillcolor="#0EA5E9", fontcolor="#FFFFFF", fixedsize=false, shape=box, style="rounded,filled"]; we1 [width=0.38]; we2 [width=0.28]; we3 [width=0.35];
+  we4 [width=0.21]; we5 [width=0.31]; we6 [width=0.31]; we7 [width=0.17];
+  we8 [width=0.24]; we9 [width=0.21]; we10 [width=0.17]; we11 [width=0.17];
+  we12 [width=0.17]; we13 [width=0.14]; we14 [width=0.17]; we15 [width=0.14];
+  we16 [width=0.17]; we17 [width=0.17]; we18 [width=0.14]; we19 [width=0.14];
+  we20 [width=0.21]; we21 [width=0.17]; we22 [width=0.14]; we23 [width=0.17];
+  we24 [width=0.17]; we25 [width=0.14]; we26 [width=0.14]; we27 [width=0.14];
+  we28 [width=0.14];
+
+  // Hedgerow
+  node [color="#F97362", fillcolor="#FFE4DE"];
+  he0 [label="Hedgerow", fillcolor="#F97362", fontcolor="#FFFFFF", fixedsize=false, shape=box, style="rounded,filled"]; he1 [width=0.35]; he2 [width=0.28]; he3 [width=0.28];
+  he4 [width=0.31]; he5 [width=0.24]; he6 [width=0.21]; he7 [width=0.31];
+  he8 [width=0.21]; he9 [width=0.14]; he10 [width=0.17]; he11 [width=0.14];
+  he12 [width=0.21]; he13 [width=0.17]; he14 [width=0.14]; he15 [width=0.14];
+  he16 [width=0.21]; he17 [width=0.17]; he18 [width=0.14]; he19 [width=0.17];
+  he20 [width=0.17]; he21 [width=0.14]; he22 [width=0.14]; he23 [width=0.17];
+  he24 [width=0.14]; he25 [width=0.14]; he26 [width=0.21]; he27 [width=0.14];
+  he28 [width=0.14]; he29 [width=0.14]; he30 [width=0.17]; he31 [width=0.14];
+  he32 [width=0.14]; he33 [width=0.14];
+
+  // Moorland
+  node [color="#8B5CF6", fillcolor="#EDE9FE"];
+  mo0 [label="Moorland", fillcolor="#8B5CF6", fontcolor="#FFFFFF", fixedsize=false, shape=box, style="rounded,filled"]; mo1 [width=0.31]; mo2 [width=0.21]; mo3 [width=0.24];
+  mo4 [width=0.28]; mo5 [width=0.24]; mo6 [width=0.31]; mo7 [width=0.24];
+  mo8 [width=0.17]; mo9 [width=0.14]; mo10 [width=0.21]; mo11 [width=0.17];
+  mo12 [width=0.17]; mo13 [width=0.14]; mo14 [width=0.21]; mo15 [width=0.17];
+  mo16 [width=0.14]; mo17 [width=0.21]; mo18 [width=0.17]; mo19 [width=0.14];
+  mo20 [width=0.14]; mo21 [width=0.21]; mo22 [width=0.17]; mo23 [width=0.17];
+  mo24 [width=0.21]; mo25 [width=0.14]; mo26 [width=0.14]; mo27 [width=0.17];
+  mo28 [width=0.14]; mo29 [width=0.14]; mo30 [width=0.17]; mo31 [width=0.17];
+
+  he0 -- he1; he0 -- he11; he0 -- he13; he0 -- he32; he0 -- he4; he0 -- he5; he0 -- he6; he0 -- he7;
+  he0 -- mo6; he1 -- he16; he1 -- he2; he1 -- he3; he1 -- he7; he1 -- he8; he1 -- he9; he10 -- he12;
+  he12 -- he13; he12 -- he22; he16 -- he17; he16 -- he21; he17 -- he30; he19 -- he33; he2 -- he15; he2 -- he30;
+  he2 -- he8; he2 -- mo0; he20 -- he26; he26 -- he28; he3 -- he10; he3 -- he14; he3 -- he24; he3 -- he4;
+  he4 -- he18; he4 -- he26; he4 -- he31; he5 -- he19; he6 -- he23; he6 -- he29; he7 -- he20; he7 -- he25;
+  he7 -- he27; he8 -- he23; me0 -- me1; me0 -- me11; me0 -- me16; me0 -- me3; me0 -- me4; me0 -- me5;
+  me0 -- we5; me1 -- me17; me1 -- me2; me1 -- me7; me1 -- me8; me1 -- or4; me12 -- me22; me13 -- me18;
+  me13 -- me25; me17 -- me22; me2 -- he5; me2 -- me10; me2 -- me26; me2 -- me7; me2 -- me9; me22 -- me24;
+  me3 -- me12; me3 -- me13; me3 -- me14; me3 -- me15; me3 -- me19; me3 -- me20; me3 -- me21; me4 -- he4;
+  me4 -- or7; me5 -- me18; me5 -- me6; me6 -- we6; me7 -- me9; me8 -- me25; me9 -- me23; mo0 -- mo1;
+  mo0 -- mo11; mo0 -- mo15; mo0 -- mo16; mo0 -- mo2; mo0 -- mo20; mo0 -- mo3; mo0 -- mo4; mo0 -- mo5;
+  mo1 -- mo10; mo1 -- mo13; mo1 -- mo14; mo1 -- mo6; mo1 -- mo8; mo10 -- mo12; mo10 -- mo22; mo11 -- mo18;
+  mo12 -- mo24; mo14 -- mo19; mo14 -- mo27; mo15 -- mo17; mo17 -- mo30; mo2 -- mo3; mo2 -- mo4; mo21 -- mo23;
+  mo21 -- mo28; mo24 -- mo26; mo3 -- mo17; mo3 -- mo21; mo4 -- mo18; mo4 -- mo23; mo4 -- mo31; mo5 -- mo22;
+  mo5 -- mo29; mo6 -- mo24; mo6 -- mo27; mo6 -- mo7; mo7 -- mo25; mo7 -- mo30; mo7 -- mo31; mo8 -- mo9;
+  or0 -- or1; or0 -- or13; or0 -- or19; or0 -- or2; or0 -- or23; or0 -- or4; or0 -- or5; or0 -- or9;
+  or1 -- he7; or1 -- or10; or1 -- or11; or1 -- or12; or1 -- or20; or1 -- or22; or1 -- or24; or1 -- or27;
+  or1 -- or3; or1 -- or30; or1 -- or6; or10 -- or15; or11 -- or24; or16 -- or28; or17 -- or31; or2 -- or15;
+  or2 -- or28; or2 -- or31; or24 -- or25; or3 -- or16; or3 -- or32; or4 -- or14; or4 -- or18; or4 -- or6;
+  or4 -- or8; or5 -- or29; or6 -- he5; or6 -- or7; or7 -- or17; or7 -- or26; or9 -- or21; or9 -- or26;
+  we0 -- we1; we0 -- we11; we0 -- we2; we0 -- we23; we0 -- we3; we0 -- we5; we1 -- we12; we1 -- we15;
+  we1 -- we17; we1 -- we6; we1 -- we7; we1 -- we8; we1 -- we9; we10 -- we11; we12 -- we13; we14 -- we24;
+  we2 -- we14; we2 -- we19; we2 -- we20; we2 -- we4; we20 -- we25; we21 -- we28; we3 -- mo6; we3 -- we17;
+  we3 -- we21; we3 -- we4; we3 -- we6; we3 -- we9; we4 -- we16; we5 -- mo5; we5 -- we10; we5 -- we18;
+  we5 -- we24; we6 -- or7; we6 -- we26; we6 -- we27; we7 -- or5; we8 -- we16; we8 -- we20; we8 -- we22;
+  we9 -- we23;
+}

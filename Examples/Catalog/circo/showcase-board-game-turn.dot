@@ -1,0 +1,41 @@
+graph turn_cycle {
+  graph [layout=circo, mindist=1.1, pad=0.3, fontname="Helvetica", fontcolor="#334155",
+         label=<<FONT POINT-SIZE="16"><B>One turn of Tidewater, a board game</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">circo draws every cycle as a circle: the turn in the middle, each phase's own loop around it</FONT><BR/> >,
+         labelloc=t];
+  node  [fontname="Helvetica", fontcolor="#334155", style=filled, penwidth=1.6];
+  edge  [penwidth=2];
+
+  // Draw
+  draw [label="Draw", shape=circle, width=0.95, fixedsize=true, fillcolor="#4F46E5", color="#4F46E5", fontcolor="#FFFFFF", fontsize=11];
+  draw_0 [label="shuffle", shape=box, style="rounded,filled", fillcolor="#EEF2FF", color="#4F46E5", fontsize=9]; draw_1 [label="deal 3", shape=box, style="rounded,filled", fillcolor="#EEF2FF", color="#4F46E5", fontsize=9]; draw_2 [label="discard 1", shape=box, style="rounded,filled", fillcolor="#EEF2FF", color="#4F46E5", fontsize=9];
+  draw -- draw_0 [color="#4F46E5", penwidth=1.3];
+  draw_0 -- draw_1 -- draw_2 -- draw_0 [color="#4F46E5", penwidth=1.3, style=dashed];
+
+  // Trade
+  trade [label="Trade", shape=circle, width=0.95, fixedsize=true, fillcolor="#0D9488", color="#0D9488", fontcolor="#FFFFFF", fontsize=11];
+  trade_0 [label="offer", shape=box, style="rounded,filled", fillcolor="#F0FDFA", color="#0D9488", fontsize=9]; trade_1 [label="counter", shape=box, style="rounded,filled", fillcolor="#F0FDFA", color="#0D9488", fontsize=9]; trade_2 [label="shake", shape=box, style="rounded,filled", fillcolor="#F0FDFA", color="#0D9488", fontsize=9];
+  trade -- trade_0 [color="#0D9488", penwidth=1.3];
+  trade_0 -- trade_1 -- trade_2 -- trade_0 [color="#0D9488", penwidth=1.3, style=dashed];
+
+  // Build
+  build [label="Build", shape=circle, width=0.95, fixedsize=true, fillcolor="#F97362", color="#F97362", fontcolor="#FFFFFF", fontsize=11];
+  build_0 [label="pay ore", shape=box, style="rounded,filled", fillcolor="#FFF1EE", color="#F97362", fontsize=9]; build_1 [label="place road", shape=box, style="rounded,filled", fillcolor="#FFF1EE", color="#F97362", fontsize=9]; build_2 [label="place hut", shape=box, style="rounded,filled", fillcolor="#FFF1EE", color="#F97362", fontsize=9];
+  build -- build_0 [color="#F97362", penwidth=1.3];
+  build_0 -- build_1 -- build_2 -- build_0 [color="#F97362", penwidth=1.3, style=dashed];
+
+  // Explore
+  explore [label="Explore", shape=circle, width=0.95, fixedsize=true, fillcolor="#8B5CF6", color="#8B5CF6", fontcolor="#FFFFFF", fontsize=11];
+  explore_0 [label="roll", shape=box, style="rounded,filled", fillcolor="#F5F3FF", color="#8B5CF6", fontsize=9]; explore_1 [label="move ship", shape=box, style="rounded,filled", fillcolor="#F5F3FF", color="#8B5CF6", fontsize=9]; explore_2 [label="reveal tile", shape=box, style="rounded,filled", fillcolor="#F5F3FF", color="#8B5CF6", fontsize=9];
+  explore -- explore_0 [color="#8B5CF6", penwidth=1.3];
+  explore_0 -- explore_1 -- explore_2 -- explore_0 [color="#8B5CF6", penwidth=1.3, style=dashed];
+
+  // Score
+  score [label="Score", shape=circle, width=0.95, fixedsize=true, fillcolor="#D97706", color="#D97706", fontcolor="#FFFFFF", fontsize=11];
+  score_0 [label="count huts", shape=box, style="rounded,filled", fillcolor="#FFFBEB", color="#D97706", fontsize=9]; score_1 [label="longest road", shape=box, style="rounded,filled", fillcolor="#FFFBEB", color="#D97706", fontsize=9]; score_2 [label="check 10 points", shape=box, style="rounded,filled", fillcolor="#FFFBEB", color="#D97706", fontsize=9];
+  score -- score_0 [color="#D97706", penwidth=1.3];
+  score_0 -- score_1 -- score_2 -- score_0 [color="#D97706", penwidth=1.3, style=dashed];
+
+  // The turn itself
+  edge [color="#334155", penwidth=3];
+  draw -- trade -- build -- explore -- score -- draw;
+}

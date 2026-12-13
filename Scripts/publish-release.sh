@@ -77,7 +77,7 @@ import PackageDescription
 
 let package = Package(
     name: "Consumer",
-    platforms: [.macOS(.v14), .iOS(.v17)],
+    platforms: [.macOS(.v15), .iOS(.v18)],
     dependencies: [.package(url: "https://github.com/$repo.git", exact: "$version")],
     targets: [.executableTarget(name: "Consumer", dependencies: [.product(name: "GraphViz", package: "Swift-GraphViz")])]
 )

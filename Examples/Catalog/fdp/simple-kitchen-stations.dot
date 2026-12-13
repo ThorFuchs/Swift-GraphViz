@@ -1,0 +1,11 @@
+graph kitchen {
+  layout=fdp;
+  subgraph cluster_hot {
+    label="Hot line";
+    grill -- fryer;
+    grill -- saute;
+  }
+  pass -- grill;
+  pass -- salads;
+  pass -- desserts;
+}

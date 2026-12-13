@@ -1,0 +1,15 @@
+graph pantry {
+  layout=osage;
+  subgraph cluster_top {
+    label="Top shelf";
+    flour; sugar; oats;
+  }
+  subgraph cluster_middle {
+    label="Middle shelf";
+    pasta; rice; lentils; beans;
+  }
+  subgraph cluster_bottom {
+    label="Bottom shelf";
+    potatoes; onions;
+  }
+}
