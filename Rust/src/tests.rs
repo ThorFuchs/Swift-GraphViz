@@ -195,3 +195,31 @@ fn c_interface_round_trip() {
         assert!(std::ffi::CStr::from_ptr(crate::gvz_version()).to_str().unwrap().contains("16.1.0"));
     }
 }
+
+/// Renders every example of `Examples/Catalog` with its layout engine, without warnings.
+#[test]
+fn catalog_examples_render_without_warnings() {
+    let directory = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../Examples/Catalog");
+    let manifest = std::fs::read_to_string(directory.join("catalog.json")).unwrap();
+    let value = |line: &str, key: &str| -> Option<String> {
+        let rest = line.trim().strip_prefix(&format!("\"{key}\": \""))?;
+        Some(rest[..rest.find('"')?].to_string())
+    };
+    let mut file = None;
+    let mut count = 0;
+    for line in manifest.lines() {
+        if let Some(path) = value(line, "file") {
+            file = Some(path);
+        } else if let Some(layout) = value(line, "layout") {
+            let path = file.take().expect("an example's file comes before its layout");
+            let engine = crate::render::ENGINES.iter().rposition(|name| *name == layout).expect("a known layout") as u32;
+            let source = std::fs::read_to_string(directory.join(&path)).unwrap();
+            let output = render(&source, &options(engine)).unwrap_or_else(|failure| panic!("{path}: {failure:?}"));
+            assert!(output.warnings.is_empty(), "{path}: {}", output.warnings);
+            assert!(output.width > 10.0 && output.height > 10.0, "{path}");
+            count += 1;
+        }
+    }
+    assert_eq!(count, manifest.matches("\"tier\":").count(), "every example has a layout");
+    assert!(count >= 45);
+}
