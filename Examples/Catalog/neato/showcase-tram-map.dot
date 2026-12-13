@@ -1,0 +1,39 @@
+graph tram_map {
+  graph [layout=neato, splines=true, pad=0.3, fontname="Helvetica", fontcolor="#334155",
+         label=<<FONT POINT-SIZE="16"><B>Harbourton tram network</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Every stop is pinned with pos="x,y!" in inches, the way a schematic map is drawn</FONT><BR/> >,
+         labelloc=t];
+  node  [shape=circle, width=0.2, fixedsize=true, style=filled, fillcolor="#FFFFFF", penwidth=2.5, label="",
+         xlabel="\N", fontname="Helvetica", fontsize=9, fontcolor="#334155"];
+  edge  [penwidth=5, len=1];
+
+  // Line 1, indigo: Airport to Old Mill
+  node [color="#4F46E5"]; edge [color="#4F46E5"];
+  Airport -- "Trade Hall" -- Central -- "Opera House" -- Riverside -- "Old Mill";
+  // Line 2, teal: Harbour to University
+  node [color="#0D9488"]; edge [color="#0D9488"];
+  Harbour -- "Fish Market" -- Museum -- University;
+  // Line 3, coral: the circle line
+  node [color="#F97362"]; edge [color="#F97362"];
+  Stadium -- "Fish Market" -- Central -- "Glass Works" -- "Opera House" -- Museum -- Stadium;
+  // Line 4, amber: hospital shuttle, dashed
+  node [color="#F59E0B"]; edge [color="#F59E0B", style=dashed, penwidth=3];
+  University -- Hospital -- Stadium;
+
+  // Interchanges: larger, with a dark ring. Node defaults only apply to
+  // nodes created after them, so existing stops get their attributes directly.
+  Central       [color="#334155", width=0.32, penwidth=3.2, pos="2,2.5!"];
+  "Opera House" [color="#334155", width=0.32, penwidth=3.2, pos="3.6,2.5!"];
+  "Fish Market" [color="#334155", width=0.32, penwidth=3.2, pos="2,1.2!"];
+  Museum        [color="#334155", width=0.32, penwidth=3.2, pos="3.6,1.2!"];
+  Stadium       [color="#334155", width=0.32, penwidth=3.2, pos="2.8,0!"];
+  // Termini: filled and pinned
+  Airport    [fillcolor="#4F46E5", color="#4F46E5", width=0.24, pos="0,3.4!"];
+  "Old Mill" [fillcolor="#4F46E5", color="#4F46E5", width=0.24, pos="5.6,3.4!"];
+  Harbour    [fillcolor="#0D9488", color="#0D9488", width=0.24, pos="0,0.4!"];
+  University [fillcolor="#0D9488", color="#0D9488", width=0.24, pos="5.6,0.4!"];
+  // Other stops
+  "Trade Hall"  [pos="1,2.95!"];
+  Riverside     [pos="4.6,2.95!"];
+  "Glass Works" [pos="2.8,3.3!"];
+  Hospital      [pos="4.4,0!"];
+}

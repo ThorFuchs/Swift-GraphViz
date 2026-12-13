@@ -1,0 +1,9 @@
+graph book_club {
+  layout=neato;
+  Ana -- Ben;
+  Ana -- Chloe;
+  Ben -- Chloe;
+  Chloe -- Dev;
+  Dev -- Eli;
+  Eli -- Ana;
+}

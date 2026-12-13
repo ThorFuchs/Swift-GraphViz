@@ -1,0 +1,38 @@
+digraph greenhouse {
+  graph [fontname="Helvetica", fontcolor="#334155", rankdir=LR, nodesep=0.32, ranksep=0.65, pad=0.3,
+         label=<<FONT POINT-SIZE="16"><B>Smart greenhouse controller</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Each shape tells you what kind of part it is</FONT><BR/> >,
+         labelloc=t];
+  node  [fontname="Helvetica", fontsize=10, fontcolor="#334155", style=filled, penwidth=1.4, margin="0.14,0.06"];
+  edge  [color="#94A3B8", arrowsize=0.6, penwidth=1.1, fontname="Helvetica", fontsize=8.5, fontcolor="#64748B"];
+
+  // Sensors: ellipses in sky
+  node [shape=ellipse, fillcolor="#F0F9FF", color="#0EA5E9"];
+  soil  [label="Soil moisture"];
+  light [label="Light meter"];
+  temp  [label="Thermometer"];
+
+  // Brain: a component and a 3D box
+  hub   [shape=component, label="Controller", fillcolor="#EEF2FF", color="#4F46E5", penwidth=2];
+  rules [shape=note, label="Growing rules\nbasil: 22 C\ntomato: 24 C", fillcolor="#FFFBEB", color="#D97706"];
+  log   [shape=cylinder, label="Readings\nlog", fillcolor="#F5F3FF", color="#8B5CF6"];
+
+  // Actuators: arrows and houses
+  pump  [shape=rarrow, label="Drip pump", fillcolor="#F0FDFA", color="#0D9488"];
+  lamp  [shape=star, label="Grow\nlamp", fillcolor="#FFFBEB", color="#F59E0B", width=1.1, height=1.1, fixedsize=true];
+  vent  [shape=invhouse, label="Roof vent", fillcolor="#F0FDFA", color="#0D9488"];
+  alarm [shape=octagon, label="Frost alarm", fillcolor="#FFF1F2", color="#E11D48", style="filled,bold"];
+
+  // Outputs
+  tank  [shape=cylinder, label="Rain\nbarrel", fillcolor="#F0F9FF", color="#0EA5E9"];
+  phone [shape=tab, label="Phone\nnotification", fillcolor="#FFF1EE", color="#F97362"];
+
+  {soil light temp} -> hub;
+  rules -> hub [style=dashed, arrowhead=odot];
+  hub -> log [arrowhead=none, style=dotted];
+  hub -> pump [label="dry"];
+  hub -> lamp [label="dark"];
+  hub -> vent [label="hot"];
+  hub -> alarm [label="< 3 C", color="#E11D48", fontcolor="#E11D48"];
+  tank -> pump [label="water", style=dashed, color="#0EA5E9", fontcolor="#0EA5E9"];
+  alarm -> phone;
+}

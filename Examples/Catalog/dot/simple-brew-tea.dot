@@ -1,0 +1,5 @@
+digraph tea {
+  "Boil water" -> "Warm the pot" -> "Add leaves" -> "Steep 4 minutes" -> "Pour";
+  "Add leaves" -> "Too strong?" [style=dashed];
+  "Too strong?" -> "Pour" [label="add milk"];
+}

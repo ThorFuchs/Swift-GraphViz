@@ -1,0 +1,10 @@
+graph budget {
+  layout=patchwork;
+  node [style=filled];
+  Rent [area=120];
+  Groceries [area=45];
+  Savings [area=40];
+  Transport [area=18];
+  Utilities [area=16];
+  Fun [area=15];
+}

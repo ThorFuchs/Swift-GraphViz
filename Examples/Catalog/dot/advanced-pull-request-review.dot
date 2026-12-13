@@ -1,0 +1,29 @@
+digraph review {
+  graph [fontname="Helvetica", fontsize=12, label="How a pull request gets merged", labelloc=t,
+         nodesep=0.45, ranksep=0.5];
+  node  [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#EEF2FF", color="#4F46E5"];
+  edge  [fontname="Helvetica", fontsize=9, color="#475569", arrowsize=0.7];
+
+  open     [label="Open pull request", shape=box, style="rounded,filled,bold"];
+  ci       [label="CI runs\ntests and lint"];
+  green    [label="All checks\ngreen?", shape=diamond, fillcolor="#FFFBEB", color="#B45309"];
+  fix      [label="Push a fix"];
+  review   [label="Request review"];
+  approved [label="Approved?", shape=diamond, fillcolor="#FFFBEB", color="#B45309"];
+  address  [label="Address comments"];
+  squash   [label="Squash and merge", fillcolor="#F0FDFA", color="#0D9488"];
+  release  [label="Included in\nnext release", shape=note, fillcolor="#F0FDFA", color="#0D9488"];
+
+  open -> ci -> green;
+  green -> review [label="yes"];
+  green -> fix [label="no", color="#E11D48", fontcolor="#E11D48"];
+  fix -> ci [style=dashed];
+  review -> approved;
+  approved -> squash [label="yes"];
+  approved -> address [label="changes\nrequested", color="#E11D48", fontcolor="#E11D48"];
+  address -> ci [style=dashed];
+  squash -> release;
+
+  { rank=same; green; fix; }
+  { rank=same; approved; address; }
+}

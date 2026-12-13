@@ -1,0 +1,88 @@
+graph flavour_wheel {
+  graph [layout=twopi, root=aroma, ranksep="1.0 1.25 1.1", overlap=false, pad=0.3, fontname="Helvetica", fontcolor="#334155",
+         label=<<FONT POINT-SIZE="16"><B>A coffee tasting wheel</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Families, groups and single notes on three rings around one root</FONT><BR/> >,
+         labelloc=t];
+  node  [fontname="Helvetica", fontcolor="#334155", style=filled, penwidth=1.6];
+  edge  [penwidth=1.6];
+
+  aroma [label="Aroma", shape=circle, width=1.05, fixedsize=true, fillcolor="#FFFFFF:#CBD5E1", style=radial, color="#334155", fontsize=13, penwidth=2];
+
+  // Fruity
+  node [color="#E11D48"]; edge [color="#E11D48"];
+  fruity [label="Fruity", shape=circle, width=0.85, fixedsize=true, fillcolor="#E11D48", fontcolor="#FFFFFF", fontsize=11];
+  aroma -- fruity [penwidth=3];
+  fruity_berry [label="Berry", shape=box, style="rounded,filled", fillcolor="#FFF1F2", fontsize=9.5];
+  fruity -- fruity_berry [penwidth=2];
+  fruity_blueberry [label="Blueberry", shape=plaintext, style="", fontsize=8.5, fontcolor="#E11D48"]; fruity_raspberry [label="Raspberry", shape=plaintext, style="", fontsize=8.5, fontcolor="#E11D48"]; fruity_blackcurrant [label="Blackcurrant", shape=plaintext, style="", fontsize=8.5, fontcolor="#E11D48"];
+  fruity_berry -- {fruity_blueberry fruity_raspberry fruity_blackcurrant} [penwidth=1, style=dotted];
+  fruity_citrus [label="Citrus", shape=box, style="rounded,filled", fillcolor="#FFF1F2", fontsize=9.5];
+  fruity -- fruity_citrus [penwidth=2];
+  fruity_lemon [label="Lemon", shape=plaintext, style="", fontsize=8.5, fontcolor="#E11D48"]; fruity_grapefruit [label="Grapefruit", shape=plaintext, style="", fontsize=8.5, fontcolor="#E11D48"]; fruity_orange_peel [label="Orange peel", shape=plaintext, style="", fontsize=8.5, fontcolor="#E11D48"];
+  fruity_citrus -- {fruity_lemon fruity_grapefruit fruity_orange_peel} [penwidth=1, style=dotted];
+  fruity_stone_fruit [label="Stone fruit", shape=box, style="rounded,filled", fillcolor="#FFF1F2", fontsize=9.5];
+  fruity -- fruity_stone_fruit [penwidth=2];
+  fruity_peach [label="Peach", shape=plaintext, style="", fontsize=8.5, fontcolor="#E11D48"]; fruity_apricot [label="Apricot", shape=plaintext, style="", fontsize=8.5, fontcolor="#E11D48"];
+  fruity_stone_fruit -- {fruity_peach fruity_apricot} [penwidth=1, style=dotted];
+
+  // Floral
+  node [color="#8B5CF6"]; edge [color="#8B5CF6"];
+  floral [label="Floral", shape=circle, width=0.85, fixedsize=true, fillcolor="#8B5CF6", fontcolor="#FFFFFF", fontsize=11];
+  aroma -- floral [penwidth=3];
+  floral_blossom [label="Blossom", shape=box, style="rounded,filled", fillcolor="#F5F3FF", fontsize=9.5];
+  floral -- floral_blossom [penwidth=2];
+  floral_jasmine [label="Jasmine", shape=plaintext, style="", fontsize=8.5, fontcolor="#8B5CF6"]; floral_orange_blossom [label="Orange blossom", shape=plaintext, style="", fontsize=8.5, fontcolor="#8B5CF6"];
+  floral_blossom -- {floral_jasmine floral_orange_blossom} [penwidth=1, style=dotted];
+  floral_tea_like [label="Tea-like", shape=box, style="rounded,filled", fillcolor="#F5F3FF", fontsize=9.5];
+  floral -- floral_tea_like [penwidth=2];
+  floral_black_tea [label="Black tea", shape=plaintext, style="", fontsize=8.5, fontcolor="#8B5CF6"]; floral_chamomile [label="Chamomile", shape=plaintext, style="", fontsize=8.5, fontcolor="#8B5CF6"];
+  floral_tea_like -- {floral_black_tea floral_chamomile} [penwidth=1, style=dotted];
+
+  // Sweet
+  node [color="#D97706"]; edge [color="#D97706"];
+  sweet [label="Sweet", shape=circle, width=0.85, fixedsize=true, fillcolor="#D97706", fontcolor="#FFFFFF", fontsize=11];
+  aroma -- sweet [penwidth=3];
+  sweet_sugary [label="Sugary", shape=box, style="rounded,filled", fillcolor="#FFFBEB", fontsize=9.5];
+  sweet -- sweet_sugary [penwidth=2];
+  sweet_caramel [label="Caramel", shape=plaintext, style="", fontsize=8.5, fontcolor="#D97706"]; sweet_honey [label="Honey", shape=plaintext, style="", fontsize=8.5, fontcolor="#D97706"]; sweet_maple [label="Maple", shape=plaintext, style="", fontsize=8.5, fontcolor="#D97706"];
+  sweet_sugary -- {sweet_caramel sweet_honey sweet_maple} [penwidth=1, style=dotted];
+  sweet_vanilla [label="Vanilla", shape=box, style="rounded,filled", fillcolor="#FFFBEB", fontsize=9.5];
+  sweet -- sweet_vanilla [penwidth=2];
+
+  // Nutty
+  node [color="#F97362"]; edge [color="#F97362"];
+  nutty [label="Nutty", shape=circle, width=0.85, fixedsize=true, fillcolor="#F97362", fontcolor="#FFFFFF", fontsize=11];
+  aroma -- nutty [penwidth=3];
+  nutty_nuts [label="Nuts", shape=box, style="rounded,filled", fillcolor="#FFF1EE", fontsize=9.5];
+  nutty -- nutty_nuts [penwidth=2];
+  nutty_almond [label="Almond", shape=plaintext, style="", fontsize=8.5, fontcolor="#F97362"]; nutty_hazelnut [label="Hazelnut", shape=plaintext, style="", fontsize=8.5, fontcolor="#F97362"];
+  nutty_nuts -- {nutty_almond nutty_hazelnut} [penwidth=1, style=dotted];
+  nutty_cocoa [label="Cocoa", shape=box, style="rounded,filled", fillcolor="#FFF1EE", fontsize=9.5];
+  nutty -- nutty_cocoa [penwidth=2];
+  nutty_dark_chocolate [label="Dark chocolate", shape=plaintext, style="", fontsize=8.5, fontcolor="#F97362"]; nutty_cocoa_nib [label="Cocoa nib", shape=plaintext, style="", fontsize=8.5, fontcolor="#F97362"];
+  nutty_cocoa -- {nutty_dark_chocolate nutty_cocoa_nib} [penwidth=1, style=dotted];
+
+  // Spicy
+  node [color="#0D9488"]; edge [color="#0D9488"];
+  spicy [label="Spicy", shape=circle, width=0.85, fixedsize=true, fillcolor="#0D9488", fontcolor="#FFFFFF", fontsize=11];
+  aroma -- spicy [penwidth=3];
+  spicy_warm_spice [label="Warm spice", shape=box, style="rounded,filled", fillcolor="#F0FDFA", fontsize=9.5];
+  spicy -- spicy_warm_spice [penwidth=2];
+  spicy_cinnamon [label="Cinnamon", shape=plaintext, style="", fontsize=8.5, fontcolor="#0D9488"]; spicy_clove [label="Clove", shape=plaintext, style="", fontsize=8.5, fontcolor="#0D9488"]; spicy_nutmeg [label="Nutmeg", shape=plaintext, style="", fontsize=8.5, fontcolor="#0D9488"];
+  spicy_warm_spice -- {spicy_cinnamon spicy_clove spicy_nutmeg} [penwidth=1, style=dotted];
+  spicy_pepper [label="Pepper", shape=box, style="rounded,filled", fillcolor="#F0FDFA", fontsize=9.5];
+  spicy -- spicy_pepper [penwidth=2];
+
+  // Roasted
+  node [color="#4F46E5"]; edge [color="#4F46E5"];
+  roasted [label="Roasted", shape=circle, width=0.85, fixedsize=true, fillcolor="#4F46E5", fontcolor="#FFFFFF", fontsize=11];
+  aroma -- roasted [penwidth=3];
+  roasted_cereal [label="Cereal", shape=box, style="rounded,filled", fillcolor="#EEF2FF", fontsize=9.5];
+  roasted -- roasted_cereal [penwidth=2];
+  roasted_malt [label="Malt", shape=plaintext, style="", fontsize=8.5, fontcolor="#4F46E5"]; roasted_toast [label="Toast", shape=plaintext, style="", fontsize=8.5, fontcolor="#4F46E5"];
+  roasted_cereal -- {roasted_malt roasted_toast} [penwidth=1, style=dotted];
+  roasted_smoky [label="Smoky", shape=box, style="rounded,filled", fillcolor="#EEF2FF", fontsize=9.5];
+  roasted -- roasted_smoky [penwidth=2];
+  roasted_smoke [label="Smoke", shape=plaintext, style="", fontsize=8.5, fontcolor="#4F46E5"]; roasted_ash [label="Ash", shape=plaintext, style="", fontsize=8.5, fontcolor="#4F46E5"];
+  roasted_smoky -- {roasted_smoke roasted_ash} [penwidth=1, style=dotted];
+
+}

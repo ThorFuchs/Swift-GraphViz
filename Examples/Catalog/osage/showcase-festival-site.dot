@@ -1,0 +1,41 @@
+graph festival {
+  graph [layout=osage, pack=10, packmode="array_u3", pad=0.3, fontname="Helvetica", fontcolor="#334155",
+         label=<<FONT POINT-SIZE="16"><B>Lantern Valley festival site</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Zones packed three to a row in sortv order; each box is sized to its area</FONT><BR/> >,
+         labelloc=t];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9, fontcolor="#334155", penwidth=1.2, fixedsize=true];
+
+  subgraph cluster_main {
+    label=<<B>Main arena</B>>; sortv=1; packmode="array_c2"; style="rounded,filled"; fillcolor="#EEF2FF:#FFFFFF"; gradientangle=270; color="#4F46E5"; fontcolor="#4F46E5";
+    node [fillcolor="#FFFFFF", color="#818CF8"];
+    stage [label="Big stage", width=1.8, height=1.0, fillcolor="#4F46E5", color="#4F46E5", fontcolor="#FFFFFF", fontsize=11];
+    pit [label="Dance floor", width=1.8, height=1.0, fillcolor="#E0E7FF"];
+    desk [label="Sound desk", width=0.9, height=0.5];
+    screens [label="Screens", width=0.9, height=0.5];
+  }
+  subgraph cluster_woods {
+    label=<<B>The woods</B>>; sortv=2; style="rounded,filled"; fillcolor="#F0FDFA:#FFFFFF"; gradientangle=270; color="#0D9488"; fontcolor="#0D9488";
+    node [fillcolor="#FFFFFF", color="#2DD4BF"];
+    acoustic [label="Acoustic tent", width=1.3, height=0.8, fillcolor="#CCFBF1"];
+    poetry [label="Poetry corner", width=1.0, height=0.5];
+    hammocks [label="Hammocks", width=1.0, height=0.5];
+    stars [label="Stargazing", width=1.0, height=0.5];
+  }
+  subgraph cluster_food {
+    label=<<B>Food court</B>>; sortv=3; style="rounded,filled"; fillcolor="#FFF1EE:#FFFFFF"; gradientangle=270; color="#F97362"; fontcolor="#F97362";
+    node [fillcolor="#FFFFFF", color="#FDA4AF", width=0.75, height=0.45];
+    noodles [label="Noodles"]; tacos [label="Tacos"]; curry [label="Curry"]; waffles [label="Waffles"]; juice [label="Juice"]; coffee [label="Coffee"];
+  }
+  subgraph cluster_camp {
+    label=<<B>Campsite</B>>; sortv=4; style="rounded,filled"; fillcolor="#FFFBEB:#FFFFFF"; gradientangle=270; color="#D97706"; fontcolor="#D97706";
+    node [fillcolor="#FFFFFF", color="#FCD34D"];
+    family [label="Family field", width=1.4, height=0.9, fillcolor="#FEF3C7"];
+    quiet [label="Quiet field", width=1.4, height=0.9, fillcolor="#FEF3C7"];
+    showers [label="Showers", width=0.8, height=0.45];
+    water [label="Water point", width=0.8, height=0.45];
+  }
+  subgraph cluster_welcome {
+    label=<<B>Welcome</B>>; sortv=5; style="rounded,filled"; fillcolor="#F5F3FF:#FFFFFF"; gradientangle=270; color="#8B5CF6"; fontcolor="#8B5CF6";
+    node [fillcolor="#FFFFFF", color="#C4B5FD", width=0.9, height=0.45];
+    tickets [label="Box office"]; aid [label="First aid", color="#E11D48", fontcolor="#E11D48"]; lockers [label="Lockers"]; lost [label="Lost property"];
+  }
+}

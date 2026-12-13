@@ -1,0 +1,25 @@
+graph disk {
+  graph [layout=patchwork, fontname="Helvetica", fontcolor="#334155", label="Disk usage treemap: tile area follows size on disk", labelloc=t, fontsize=13];
+  node  [style=filled, fontname="Helvetica", fontsize=10, fontcolor="#334155", color="#FFFFFF", penwidth=2];
+
+  subgraph cluster_media {
+    label="Media"; fontsize=11; style=filled; fillcolor="#4F46E5"; fontcolor="#FFFFFF";
+    node [fillcolor="#C7D2FE"];
+    Photos [area=30, label="Photos\n120 GB"]; Videos [area=52.5, label="Videos\n210 GB"]; Music [area=11.25, label="Music\n45 GB"]; Podcasts [area=3, label="Podcasts\n12 GB"];
+  }
+  subgraph cluster_dev {
+    label="Developer"; fontsize=11; style=filled; fillcolor="#0D9488"; fontcolor="#FFFFFF";
+    node [fillcolor="#99F6E4"];
+    Toolchains [area=15, label="Toolchains\n60 GB"]; Simulators [area=12, label="Simulators\n48 GB"]; "Container images" [area=8.75, label="Container images\n35 GB"]; Repos [area=5.5, label="Repos\n22 GB"]; Caches [area=3.75, label="Caches\n15 GB"];
+  }
+  subgraph cluster_docs {
+    label="Documents"; fontsize=11; style=filled; fillcolor="#D97706"; fontcolor="#FFFFFF";
+    node [fillcolor="#FDE68A"];
+    Projects [area=7.5, label="Projects\n30 GB"]; Archives [area=6.25, label="Archives\n25 GB"]; Scans [area=2, label="Scans\n8 GB"];
+  }
+  subgraph cluster_system {
+    label="System"; fontsize=11; style=filled; fillcolor="#64748B"; fontcolor="#FFFFFF";
+    node [fillcolor="#E2E8F0"];
+    "System files" [area=7, label="System\n28 GB"]; Apps [area=10, label="Apps\n40 GB"]; Swap [area=1.5, label="Swap\n6 GB"];
+  }
+}

@@ -1,0 +1,41 @@
+digraph seed_to_cup {
+  graph [fontname="Helvetica", fontsize=16, fontcolor="#334155", rankdir=LR, nodesep=0.35, ranksep=0.55,
+         label=<<B>From seed to cup</B><BR/><FONT POINT-SIZE="11" COLOR="#64748B">The journey of a single-origin coffee, farm to counter</FONT>>,
+         labelloc=t, labeljust=l, pad=0.3];
+  node  [fontname="Helvetica", fontsize=10, fontcolor="#334155", shape=box, style="rounded,filled", penwidth=1.4,
+         margin="0.18,0.08", gradientangle=270];
+  edge  [fontname="Helvetica", fontsize=8.5, fontcolor="#64748B", color="#94A3B8", arrowsize=0.65, penwidth=1.2];
+
+  // Farm: teal
+  node [fillcolor="#F0FDFA:#CCFBF1", color="#0D9488"];
+  harvest  [label="Hand-picked\ncherries", penwidth=2];
+  washed   [label="Washed\nprocess"];
+  natural  [label="Natural\n(sun-dried)"];
+  // Trade: amber
+  node [fillcolor="#FFFBEB:#FEF3C7", color="#D97706"];
+  cupping  [label="Cupping\nscore 87"];
+  export   [label="Green beans\nexported"];
+  // Roastery: coral
+  node [fillcolor="#FFF1EE:#FFE4DE", color="#F97362"];
+  roast    [label="Light roast\n9 minutes"];
+  // Café: indigo
+  node [fillcolor="#EEF2FF:#E0E7FF", color="#4F46E5"];
+  grind    [label="Grind\nto order"];
+  pour     [label="Pour-over"];
+  espresso [label="Espresso"];
+  cup      [label="Your cup", shape=circle, style="filled", fillcolor="#FFFFFF:#C7D2FE", gradientangle=0,
+            fontsize=11, width=0.95, fixedsize=true, penwidth=2.2];
+
+  harvest -> washed;
+  harvest -> natural;
+  washed -> cupping;
+  natural -> cupping;
+  cupping -> export [label="approved"];
+  cupping -> harvest [label="re-sort", style=dashed, color="#E11D48", fontcolor="#E11D48", constraint=false];
+  export -> roast [label="6 weeks at sea"];
+  roast -> grind [label="rest 5 days"];
+  grind -> pour [label="medium"];
+  grind -> espresso [label="fine"];
+  pour -> cup;
+  espresso -> cup;
+}

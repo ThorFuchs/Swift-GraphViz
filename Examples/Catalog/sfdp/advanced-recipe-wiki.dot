@@ -1,0 +1,28 @@
+graph recipe_wiki {
+  graph [layout=sfdp, overlap=prism, K=0.6, fontname="Helvetica", fontsize=12, fontcolor="#334155",
+         label="Links in a recipe wiki: dishes, ingredients and techniques", labelloc=t];
+  node  [fontname="Helvetica", fontsize=9, fontcolor="#334155", style=filled, penwidth=1.2];
+  edge  [color="#CBD5E1"];
+
+  node [shape=box, fillcolor="#EEF2FF", color="#4F46E5", style="rounded,filled"];
+  "Shakshuka"; "Risotto"; "Ramen"; "Paella"; "Pho"; "Dal"; "Gnocchi"; "Bibimbap"; "Tagine"; "Pierogi"; "Laksa"; "Moussaka"; "Ceviche"; "Gumbo";
+  node [shape=ellipse, fillcolor="#F0FDFA", color="#0D9488", style=filled];
+  "Rice"; "Egg"; "Tomato"; "Onion"; "Garlic"; "Ginger"; "Chili"; "Lentils"; "Potato"; "Noodles"; "Saffron"; "Coconut milk"; "Fish sauce"; "Lime"; "Eggplant"; "Flour"; "Stock"; "Shrimp"; "Butter"; "Parmesan";
+  node [shape=diamond, fillcolor="#FFFBEB", color="#D97706", style=filled];
+  "Braise"; "Saute"; "Simmer"; "Poach"; "Bake"; "Steam"; "Cure"; "Toast spices";
+
+  "Shakshuka" -- {"Egg" "Tomato" "Onion" "Garlic" "Chili" "Poach"};
+  "Risotto" -- {"Rice" "Onion" "Stock" "Butter" "Parmesan" "Simmer"};
+  "Ramen" -- {"Noodles" "Egg" "Stock" "Ginger" "Garlic" "Simmer"};
+  "Paella" -- {"Rice" "Saffron" "Shrimp" "Tomato" "Stock" "Saute"};
+  "Pho" -- {"Noodles" "Stock" "Ginger" "Fish sauce" "Lime" "Toast spices"};
+  "Dal" -- {"Lentils" "Onion" "Garlic" "Ginger" "Chili" "Toast spices" "Simmer"};
+  "Gnocchi" -- {"Potato" "Flour" "Egg" "Butter" "Parmesan" "Poach"};
+  "Bibimbap" -- {"Rice" "Egg" "Chili" "Garlic" "Saute"};
+  "Tagine" -- {"Onion" "Tomato" "Saffron" "Braise" "Toast spices"};
+  "Pierogi" -- {"Flour" "Potato" "Onion" "Butter" "Steam"};
+  "Laksa" -- {"Noodles" "Coconut milk" "Shrimp" "Chili" "Lime" "Simmer"};
+  "Moussaka" -- {"Eggplant" "Tomato" "Onion" "Butter" "Flour" "Bake"};
+  "Ceviche" -- {"Lime" "Chili" "Onion" "Cure" "Shrimp"};
+  "Gumbo" -- {"Shrimp" "Onion" "Stock" "Flour" "Butter" "Braise"};
+}

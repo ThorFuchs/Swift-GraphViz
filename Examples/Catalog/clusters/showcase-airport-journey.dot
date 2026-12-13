@@ -1,0 +1,47 @@
+digraph airport {
+  graph [fontname="Helvetica", fontsize=11, fontcolor="#334155", rankdir=TB, compound=true, newrank=true,
+         nodesep=0.3, ranksep=0.42, pad=0.3, labelloc=t,
+         label=<<FONT POINT-SIZE="16"><B>A passenger's way through Lakeside Airport</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Landside, security and airside zones, with the shortcut for passengers without bags</FONT><BR/> >];
+  node  [fontname="Helvetica", fontsize=10, fontcolor="#334155", shape=box, style="rounded,filled", penwidth=1.3, margin="0.16,0.06"];
+  edge  [color="#64748B", arrowsize=0.65, penwidth=1.1, fontname="Helvetica", fontsize=8.5, fontcolor="#64748B"];
+
+  subgraph cluster_landside {
+    label=<<B>Landside</B>>; fontcolor="#0D9488"; labeljust=l;
+    style="rounded,filled"; fillcolor="#F0FDFA:#FFFFFF"; gradientangle=270; color="#5EEAD4"; penwidth=1.5;
+    node [fillcolor="#FFFFFF", color="#0D9488"];
+    arrive  [label="Arrive by train"];
+    kiosk   [label="Self check-in"];
+    bagdrop [label="Bag drop"];
+    arrive -> kiosk -> bagdrop;
+  }
+
+  subgraph cluster_security {
+    label=<<B>Security</B>>; fontcolor="#D97706"; labeljust=l;
+    style="rounded,filled"; fillcolor="#FFFBEB:#FFFFFF"; gradientangle=270; color="#FCD34D"; penwidth=1.5;
+    node [fillcolor="#FFFFFF", color="#D97706"];
+    boardingpass [label="Boarding pass scan"];
+    subgraph cluster_lanes {
+      label="Screening lanes"; fontcolor="#B45309"; style="rounded,dashed"; color="#F59E0B"; fillcolor="none";
+      trays  [label="Trays and\nliquids bag"];
+      scan   [label="Body scanner"];
+      trays -> scan;
+    }
+    boardingpass -> trays;
+  }
+
+  subgraph cluster_airside {
+    label=<<B>Airside</B>>; fontcolor="#4F46E5"; labeljust=l;
+    style="rounded,filled"; fillcolor="#EEF2FF:#FFFFFF"; gradientangle=270; color="#A5B4FC"; penwidth=1.5;
+    node [fillcolor="#FFFFFF", color="#4F46E5"];
+    shops  [label="Shops and cafes"];
+    lounge [label="Quiet lounge"];
+    gate   [label="Gate B12"];
+    board  [label="Board", shape=circle, fixedsize=true, width=0.8, fillcolor="#4F46E5", color="#4F46E5", fontcolor="#FFFFFF"];
+    {shops lounge} -> gate -> board;
+  }
+
+  arrive -> boardingpass [label="  hand luggage only", style=dashed, color="#F97362", fontcolor="#F97362"];
+  bagdrop -> boardingpass;
+  scan -> shops [ltail=cluster_lanes];
+  scan -> lounge [ltail=cluster_lanes];
+}

@@ -1,0 +1,41 @@
+graph food_coop {
+  graph [layout=fdp, K=0.5, pad=0.3, fontname="Helvetica", fontcolor="#334155",
+         label=<<FONT POINT-SIZE="16"><B>Elm Street food co-op</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Force-directed clusters; thick links join whole clusters</FONT><BR/> >,
+         labelloc=t];
+  node  [fontname="Helvetica", fontsize=9.5, fontcolor="#334155", shape=box, style="rounded,filled", penwidth=1.3, margin="0.12,0.05"];
+  edge  [color="#94A3B8", penwidth=1.1];
+
+  subgraph cluster_growers {
+    label=<<B>Growers</B>>; fontcolor="#0D9488"; style="rounded,filled"; fillcolor="#F0FDFA:#FFFFFF"; gradientangle=270; color="#5EEAD4";
+    node [fillcolor="#FFFFFF", color="#0D9488"];
+    orchard [label="Hillside orchard"]; greens [label="Rooftop greens"]; bees [label="Bee keepers"]; dairy [label="Goat dairy"];
+    orchard -- bees; greens -- bees; dairy -- orchard;
+  }
+  subgraph cluster_kitchen {
+    label=<<B>Kitchen</B>>; fontcolor="#F97362"; style="rounded,filled"; fillcolor="#FFF1EE:#FFFFFF"; gradientangle=270; color="#FDA4AF";
+    node [fillcolor="#FFFFFF", color="#F97362"];
+    bakery [label="Bread oven"]; preserves [label="Jams and pickles"]; soup [label="Soup night"];
+    bakery -- soup; preserves -- soup;
+  }
+  subgraph cluster_shop {
+    label=<<B>Shop</B>>; fontcolor="#4F46E5"; style="rounded,filled"; fillcolor="#EEF2FF:#FFFFFF"; gradientangle=270; color="#A5B4FC";
+    node [fillcolor="#FFFFFF", color="#4F46E5"];
+    shelves [label="Bulk shelves"]; till [label="Pay what you can"]; boxes [label="Veg boxes"];
+    shelves -- till; boxes -- till;
+  }
+  subgraph cluster_members {
+    label=<<B>Members</B>>; fontcolor="#D97706"; style="rounded,filled"; fillcolor="#FFFBEB:#FFFFFF"; gradientangle=270; color="#FCD34D";
+    node [fillcolor="#FFFFFF", color="#D97706"];
+    rota [label="Volunteer rota"]; families [label="Families"]; students [label="Student flat"];
+    rota -- families; rota -- students;
+  }
+
+  compost [label="Compost heap", shape=ellipse, fillcolor="#F5F3FF", color="#8B5CF6"];
+
+  // Single links between nodes
+  orchard -- preserves; greens -- boxes; bakery -- shelves;
+  // Links that join whole clusters
+  edge [penwidth=3.5, color="#CBD5E1"];
+  cluster_members -- cluster_shop;
+  cluster_kitchen -- compost; cluster_shop -- compost; compost -- cluster_growers;
+}

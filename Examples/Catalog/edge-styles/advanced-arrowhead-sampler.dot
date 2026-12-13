@@ -1,0 +1,28 @@
+digraph arrows {
+  graph [fontname="Helvetica", fontsize=12, label="Arrowheads, directions and colors", labelloc=t, rankdir=LR, nodesep=0.12, ranksep=1.6];
+  node  [fontname="Helvetica", fontsize=9, shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#94A3B8", width=0.9, height=0.3];
+  edge  [fontname="Helvetica", fontsize=9, color="#334155", arrowsize=0.9];
+
+  node [label="tail"]; a18; a17; a16; a15; a14; a13; a12; a11; a10; a9; a8; a7; a6; a5; a4; a3; a2; a1;
+  node [label="head"]; b18; b17; b16; b15; b14; b13; b12; b11; b10; b9; b8; b7; b6; b5; b4; b3; b2; b1;
+
+  a18 -> b18 [color="#4F46E5:#F59E0B:#E11D48", label="parallel colors"];
+  a17 -> b17 [dir=back, label="dir=back", color="#F97362"];
+  a16 -> b16 [dir=both, arrowtail=diamond, label="dir=both", color="#0D9488", penwidth=2];
+  a15 -> b15 [arrowhead=nonetee, arrowtail=odotcrow, dir=both, label="odotcrow / tee", color="#4F46E5"];
+  a14 -> b14 [arrowhead=veevee, label="veevee (stacked)"];
+  a13 -> b13 [arrowhead=lnormal, label="lnormal (half)"];
+  a12 -> b12 [arrowhead=none, label="none"];
+  a11 -> b11 [arrowhead=inv, label="inv"];
+  a10 -> b10 [arrowhead=crow, label="crow"];
+  a9 -> b9 [arrowhead=tee, label="tee"];
+  a8 -> b8 [arrowhead=box, label="box"];
+  a7 -> b7 [arrowhead=odot, label="odot"];
+  a6 -> b6 [arrowhead=dot, label="dot"];
+  a5 -> b5 [arrowhead=odiamond, label="odiamond"];
+  a4 -> b4 [arrowhead=diamond, label="diamond"];
+  a3 -> b3 [arrowhead=onormal, label="onormal"];
+  a2 -> b2 [arrowhead=vee, label="vee"];
+  a1 -> b1 [arrowhead=normal, label="normal"];
+
+}

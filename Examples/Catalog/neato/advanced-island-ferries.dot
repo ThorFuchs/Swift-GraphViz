@@ -1,0 +1,21 @@
+graph ferries {
+  graph [layout=neato, splines=true, fontname="Helvetica", fontsize=12, fontcolor="#334155",
+         label="Island ferry crossings (edge length follows sailing time)", labelloc=t];
+  node  [fontname="Helvetica", fontsize=10, fontcolor="#334155", shape=ellipse, style=filled, fillcolor="#F0F9FF", color="#0EA5E9"];
+  edge  [fontname="Helvetica", fontsize=8.5, fontcolor="#64748B", color="#0EA5E9", penwidth=1.4];
+
+  Mainland [shape=box, style="rounded,filled", fillcolor="#EEF2FF", color="#4F46E5", penwidth=2];
+
+  Mainland -- Fennick  [len=1.6, label="40 min"];
+  Mainland -- Holm     [len=2.4, label="1 h"];
+  Fennick  -- Holm     [len=1.2, label="25 min"];
+  Fennick  -- Gannet   [len=1.4, label="35 min"];
+  Holm     -- Ronay    [len=1.8, label="45 min"];
+  Gannet   -- Ronay    [len=1.5, label="40 min"];
+  Ronay    -- Skelly   [len=1.0, label="15 min", style=dashed, color="#F97362"];
+  Gannet   -- Tarr     [len=2.0, label="50 min"];
+  Tarr     -- Skelly   [len=2.2, label="65 min", style=dashed, color="#F97362"];
+
+  Skelly [fillcolor="#FFF1EE", color="#F97362"];
+  Tarr   [fillcolor="#FFF1EE", color="#F97362", label="Tarr\n(summer)"];
+}

@@ -1,0 +1,26 @@
+digraph sampler {
+  graph [fontname="Helvetica", fontsize=12, label="Node shapes and styles", labelloc=t, nodesep=0.3, ranksep=0.35];
+  node  [fontname="Helvetica", fontsize=9, width=1.1, height=0.55, color="#334155", fillcolor="#EEF2FF"];
+  edge  [style=invis];
+
+  // Row 1: polygons
+  box [shape=box]; ellipse [shape=ellipse]; diamond [shape=diamond]; hexagon [shape=hexagon];
+  octagon [shape=octagon]; parallelogram [shape=parallelogram];
+  // Row 2: special shapes
+  cylinder [shape=cylinder]; note [shape=note]; tab [shape=tab]; folder [shape=folder];
+  component [shape=component]; box3d [shape=box3d];
+  // Row 3: arrows and markers
+  house [shape=house]; invhouse [shape=invhouse]; cds [shape=cds]; star [shape=star, width=0.8, height=0.8];
+  rarrow [shape=rarrow]; signature [shape=signature];
+  // Row 4: styles
+  rounded [shape=box, style="rounded,filled"]; dashed [shape=box, style=dashed];
+  dotted [shape=ellipse, style=dotted]; bold [shape=box, style=bold];
+  striped [shape=box, style=striped, fillcolor="#C7D2FE:#99F6E4:#FDE68A"];
+  wedged [shape=ellipse, style=wedged, fillcolor="#818CF8:#2DD4BF:#FCD34D:#FDA4AF"];
+
+  { rank=same; box; ellipse; diamond; hexagon; octagon; parallelogram; }
+  { rank=same; cylinder; note; tab; folder; component; box3d; }
+  { rank=same; house; invhouse; cds; star; rarrow; signature; }
+  { rank=same; rounded; dashed; dotted; bold; striped; wedged; }
+  box -> cylinder -> house -> rounded;
+}

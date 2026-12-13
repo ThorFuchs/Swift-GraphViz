@@ -1,0 +1,29 @@
+digraph genres {
+  graph [layout=twopi, root=roots, ranksep=1.05, overlap=false, fontname="Helvetica", fontsize=12, fontcolor="#334155",
+         label="A radial family tree of popular music", labelloc=t];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9, color="#FFFFFF", penwidth=1.5];
+  edge  [arrowsize=0.5, color="#94A3B8"];
+
+  roots [label="Folk and\nspirituals", shape=circle, fillcolor="#334155", fontcolor="#FFFFFF", width=1];
+
+  node [fillcolor="#4F46E5", fontcolor="#FFFFFF"];
+  Blues; Country; Jazz; Gospel;
+  node [fillcolor="#E0E7FF", fontcolor="#1E1B4B"];
+  "Rhythm and blues"; "Rock and roll"; Bluegrass; Swing; Bebop; Soul;
+  node [fillcolor="#CCFBF1", fontcolor="#134E4A"];
+  Funk; Disco; "Hip hop"; Punk; "Hard rock"; Metal; "Indie folk"; "Cool jazz"; Fusion; House; Techno; Americana;
+
+  roots -> {Blues Country Jazz Gospel};
+  Blues -> {"Rhythm and blues" "Rock and roll"};
+  Country -> {Bluegrass "Rock and roll"};
+  Jazz -> {Swing Bebop};
+  Gospel -> Soul;
+  "Rhythm and blues" -> Soul;
+  Soul -> {Funk Disco};
+  Funk -> "Hip hop";
+  Disco -> {House Techno};
+  "Rock and roll" -> {Punk "Hard rock"};
+  "Hard rock" -> Metal;
+  Bluegrass -> {"Indie folk" Americana};
+  Bebop -> {"Cool jazz" Fusion};
+}

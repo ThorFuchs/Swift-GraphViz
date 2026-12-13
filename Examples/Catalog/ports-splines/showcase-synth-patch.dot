@@ -1,0 +1,62 @@
+digraph synth_patch {
+  graph [fontname="Helvetica", fontcolor="#334155", rankdir=LR, nodesep=0.45, ranksep=1.1, pad=0.3, splines=true,
+         label=<<FONT POINT-SIZE="16"><B>A modular synth patch</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Cables run between named ports on HTML-like modules; the color tells the signal type</FONT><BR/> >,
+         labelloc=t];
+  node  [shape=plain, fontname="Helvetica", fontsize=9, fontcolor="#334155"];
+  edge  [penwidth=2.6, arrowsize=0.55, headclip=true, tailclip=true];
+
+  seq [label=<
+    <TABLE STYLE="rounded" BORDER="1" COLOR="#64748B" BGCOLOR="#F8FAFC" CELLBORDER="0" CELLSPACING="2" CELLPADDING="4">
+      <TR><TD COLSPAN="2" BGCOLOR="#334155"><FONT COLOR="#FFFFFF"><B>SEQUENCER</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">8 steps, 112 bpm</TD><TD PORT="pitch" BGCOLOR="#E0E7FF">pitch</TD></TR>
+      <TR><TD ALIGN="LEFT">swing 12 %</TD><TD PORT="gate" BGCOLOR="#FEF3C7">gate</TD></TR>
+    </TABLE>>];
+
+  lfo [label=<
+    <TABLE STYLE="rounded" BORDER="1" COLOR="#64748B" BGCOLOR="#F8FAFC" CELLBORDER="0" CELLSPACING="2" CELLPADDING="4">
+      <TR><TD COLSPAN="2" BGCOLOR="#334155"><FONT COLOR="#FFFFFF"><B>LFO</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">triangle, 0.3 Hz</TD><TD PORT="out" BGCOLOR="#CCFBF1">out</TD></TR>
+    </TABLE>>];
+
+  osc [label=<
+    <TABLE STYLE="rounded" BORDER="1" COLOR="#4F46E5" BGCOLOR="#EEF2FF" CELLBORDER="0" CELLSPACING="2" CELLPADDING="4">
+      <TR><TD COLSPAN="3" BGCOLOR="#4F46E5"><FONT COLOR="#FFFFFF"><B>OSCILLATOR</B></FONT></TD></TR>
+      <TR><TD PORT="voct" BGCOLOR="#E0E7FF">v/oct</TD><TD ROWSPAN="2">saw + square</TD><TD PORT="out" BGCOLOR="#FFE4DE">out</TD></TR>
+      <TR><TD PORT="pwm" BGCOLOR="#CCFBF1">pwm</TD><TD PORT="sub" BGCOLOR="#FFE4DE">sub</TD></TR>
+    </TABLE>>];
+
+  env [label=<
+    <TABLE STYLE="rounded" BORDER="1" COLOR="#D97706" BGCOLOR="#FFFBEB" CELLBORDER="0" CELLSPACING="2" CELLPADDING="4">
+      <TR><TD COLSPAN="3" BGCOLOR="#F59E0B"><FONT COLOR="#FFFFFF"><B>ENVELOPE</B></FONT></TD></TR>
+      <TR><TD PORT="gate" BGCOLOR="#FEF3C7">gate</TD><TD>A 5 ms  D 300 ms</TD><TD PORT="out" BGCOLOR="#CCFBF1">out</TD></TR>
+    </TABLE>>];
+
+  vcf [label=<
+    <TABLE STYLE="rounded" BORDER="1" COLOR="#8B5CF6" BGCOLOR="#F5F3FF" CELLBORDER="0" CELLSPACING="2" CELLPADDING="4">
+      <TR><TD COLSPAN="3" BGCOLOR="#8B5CF6"><FONT COLOR="#FFFFFF"><B>FILTER</B></FONT></TD></TR>
+      <TR><TD PORT="in1" BGCOLOR="#FFE4DE">in 1</TD><TD ROWSPAN="3">low-pass<BR/>24 dB<BR/>res 60 %</TD><TD PORT="out" ROWSPAN="3" BGCOLOR="#FFE4DE">out</TD></TR>
+      <TR><TD PORT="in2" BGCOLOR="#FFE4DE">in 2</TD></TR>
+      <TR><TD PORT="cut" BGCOLOR="#CCFBF1">cutoff</TD></TR>
+    </TABLE>>];
+
+  vca [label=<
+    <TABLE STYLE="rounded" BORDER="1" COLOR="#0D9488" BGCOLOR="#F0FDFA" CELLBORDER="0" CELLSPACING="2" CELLPADDING="4">
+      <TR><TD COLSPAN="3" BGCOLOR="#0D9488"><FONT COLOR="#FFFFFF"><B>AMP</B></FONT></TD></TR>
+      <TR><TD PORT="in" BGCOLOR="#FFE4DE">in</TD><TD ROWSPAN="2">level</TD><TD PORT="out" ROWSPAN="2" BGCOLOR="#FFE4DE">out</TD></TR>
+      <TR><TD PORT="cv" BGCOLOR="#CCFBF1">cv</TD></TR>
+    </TABLE>>];
+
+  speaker [shape=circle, style=filled, fillcolor="#FFF1EE:#F97362", gradientangle=270, color="#F97362", fixedsize=true, width=0.75,
+           label="out", fontcolor="#FFFFFF", fontsize=10];
+
+  // Pitch (indigo), gates (amber), modulation (teal), audio (coral)
+  seq:pitch:e -> osc:voct:w [color="#4F46E5"];
+  seq:gate:e  -> env:gate:w [color="#F59E0B"];
+  lfo:out:e   -> osc:pwm:w  [color="#0D9488"];
+  env:out:e   -> vcf:cut:w  [color="#0D9488"];
+  env:out:e   -> vca:cv:w   [color="#0D9488"];
+  osc:out:e   -> vcf:in1:w  [color="#F97362"];
+  osc:sub:e   -> vcf:in2:w  [color="#F97362"];
+  vcf:out:e   -> vca:in:w   [color="#F97362"];
+  vca:out:e   -> speaker:w  [color="#F97362"];
+}

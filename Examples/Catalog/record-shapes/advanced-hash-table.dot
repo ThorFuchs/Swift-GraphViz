@@ -1,0 +1,30 @@
+digraph hashtable {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.25, ranksep=0.9, label="Hash table with separate chaining", labelloc=t, fontsize=13, fontcolor="#334155"];
+  node  [shape=record, fontname="Helvetica", fontsize=10, fontcolor="#334155", style=filled, fillcolor="#F8FAFC", color="#4F46E5"];
+  edge  [color="#4F46E5", arrowsize=0.6, tailclip=false];
+
+  table [label="<b0> 0|<b1> 1|<b2> 2|<b3> 3|<b4> 4|<b5> 5|<b6> 6|<b7> 7", height=3, fillcolor="#EEF2FF"];
+
+  n1 [label="{<k> \"apple\" | 3.20 |<n> }"];
+  n2 [label="{<k> \"kiwi\" | 0.45 |<n> }"];
+  n3 [label="{<k> \"pear\" | 2.10 |<n> }"];
+  n4 [label="{<k> \"fig\" | 4.90 |<n> }"];
+  n5 [label="{<k> \"lime\" | 0.60 |<n> }"];
+  n6 [label="{<k> \"plum\" | 1.75 |<n> }"];
+  null1 [label="null", shape=plaintext, style="", fontcolor="#64748B"];
+  null2 [label="null", shape=plaintext, style="", fontcolor="#64748B"];
+  null3 [label="null", shape=plaintext, style="", fontcolor="#64748B"];
+
+  table:b1 -> n1:k;
+  n1:n:c -> n2:k;
+  n2:n:c -> null1;
+  table:b4 -> n3:k;
+  n3:n:c -> null3;
+  table:b6 -> n4:k;
+  n4:n:c -> n5:k;
+  n5:n:c -> n6:k;
+  n6:n:c -> null2;
+  note [shape=note, style=filled, fillcolor="#FFFBEB", color="#D97706",
+        label="load factor 6 / 8 = 0.75\nresize when above 0.75"];
+  table:b7 -> note [style=invis];
+}

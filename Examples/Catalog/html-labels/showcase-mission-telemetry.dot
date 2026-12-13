@@ -1,0 +1,54 @@
+digraph telemetry {
+  graph [fontname="Helvetica", fontcolor="#334155", rankdir=LR, nodesep=0.5, ranksep=0.9, pad=0.3,
+         label=<<FONT POINT-SIZE="16"><B>Kestrel-2 lunar rover: telemetry at a glance</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Sol 41, 14:20 mission time</FONT><BR/> >,
+         labelloc=t];
+  node  [shape=plain, fontname="Helvetica", fontsize=10, fontcolor="#334155"];
+  edge  [color="#94A3B8", arrowsize=0.7, penwidth=1.4, fontname="Helvetica"];
+
+  power [label=<
+    <TABLE STYLE="rounded" BORDER="1" COLOR="#0D9488" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#FFFFFF">
+      <TR><TD COLSPAN="3" BGCOLOR="#0D9488:#2DD4BF" ALIGN="LEFT"><FONT COLOR="#FFFFFF" POINT-SIZE="12"><B>Power</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Battery</TD><TD ALIGN="RIGHT"><B>82 %</B></TD><TD BGCOLOR="#CCFBF1" WIDTH="12"> </TD></TR>
+      <TR><TD ALIGN="LEFT">Solar input</TD><TD ALIGN="RIGHT"><B>148 W</B></TD><TD BGCOLOR="#CCFBF1"> </TD></TR>
+      <TR><TD ALIGN="LEFT">Bus load</TD><TD ALIGN="RIGHT"><B>96 W</B></TD><TD BGCOLOR="#CCFBF1"> </TD></TR>
+      <TR><TD PORT="out" COLSPAN="3" ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748B">surplus charging</FONT></TD></TR>
+    </TABLE>>];
+
+  thermal [label=<
+    <TABLE STYLE="rounded" BORDER="1" COLOR="#F97362" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#FFFFFF">
+      <TR><TD COLSPAN="3" BGCOLOR="#F97362:#FDA4AF" ALIGN="LEFT"><FONT COLOR="#FFFFFF" POINT-SIZE="12"><B>Thermal</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Electronics box</TD><TD ALIGN="RIGHT"><B>18 C</B></TD><TD BGCOLOR="#CCFBF1" WIDTH="12"> </TD></TR>
+      <TR><TD ALIGN="LEFT">Wheel motors</TD><TD ALIGN="RIGHT"><B>41 C</B></TD><TD BGCOLOR="#FEF3C7"> </TD></TR>
+      <TR><TD ALIGN="LEFT">Shade side</TD><TD ALIGN="RIGHT"><B>-112 C</B></TD><TD BGCOLOR="#FFE4E6"> </TD></TR>
+    </TABLE>>];
+
+  drive [label=<
+    <TABLE STYLE="rounded" BORDER="1" COLOR="#4F46E5" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#FFFFFF">
+      <TR><TD COLSPAN="2" BGCOLOR="#4F46E5:#818CF8" ALIGN="LEFT"><FONT COLOR="#FFFFFF" POINT-SIZE="12"><B>Drive</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Odometer</TD><TD ALIGN="RIGHT"><B>3.42 km</B></TD></TR>
+      <TR><TD ALIGN="LEFT">Speed</TD><TD ALIGN="RIGHT"><B>4 cm/s</B></TD></TR>
+      <TR><TD ALIGN="LEFT">Tilt</TD><TD ALIGN="RIGHT"><B>6.5 deg</B></TD></TR>
+      <TR><TD ALIGN="LEFT" COLSPAN="2" BGCOLOR="#EEF2FF"><FONT POINT-SIZE="9">Next waypoint: <I>Crater rim C7</I></FONT></TD></TR>
+    </TABLE>>];
+
+  science [label=<
+    <TABLE STYLE="rounded" BORDER="1" COLOR="#8B5CF6" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#FFFFFF">
+      <TR><TD COLSPAN="2" BGCOLOR="#8B5CF6:#C4B5FD" ALIGN="LEFT"><FONT COLOR="#FFFFFF" POINT-SIZE="12"><B>Science</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Spectrometer</TD><TD ALIGN="RIGHT"><FONT COLOR="#0D9488"><B>sampling</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Drill</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">stowed</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Cameras</TD><TD ALIGN="RIGHT"><B>12</B> frames queued</TD></TR>
+    </TABLE>>];
+
+  radio [label=<
+    <TABLE STYLE="rounded" BORDER="1" COLOR="#D97706" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#FFFBEB">
+      <TR><TD BGCOLOR="#F59E0B:#FCD34D" ALIGN="LEFT"><FONT COLOR="#FFFFFF" POINT-SIZE="12"><B>Downlink</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Next pass in <B>38 min</B></TD></TR>
+      <TR><TD ALIGN="LEFT">Queue: <B>214 MB</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748B">via relay orbiter</FONT></TD></TR>
+    </TABLE>>];
+
+  power:out -> drive;
+  power -> science;
+  thermal -> drive [style=dashed, label=<<FONT POINT-SIZE="8" COLOR="#64748B">heater duty</FONT>>];
+  {drive science} -> radio;
+}

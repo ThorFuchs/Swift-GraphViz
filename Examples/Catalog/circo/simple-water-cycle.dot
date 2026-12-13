@@ -1,0 +1,4 @@
+digraph water_cycle {
+  layout=circo;
+  Evaporation -> Condensation -> Precipitation -> Collection -> Evaporation;
+}
