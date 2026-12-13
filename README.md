@@ -38,7 +38,7 @@ bridge from the GitHub release; no Rust toolchain is needed.
 ## Requirements
 
 - Swift 6.4 tools and Xcode 27.2 or newer.
-- macOS 14 or iOS 17. visionOS isn't supported yet: Rust has no prebuilt
+- macOS 15 or iOS 18. visionOS isn't supported yet: Rust has no prebuilt
   standard library for it.
 
 ## How it works

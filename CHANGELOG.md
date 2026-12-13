@@ -2,6 +2,8 @@
 
 ## 0.1.0 — 2026-12-12
 
+- Requires macOS 15 and iOS 18 or later, the platform floor shared by every
+  package in the engine portfolio.
 - `GraphvizEngine` lays out DOT graphs with graphviz-pure 1.2.0, a Rust port of
   Graphviz 16.1.0, with all eight layout engines, and returns a standalone,
   deterministic SVG with its size and Graphviz's warnings.

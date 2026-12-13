@@ -9,11 +9,11 @@
 set -eu
 target=${1:?"Usage: build-artifact.sh <rust-target>"}
 case "$target" in
-  aarch64-apple-darwin) triple=arm64-apple-macos14.0 sdk=macosx ;;
-  x86_64-apple-darwin) triple=x86_64-apple-macos14.0 sdk=macosx ;;
-  aarch64-apple-ios) triple=arm64-apple-ios17.0 sdk=iphoneos ;;
-  aarch64-apple-ios-sim) triple=arm64-apple-ios17.0-simulator sdk=iphonesimulator ;;
-  x86_64-apple-ios) triple=x86_64-apple-ios17.0-simulator sdk=iphonesimulator ;;
+  aarch64-apple-darwin) triple=arm64-apple-macos15.0 sdk=macosx ;;
+  x86_64-apple-darwin) triple=x86_64-apple-macos15.0 sdk=macosx ;;
+  aarch64-apple-ios) triple=arm64-apple-ios18.0 sdk=iphoneos ;;
+  aarch64-apple-ios-sim) triple=arm64-apple-ios18.0-simulator sdk=iphonesimulator ;;
+  x86_64-apple-ios) triple=x86_64-apple-ios18.0-simulator sdk=iphonesimulator ;;
   *) echo "Unsupported Rust target: $target" >&2; exit 1 ;;
 esac
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
