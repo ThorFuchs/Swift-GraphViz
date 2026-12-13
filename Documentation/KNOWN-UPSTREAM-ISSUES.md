@@ -52,7 +52,7 @@ or from 2.43 measuring text with Pango.
   documentation):
 
   ```dot
-  digraph { node [shape=record]; s1 [label="<f0> left|<f2> right"]; s3 [label="a |{ b |{c|<here> d|e}| f}"]; s1:f2 -> s3:here; }
+  digraph { node [shape=record]; s1 [label="<f0> left|<f2> right"]; s3 [label="{ b |{c|<here> d|e}| f}"]; s1:f2 -> s3:here; }
   ```
 
 - **Our handling:** the missing edge is now reported in `GraphvizSVG.warnings`
