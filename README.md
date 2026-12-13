@@ -24,6 +24,10 @@ PDF and PNG come from [Swift-VectorKit](https://github.com/ThorFuchs/Swift-Vecto
 also without WebKit; the two Rust bridges share an app because each exports
 only its C API.
 
+[`Examples/Catalog`](Examples/Catalog) holds 45 example graphs, a simple, an
+advanced and a showcase graph for every layout engine and for clusters, shapes,
+edge styles, HTML-like and record labels, ranks and ports.
+
 ## Installation
 
 Add the package to `Package.swift`:

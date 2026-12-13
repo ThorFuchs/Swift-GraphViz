@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- An example catalogue in `Examples/Catalog`: 45 original DOT graphs, a simple,
+  an advanced and a showcase example for each of the eight layout engines and
+  seven DOT features, with a `catalog.json` manifest that Swift-Diagram-Gallery
+  copies. Swift and Rust tests render every example without warnings.
+
 ## 0.1.0 — 2026-12-12
 
 - Requires macOS 15 and iOS 18 or later, the platform floor shared by every
