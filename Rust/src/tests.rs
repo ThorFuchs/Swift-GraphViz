@@ -156,6 +156,37 @@ fn output_check_rejects_foreign_content() {
 }
 
 #[test]
+fn edges_left_out_of_the_drawing_are_reported() {
+    // dot can't route a flat edge to a record port between adjacent nodes, and drops it.
+    let dropped = render("digraph{node[shape=record]; a [label=\"<x> x|y\"]; {rank=same; a; c} b -> c; c->a:x}", &options(0)).unwrap();
+    assert!(!dropped.svg.contains("<title>c&#45;&gt;a"), "the edge is still dropped: update this test");
+    let reported: Vec<&str> = dropped.warnings.lines().filter(|line| line.contains("could not be drawn")).collect();
+    assert_eq!(reported, ["Warning: the edge c -> a:x could not be drawn and is missing from the SVG"], "{}", dropped.warnings);
+    let undirected = render("graph{node[shape=record]; a [label=\"<x> x|y\"]; {rank=same; a; c} c--a:x:n}", &options(0)).unwrap();
+    assert!(undirected.warnings.contains("the edge c -- a:x:n could not be drawn"), "{}", undirected.warnings);
+
+    // Edges that are drawn, or meant to be absent, aren't reported.
+    for (source, engine) in [
+        ("digraph{node[shape=record]; a [label=\"<x> x|y\"]; c->a:x}", 0),
+        ("digraph{a->b [style=invis]; edge [style=\"dashed,invis\"]; b->c; c->d [id=\"mine\", style=solid]}", 0),
+        ("strict digraph{a->b; a->b; a->a; a->a}", 0),
+        ("digraph{concentrate=true; a->b; a->c; a->d; b->e; c->e; d->e}", 0),
+        ("digraph{compound=true; subgraph cluster_x{a;b} a->c [lhead=cluster_x]; c->b [class=\"x\"]}", 0),
+        ("graph{subgraph cluster_a{a; b} a--b; b--c; c--c}", 8),
+        ("graph{layout=patchwork; subgraph cluster_a{a; b} a--b}", 0),
+        ("graph{subgraph cluster_a{a; b} subgraph cluster_b{c} a--c; cluster_a--cluster_b; cluster_b--d}", 3),
+        ("digraph{layers=\"x:y\"; a->b [layer=x]; b->c [layer=y]}", 0),
+    ] {
+        let output = render(source, &options(engine)).unwrap_or_else(|f| panic!("{source}: {f:?}"));
+        assert!(!output.warnings.contains("could not be drawn"), "{source}: {}", output.warnings);
+    }
+    for engine in 1..=8 {
+        let output = render("digraph{subgraph cluster_a{a; b} a->b; b->c; c->c; c->a [label=\"x\"]}", &options(engine)).unwrap();
+        assert!(!output.warnings.contains("could not be drawn"), "engine {engine}: {}", output.warnings);
+    }
+}
+
+#[test]
 fn locate_prefers_assignments() {
     assert_eq!(locate("a URL\n b [URL=x]", "URL"), Some((2, 5)));
     assert_eq!(locate("x [\"URL\" = y]", "URL"), Some((1, 4)));

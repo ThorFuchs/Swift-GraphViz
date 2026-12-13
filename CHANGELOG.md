@@ -6,6 +6,10 @@
   an advanced and a showcase example for each of the eight layout engines and
   seven DOT features, with a `catalog.json` manifest that Swift-Diagram-Gallery
   copies. Swift and Rust tests render every example without warnings.
+- An edge Graphviz can't route and leaves out of the SVG is no longer missing
+  silently: `GraphvizSVG.warnings` names it ("the edge c -> a:x could not be
+  drawn and is missing from the SVG"). The bridge compares the graph's edges
+  with the edges in the SVG; invisible edges aren't reported.
 
 ## 0.1.0 — 2026-12-12
 

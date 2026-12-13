@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //! DOT to SVG: validate, lay out offline, and check the SVG before it leaves.
 
+use std::collections::HashSet;
 use std::sync::{Mutex, Once};
 
 use graphviz_pure::{GlobalAttrs, LayoutOptions};
@@ -100,12 +101,17 @@ pub fn render(source: &str, options: &Options) -> Result<Output, Failure> {
             };
             Failure { status, message: error.message().to_string(), line: error.line().unwrap_or(0), column: error.column().unwrap_or(0) }
         })?;
-    let warnings: Vec<String> = rendered.diagnostics().iter().map(|d| d.message().trim_end().to_string()).collect();
+    let mut warnings: Vec<String> = rendered.diagnostics().iter().map(|d| d.message().trim_end().to_string()).collect();
     let svg = rendered.into_output().into_iter().next().ok_or_else(|| Failure::new(Status::RenderFailed, "No SVG was produced"))?;
     let svg = strip_prolog(&svg).ok_or_else(|| Failure::new(Status::Internal, "The SVG has no root element"))?;
-    let (width, height) = check_output(&svg).map_err(|message| Failure::new(Status::Internal, message))?;
+    let checked = inspect_output(&svg).map_err(|message| Failure::new(Status::Internal, message))?;
+    let (width, height) = checked.size;
     if width > options.maximum_dimension || height > options.maximum_dimension {
         return Err(Failure::new(Status::LimitExceeded, format!("The drawing is larger than {} points", options.maximum_dimension)));
+    }
+    // Never hand out an incomplete drawing silently: name every edge Graphviz left out.
+    for edge in validate::missing_edges(&graphs[0], engine, &checked.edge_ids) {
+        warnings.push(format!("Warning: the edge {edge} could not be drawn and is missing from the SVG"));
     }
     Ok(Output { svg, width, height, warnings: warnings.join("\n") })
 }
@@ -126,9 +132,24 @@ const ELEMENTS: &[&str] = &[
 
 /// Checks that the SVG holds only drawing elements and refers to nothing outside
 /// itself, and returns its size in points.
+#[cfg(test)]
 pub fn check_output(svg: &str) -> Result<(f64, f64), String> {
+    inspect_output(svg).map(|checked| checked.size)
+}
+
+/// What the output check learns about an SVG.
+pub struct CheckedOutput {
+    /// The width and height in points.
+    pub size: (f64, f64),
+    /// The `id` of every group whose class includes `edge`: the edges drawn.
+    pub edge_ids: HashSet<String>,
+}
+
+/// [`check_output`], also collecting the drawn edges.
+pub fn inspect_output(svg: &str) -> Result<CheckedOutput, String> {
     let options = roxmltree::ParsingOptions { allow_dtd: false, nodes_limit: 10_000_000, ..Default::default() };
     let document = roxmltree::Document::parse_with_options(svg, options).map_err(|e| format!("The SVG is not well-formed: {e}"))?;
+    let mut edge_ids = HashSet::new();
     for node in document.descendants() {
         if node.is_pi() {
             return Err("The SVG contains a processing instruction".into());
@@ -139,6 +160,12 @@ pub fn check_output(svg: &str) -> Result<(f64, f64), String> {
         let name = node.tag_name().name();
         if !ELEMENTS.contains(&name) {
             return Err(format!("The SVG contains a <{name}> element"));
+        }
+        if name == "g"
+            && let Some(id) = node.attribute("id")
+            && node.attribute("class").is_some_and(|class| class.split_ascii_whitespace().any(|c| c == "edge"))
+        {
+            edge_ids.insert(id.to_string());
         }
         for attribute in node.attributes() {
             let attribute_name = attribute.name().to_ascii_lowercase();
@@ -157,5 +184,5 @@ pub fn check_output(svg: &str) -> Result<(f64, f64), String> {
         let number = value.trim_end_matches("pt").parse::<f64>().map_err(|_| format!("Invalid SVG {name} \"{value}\""))?;
         if number.is_finite() && number > 0.0 { Ok(number) } else { Err(format!("Invalid SVG {name} \"{value}\"")) }
     };
-    Ok((size("width")?, size("height")?))
+    Ok(CheckedOutput { size: (size("width")?, size("height")?), edge_ids })
 }
