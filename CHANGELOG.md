@@ -10,6 +10,10 @@
   silently: `GraphvizSVG.warnings` names it ("the edge c -> a:x could not be
   drawn and is missing from the SVG"). The bridge compares the graph's edges
   with the edges in the SVG; invisible edges aren't reported.
+- `Documentation/KNOWN-UPSTREAM-ISSUES.md` lists known behaviour of the bundled
+  graphviz-pure 1.2.0 with reproductions: dropped flat edges to record ports,
+  a lost edge in the Graphviz record example, compass-named record ports,
+  non-ASCII text measurement and circo's ring layout.
 
 ## 0.1.0 — 2026-12-12
 

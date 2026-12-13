@@ -53,6 +53,11 @@ It is prelinked into an XCFramework that exports only its C API, so it can
 share an app with other Rust libraries such as the Swift-VectorKit and
 Swift-Typst bridges. See [RELEASING.md](RELEASING.md) for the bridge release.
 
+When Graphviz can't route an edge and leaves it out, `GraphvizSVG.warnings`
+names the missing edge. Known limitations of the bundled engine, such as text
+measurement of non-ASCII characters, are listed with reproductions in
+[Documentation/KNOWN-UPSTREAM-ISSUES.md](Documentation/KNOWN-UPSTREAM-ISSUES.md).
+
 ## License
 
 Swift-GraphViz is licensed under [Apache-2.0](LICENSE). graphviz-pure, like
