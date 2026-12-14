@@ -8,7 +8,7 @@ import PackageDescription
 // `Scripts/build-xcframework.sh`; a local build in Artifacts/ takes precedence.
 // `Scripts/set-bridge-release.py` updates the release and checksum.
 let bridgeRelease = "bridge-v0.1.0"
-let bridgeChecksum = "0000000000000000000000000000000000000000000000000000000000000000"
+let bridgeChecksum = "a825289276e444c549a8c95b9a8c70fb081ebb63db2579a17a4e6cdd3aa5346e"
 
 let localBridge = "Artifacts/CGraphVizBridge.xcframework"
 let bridge: Target = FileManager.default.fileExists(atPath: Context.packageDirectory + "/" + localBridge)
