@@ -1,5 +1,11 @@
 # Swift-GraphViz
 
+[![Version](https://img.shields.io/github/v/tag/ThorFuchs/Swift-GraphViz?sort=semver&filter=%21bridge-%2A&label=version)](https://github.com/ThorFuchs/Swift-GraphViz/tags)
+[![CI](https://github.com/ThorFuchs/Swift-GraphViz/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ThorFuchs/Swift-GraphViz/actions/workflows/ci.yml)
+[![Swift 6.4](https://img.shields.io/badge/Swift-6.4-orange.svg)](https://www.swift.org)
+[![Platforms](https://img.shields.io/badge/platforms-macOS%2015%20%7C%20iOS%2018-lightgrey.svg)](#requirements)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 Graphviz for Swift on macOS and iOS: DOT graphs laid out by
 [graphviz-pure](https://github.com/graphviz-pure/graphviz-pure), a Rust port of
 Graphviz 16.1.0 linked into the app, and drawn as SVG.
@@ -57,6 +63,25 @@ When Graphviz can't route an edge and leaves it out, `GraphvizSVG.warnings`
 names the missing edge. Known limitations of the bundled engine, such as text
 measurement of non-ASCII characters, are listed with reproductions in
 [Documentation/KNOWN-UPSTREAM-ISSUES.md](Documentation/KNOWN-UPSTREAM-ISSUES.md).
+
+## Related projects
+
+Swift-GraphViz is one engine of the Swift diagram family.
+[Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams) puts it and the
+other engines behind one API, and
+[Swift-Diagram-Gallery](https://github.com/ThorFuchs/Swift-Diagram-Gallery)
+shows them side by side.
+
+| Package | What it is |
+| --- | --- |
+| [Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams) | One API for every engine below: a registry that finds the engine by fence or file extension, shared request, artwork and error types, and the adapters. Apps that show more than one kind of diagram depend on this. |
+| [Swift-Mermaid](https://github.com/ThorFuchs/Swift-Mermaid) | Mermaid diagrams (flowcharts, sequence, class, state, Gantt and more), drawn by bundled Mermaid in offscreen WebKit. |
+| [Swift-PlantUML](https://github.com/ThorFuchs/Swift-PlantUML) | PlantUML diagrams, drawn by PlantUML's JavaScript build in JavaScriptCore with Graphviz from Swift-GraphViz. |
+| [Swift-Vega-Lite](https://github.com/ThorFuchs/Swift-Vega-Lite) | Vega-Lite charts from JSON, drawn in JavaScriptCore. |
+| [Swift-ECharts](https://github.com/ThorFuchs/Swift-ECharts) | Apache ECharts charts from JSON, drawn in JavaScriptCore. |
+| [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | AntV G2 charts from JSON, drawn in JavaScriptCore. |
+| [Swift-VectorKit](https://github.com/ThorFuchs/Swift-VectorKit) | SVG to vector PDF and PNG without WebKit; the shared rendering core of the engines. |
+| [Swift-Diagram-Gallery](https://github.com/ThorFuchs/Swift-Diagram-Gallery) | A macOS demo app with every engine's examples side by side and a playground. |
 
 ## License
 
