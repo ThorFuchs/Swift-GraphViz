@@ -64,6 +64,24 @@ names the missing edge. Known limitations of the bundled engine, such as text
 measurement of non-ASCII characters, are listed with reproductions in
 [Documentation/KNOWN-UPSTREAM-ISSUES.md](Documentation/KNOWN-UPSTREAM-ISSUES.md).
 
+## Security and limits
+
+DOT can't run code, but Graphviz can refer to files and links: `URL`, `href`,
+`image`, `shapefile`, `stylesheet` and their HTML-label variants are rejected
+before layout, and font names are restricted. The SVG is checked to contain only
+drawing elements. Sources are limited to 1,000,000 bytes, and nodes, edges and
+layout work are bounded.
+
+See the [security guide](Sources/GraphViz/GraphViz.docc/SecurityAndLimits.md)
+for the details and their limits, and report vulnerabilities privately as
+described in [SECURITY.md](SECURITY.md).
+
+## Documentation
+
+The DocC reference and guides are published on the [Swift Package
+Index](https://swiftpackageindex.com/ThorFuchs/Swift-GraphViz). Run
+`Scripts/build-docc.sh` to validate and build them locally.
+
 ## Related projects
 
 Swift-GraphViz is one engine of the Swift diagram family.
@@ -82,6 +100,13 @@ shows them side by side.
 | [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | AntV G2 charts from JSON, drawn in JavaScriptCore. |
 | [Swift-VectorKit](https://github.com/ThorFuchs/Swift-VectorKit) | SVG to vector PDF and PNG without WebKit; the shared rendering core of the engines. |
 | [Swift-Diagram-Gallery](https://github.com/ThorFuchs/Swift-Diagram-Gallery) | A macOS demo app with every engine's examples side by side and a playground. |
+
+## Contributing and support
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, ask
+questions and report bugs as described in [SUPPORT.md](SUPPORT.md), and report
+vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Everyone
+taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
