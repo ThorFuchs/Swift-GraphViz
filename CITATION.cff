@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use Swift-GraphViz in your work, please cite it as below.
+title: Swift-GraphViz
+abstract: Graphviz for Swift on macOS and iOS: DOT graphs laid out by a Rust port of Graphviz linked into the app and drawn as SVG, vector PDF and PNG.
+type: software
+authors:
+  - given-names: Thor
+    family-names: Fuchs
+repository-code: https://github.com/ThorFuchs/Swift-GraphViz
+url: https://swiftpackageindex.com/ThorFuchs/Swift-GraphViz
+license: Apache-2.0
+version: 0.1.0
+keywords:
+  - swift
+  - graphviz
+  - dot
+  - graph-layout
+  - svg
+  - pdf

@@ -32,7 +32,7 @@ the workflow summary, and verify `swift build` in a clean checkout.
 
 1. Make sure `Package.swift` points at the bridge release and the README
    requirements match the evidence.
-2. Set the version and date in `CHANGELOG.md` (`## X.Y.Z — YYYY-MM-DD`), merge
+2. Set the version and date in `CHANGELOG.md` (`## X.Y.Z — YYYY-MM-DD`) and `CITATION.cff`, merge
    to `main` and wait for CI to pass there.
 3. On a Mac with Xcode and the GitHub CLI, on an up-to-date `main`, run
 
