@@ -45,6 +45,20 @@ Add the package to `Package.swift`:
 and the product `GraphViz` to your target. SwiftPM downloads the prebuilt
 bridge from the GitHub release; no Rust toolchain is needed.
 
+## Performance
+
+Release build on the GitHub Actions `xcode-27` macOS runner (Xcode 27.2), measured
+by `SWIFT_GRAPHVIZ_BENCHMARK=1 swift test -c release --filter RenderBenchmark`
+(CI run of 2026-12-16 on `93415c3`; absolute times vary with hardware and load):
+
+| Step | Time |
+| --- | --- |
+| First SVG (bridge, `dot`, flow graph) | 1.3 ms |
+| SVG of a small graph per layout engine | 0.1–0.9 ms (`fdp` slowest) |
+| SVG of 45 catalogue graphs | 96.6 ms in total |
+| PDF of the flow graph (Swift-VectorKit) | 45.4 ms |
+| PNG at 2x of the flow graph (Swift-VectorKit) | 6.2 ms |
+
 ## Requirements
 
 - Swift 6.4 tools and Xcode 27.2 or newer.
