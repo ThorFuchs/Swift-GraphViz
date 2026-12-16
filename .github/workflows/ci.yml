@@ -64,6 +64,8 @@ jobs:
         run: swift test
       - name: Test macOS release build
         run: swift test -c release
+      - name: Measure release rendering time
+        run: SWIFT_GRAPHVIZ_BENCHMARK=1 swift test -c release --filter RenderBenchmark
       - name: Test iOS simulator
         timeout-minutes: 15
         run: |

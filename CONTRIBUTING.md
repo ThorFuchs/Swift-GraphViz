@@ -14,6 +14,7 @@ rustup toolchain install 1.94.1 && rustup default 1.94.1
 rustup target add aarch64-apple-darwin aarch64-apple-ios-sim
 Scripts/build-xcframework.sh aarch64-apple-darwin aarch64-apple-ios-sim
 swift test
+SWIFT_GRAPHVIZ_BENCHMARK=1 swift test -c release --filter RenderBenchmark   # timings for the README
 cargo test --manifest-path Rust/Cargo.toml --release
 Scripts/build-docc.sh                          # DocC and symbol documentation
 Scripts/license-inventory.py --check           # after dependency changes: --write
