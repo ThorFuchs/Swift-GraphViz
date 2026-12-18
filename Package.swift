@@ -27,11 +27,16 @@ let package = Package(
         .library(name: "GraphViz", targets: ["GraphViz"]),
     ],
     dependencies: [
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.1.0"),
     ],
     targets: [
         bridge,
-        .target(name: "GraphViz", dependencies: ["CGraphVizBridge", .product(name: "VectorKit", package: "Swift-VectorKit")]),
+        .target(name: "GraphViz", dependencies: [
+            "CGraphVizBridge",
+            .product(name: "VectorKit", package: "Swift-VectorKit"),
+            .product(name: "DiagramKit", package: "Swift-DiagramKit"),
+        ]),
         .testTarget(name: "GraphVizTests", dependencies: ["GraphViz"]),
     ],
     swiftLanguageModes: [.v6]
