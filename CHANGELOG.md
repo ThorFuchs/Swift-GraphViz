@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 — 2026-12-21
+
+- The package depends on
+  [Swift-DiagramKit](https://github.com/ThorFuchs/Swift-DiagramKit) 0.2 or
+  later and links its `DiagramKit` product, the shared base of the engine
+  portfolio. Swift-Diagram-Engine registers Graphviz on top of it. Rendering
+  and the public API are unchanged; the bridge stays `bridge-v0.1.0`.
+- CI measures release rendering time, and the README publishes the numbers.
+- The README and repository files complete the engine package contract.
+- Releases are tagged from `VERSION` by `.github/workflows/release.yml`.
+
 ## 0.1.0 — 2026-12-14
 
 - Requires macOS 15 and iOS 18 or later, the platform floor shared by every
