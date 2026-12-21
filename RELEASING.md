@@ -32,13 +32,15 @@ the workflow summary, and verify `swift build` in a clean checkout.
 
 1. Make sure `Package.swift` points at the bridge release and the README
    requirements match the evidence.
-2. Set the version and date in `CHANGELOG.md` (`## X.Y.Z — YYYY-MM-DD`) and `CITATION.cff`, merge
-   to `main` and wait for CI to pass there.
-3. On a Mac with Xcode and the GitHub CLI, on an up-to-date `main`, run
+2. In a pull request, set the version and date in `CHANGELOG.md`
+   (`## X.Y.Z — YYYY-MM-DD`), `CITATION.cff` and the README's `from:` version.
+3. Set `VERSION` to the new version in the same pull request and merge it
+   once CI passes. On the push to `main`, `.github/workflows/release.yml`
+   creates the version tag on the merge commit and a GitHub release whose
+   notes are the changelog entry.
+   The Swift Package Index rebuilds the documentation for the new tag.
 
-       Scripts/publish-release.sh X.Y.Z
-
-   It checks CI, the bridge asset's checksum against `Package.swift` and the
-   changelog entry, creates the annotated tag and the GitHub release with the
-   changelog entry, and builds a new package that depends on exactly that
-   version. The Swift Package Index rebuilds the documentation for the new tag.
+On a Mac, `Scripts/publish-release.sh X.Y.Z` still does the same by hand: it
+checks CI, the bridge asset's checksum against `Package.swift` and the
+changelog entry, creates the annotated tag and the GitHub release, and builds
+a new package that depends on exactly that version.
