@@ -1,0 +1,10 @@
+digraph striped {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, ranksep=0.7];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155", shape=box, style="rounded,filled", fillcolor="#EEF2FF", color="#4F46E5"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7, penwidth=3];
+
+  Harbour -> Market [color="#4F46E5:#0D9488:#F97362", label="  three lines share the track"];
+  Market -> Museum [color="#E11D48;0.3:#F59E0B;0.4:#0EA5E9", label="  one after the other"];
+  Museum -> Park [style=tapered, penwidth=14, arrowhead=none, color="#8B5CF680", label="   thinning out"];
+  Park -> Depot [color="#4F46E5:invis:#4F46E5", label="  a double line"];
+}

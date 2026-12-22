@@ -1,0 +1,25 @@
+digraph call_profile {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, label=<<FONT POINT-SIZE="16"><B>One route search</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Share of the running time per function</FONT><BR/> >, labelloc=t, nodesep=0.5, ranksep=0.6];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  node [shape=box, style=filled, color="#FFFFFF", fontcolor="#FFFFFF"];
+  main   [label="main\n100 %", fillcolor="#E11D48", fontsize=15];
+  load   [label="load_map\n34 %", fillcolor="#F97362", fontsize=12];
+  route  [label="find_route\n58 %", fillcolor="#EA4C56", fontsize=14];
+  draw   [label="draw\n8 %", fillcolor="#0EA5E9"];
+  parse  [label="parse_tiles\n27 %", fillcolor="#F97362", fontsize=12];
+  read   [label="read_file\n7 %", fillcolor="#0EA5E9"];
+  relax  [label="relax_edges\n41 %", fillcolor="#EE5A5C", fontsize=13];
+  heap   [label="heap_push\n17 %", fillcolor="#F59E0B"];
+  dist   [label="distance\n22 %", fillcolor="#F59E0B"];
+  main -> route [penwidth=7, color="#EA4C56", label=" 1x"];
+  main -> load [penwidth=4.5, color="#F97362", label=" 1x"];
+  main -> draw [penwidth=1.2, color="#0EA5E9", label=" 60x"];
+  load -> parse [penwidth=3.8, color="#F97362", label=" 512x"];
+  load -> read [penwidth=1.2, color="#0EA5E9", label=" 512x"];
+  route -> relax [penwidth=5.4, color="#EE5A5C", label=" 90kx"];
+  route -> heap [penwidth=2.4, color="#F59E0B", label=" 90kx"];
+  relax -> dist [penwidth=3, color="#F59E0B", label=" 360kx"];
+  relax -> heap [penwidth=1.2, color="#F59E0B", label=" 41kx"];
+}

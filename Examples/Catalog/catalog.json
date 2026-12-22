@@ -56,6 +56,97 @@
           ],
           "darkSafe": false,
           "layout": "dot"
+        },
+        {
+          "file": "dot/variation-state-machine.dot",
+          "title": "Finite state machine: a ticket gate",
+          "summary": "States as circles, events on the arrows, an end state with two rings.",
+          "features": [
+            "rankdir=LR",
+            "doublecircle",
+            "self loops",
+            "invisible start point"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "dot/variation-version-family.dot",
+          "title": "Family tree: a language and its descendants",
+          "summary": "Years down the left side hold every version at its height.",
+          "features": [
+            "rank=same with a time axis",
+            "plaintext nodes",
+            "colour per family",
+            "unlabelled edges"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "dot/variation-call-profile.dot",
+          "title": "Call profile: where the time goes",
+          "summary": "Boxes grow warmer and arrows thicker with the time spent.",
+          "features": [
+            "penwidth by weight",
+            "heat colours",
+            "multi-line labels",
+            "edge weights"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "dot/variation-parse-tree.dot",
+          "title": "Parse tree: a short sentence",
+          "summary": "Grammar on top, the words lined up at the bottom.",
+          "features": [
+            "ordering=out",
+            "rank=same leaves",
+            "no arrowheads",
+            "plaintext nodes"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "dot/variation-neural-network.dot",
+          "title": "Neural network: four layers",
+          "summary": "Every node of a layer meets every node of the next.",
+          "features": [
+            "edges between node groups",
+            "splines=line",
+            "layer labels as clusters",
+            "circles without labels"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "dot/variation-petri-net.dot",
+          "title": "Petri net: two traffic lights",
+          "summary": "Tokens move from place to place; only one light can be green.",
+          "features": [
+            "places and transitions",
+            "tokens in labels",
+            "constraint=false",
+            "peripheries"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "dot/variation-commit-graph.dot",
+          "title": "Commit graph: branches of a cookbook",
+          "summary": "One row per branch, merges come back to the main line.",
+          "features": [
+            "group keeps branches straight",
+            "rankdir=LR",
+            "edge weights",
+            "small circles"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
         }
       ]
     },
@@ -103,6 +194,32 @@
             "labeljust",
             "newrank=true",
             "edges to and from clusters"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "clusters/variation-process.dot",
+          "title": "Two threads: baker and oven",
+          "summary": "Each lane is a cluster; the arrows between them pass the work on.",
+          "features": [
+            "filled clusters",
+            "edges across clusters",
+            "start and end markers",
+            "constraint=false"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "clusters/variation-module-map.dot",
+          "title": "Module map: a small app",
+          "summary": "Nested clusters with links that end at the cluster border.",
+          "features": [
+            "compound=true",
+            "lhead and ltail",
+            "nested clusters",
+            "colour per layer"
           ],
           "darkSafe": false,
           "layout": "dot"
@@ -159,6 +276,32 @@
           ],
           "darkSafe": false,
           "layout": "dot"
+        },
+        {
+          "file": "node-shapes/variation-gradients.dot",
+          "title": "Gradients: linear and radial fills",
+          "summary": "Eight fills with their angles, from corner to centre.",
+          "features": [
+            "gradientangle",
+            "colour stops with a weight",
+            "style=radial",
+            "invisible rows"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "node-shapes/variation-polygons.dot",
+          "title": "Polygons: sides, skew and distortion",
+          "summary": "One shape with four numbers makes a whole family.",
+          "features": [
+            "shape=polygon",
+            "sides and orientation",
+            "skew and distortion",
+            "peripheries"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
         }
       ]
     },
@@ -208,6 +351,19 @@
             "headlabel and taillabel",
             "HTML-like legend",
             "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "edge-styles/variation-striped.dot",
+          "title": "Colour lists: lines side by side",
+          "summary": "Several colours on one edge run in parallel or one after the other.",
+          "features": [
+            "parallel colours",
+            "colour segments with weights",
+            "tapered edges",
+            "double lines"
           ],
           "darkSafe": false,
           "layout": "dot"
@@ -262,6 +418,32 @@
           ],
           "darkSafe": false,
           "layout": "dot"
+        },
+        {
+          "file": "html-labels/variation-er-model.dot",
+          "title": "Entity model: a small library",
+          "summary": "Tables with typed columns; crow’s feet show how many.",
+          "features": [
+            "tables with ports",
+            "crow arrowheads",
+            "header colours",
+            "rankdir=LR"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "html-labels/variation-gradient-table.dot",
+          "title": "Gradient table: a week of weather",
+          "summary": "Cells carry their own gradients, rounded corners and rules.",
+          "features": [
+            "cell gradients",
+            "STYLE rounded",
+            "column and row spans",
+            "no edges"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
         }
       ]
     },
@@ -312,6 +494,32 @@
           ],
           "darkSafe": false,
           "layout": "dot"
+        },
+        {
+          "file": "record-shapes/variation-uml-classes.dot",
+          "title": "Class diagram: vehicles of a rental shop",
+          "summary": "Three compartments per class and hollow triangles for inheritance.",
+          "features": [
+            "record with three parts",
+            "left-aligned lines",
+            "arrowhead=empty",
+            "diamond tails"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "record-shapes/variation-b-tree.dot",
+          "title": "Search tree: keys in wide nodes",
+          "summary": "Pointers leave from the gaps between the keys.",
+          "features": [
+            "empty fields as ports",
+            "south compass points",
+            "record nodes",
+            "height and margins"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
         }
       ]
     },
@@ -358,6 +566,19 @@
             "ordering=out",
             "invisible header chain",
             "gradient fill"
+          ],
+          "darkSafe": false,
+          "layout": "dot"
+        },
+        {
+          "file": "ranks/variation-family.dot",
+          "title": "Family tree: four generations",
+          "summary": "Couples meet in small dots from which the children hang.",
+          "features": [
+            "point nodes for marriages",
+            "rank=same couples",
+            "splines=ortho",
+            "no arrowheads"
           ],
           "darkSafe": false,
           "layout": "dot"
@@ -459,6 +680,32 @@
           ],
           "darkSafe": false,
           "layout": "neato"
+        },
+        {
+          "file": "neato/variation-colour-wheel.dot",
+          "title": "Pinned points: a colour wheel",
+          "summary": "Every node sits at a computed position on two rings.",
+          "features": [
+            "pos with a pin",
+            "HSV colours",
+            "outputorder",
+            "no edges needed"
+          ],
+          "darkSafe": false,
+          "layout": "neato"
+        },
+        {
+          "file": "neato/variation-entity-relationship.dot",
+          "title": "Entities and relationships in the classic notation",
+          "summary": "Boxes for things, diamonds for relations, ellipses for facts.",
+          "features": [
+            "mixed shapes",
+            "edge lengths",
+            "cardinalities as labels",
+            "underlined key"
+          ],
+          "darkSafe": false,
+          "layout": "neato"
         }
       ]
     },
@@ -505,6 +752,19 @@
             "HTML-like labels",
             "K",
             "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "fdp"
+        },
+        {
+          "file": "fdp/variation-dining-philosophers.dot",
+          "title": "Around a table: who holds which fork",
+          "summary": "Five guests, five forks, and an edge for everything held or wanted.",
+          "features": [
+            "directed edges",
+            "edge styles by meaning",
+            "pinned positions",
+            "title and subtitle"
           ],
           "darkSafe": false,
           "layout": "fdp"
@@ -557,6 +817,19 @@
           ],
           "darkSafe": false,
           "layout": "sfdp"
+        },
+        {
+          "file": "sfdp/variation-grid.dot",
+          "title": "Grid: a net that unfolds itself",
+          "summary": "Two hundred nodes know only their neighbours, yet the sheet lies flat.",
+          "features": [
+            "196 nodes",
+            "colour by position",
+            "point nodes",
+            "normalize"
+          ],
+          "darkSafe": false,
+          "layout": "sfdp"
         }
       ]
     },
@@ -606,6 +879,19 @@
           ],
           "darkSafe": false,
           "layout": "twopi"
+        },
+        {
+          "file": "twopi/variation-network-map.dot",
+          "title": "Network map: one hundred devices",
+          "summary": "Switches and devices spread around one router.",
+          "features": [
+            "three rings",
+            "small unlabelled nodes",
+            "colour per branch",
+            "ranksep per ring"
+          ],
+          "darkSafe": false,
+          "layout": "twopi"
         }
       ]
     },
@@ -651,6 +937,19 @@
             "mindist",
             "dashed loops",
             "palette colors"
+          ],
+          "darkSafe": false,
+          "layout": "circo"
+        },
+        {
+          "file": "circo/variation-chords.dot",
+          "title": "Everyone knows everyone: a complete graph",
+          "summary": "Eleven guests on a circle and all fifty-five handshakes.",
+          "features": [
+            "complete graph",
+            "translucent edges",
+            "oneblock",
+            "colour per guest"
           ],
           "darkSafe": false,
           "layout": "circo"

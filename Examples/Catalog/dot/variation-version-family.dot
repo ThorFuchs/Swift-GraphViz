@@ -1,0 +1,22 @@
+digraph version_family {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, label=<<FONT POINT-SIZE="16"><B>Fern and its descendants</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Invented languages, 1998 to 2023</FONT><BR/> >, labelloc=t, nodesep=0.45, ranksep=0.45];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155", shape=box, style="rounded,filled", fillcolor="#EEF2FF", color="#4F46E5"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  { node [shape=plaintext, style="", fontcolor="#94A3B8"]; edge [style=invis];
+    1998 -> 2003 -> 2008 -> 2013 -> 2018 -> 2023; }
+  node [color="#4F46E5", fillcolor="#EEF2FF"]; "Fern 1"; "Fern 2"; "Fern 3"; "Fern 4";
+  node [color="#0D9488", fillcolor="#CCFBF1"]; "Moss 1"; "Moss 2"; "Tiny Moss";
+  node [color="#F97362", fillcolor="#FFE4DE"]; "Reed"; "Reed II"; "Reed Web";
+  node [color="#F59E0B", fillcolor="#FEF3C7"]; "Bramble";
+  { rank=same; 1998; "Fern 1"; }
+  { rank=same; 2003; "Fern 2"; "Moss 1"; }
+  { rank=same; 2008; "Fern 3"; "Moss 2"; "Reed"; }
+  { rank=same; 2013; "Reed II"; "Tiny Moss"; }
+  { rank=same; 2018; "Fern 4"; "Bramble"; }
+  { rank=same; 2023; "Reed Web"; }
+  "Fern 1" -> "Fern 2" -> "Fern 3" -> "Fern 4";
+  "Fern 1" -> "Moss 1" -> "Moss 2" -> "Tiny Moss";
+  "Fern 2" -> "Reed" -> "Reed II" -> "Reed Web";
+  "Moss 2" -> "Bramble"; "Reed II" -> "Bramble"; "Bramble" -> "Reed Web" [style=dashed];
+}

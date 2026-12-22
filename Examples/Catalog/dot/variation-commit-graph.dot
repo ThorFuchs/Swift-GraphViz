@@ -1,0 +1,19 @@
+digraph commit_graph {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, rankdir=LR, nodesep=0.45, ranksep=0.55];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  node [shape=circle, label="", width=0.24, fixedsize=true, style=filled];
+  node [group=main, color="#4F46E5", fillcolor="#4F46E5"]; m1; m2; m3; m4; m5; m6;
+  node [group=soup, color="#0D9488", fillcolor="#0D9488"]; s1; s2; s3;
+  node [group=typo, color="#F97362", fillcolor="#F97362"]; t1;
+  node [group=bread, color="#F59E0B", fillcolor="#F59E0B"]; b1; b2;
+  edge [arrowhead=none, penwidth=3];
+  edge [color="#4F46E5", weight=10]; m1 -> m2 -> m3 -> m4 -> m5 -> m6;
+  edge [color="#0D9488", weight=5]; m1 -> s1 -> s2 -> s3 -> m4;
+  edge [color="#F97362", weight=1]; m2 -> t1 -> m3;
+  edge [color="#F59E0B", weight=5]; m4 -> b1 -> b2 -> m6;
+  node [group="", shape=plaintext, fixedsize=false, width=0, style=""];
+  lm [label="main", fontcolor="#4F46E5"]; ls [label="soups", fontcolor="#0D9488"]; lb [label="bread", fontcolor="#F59E0B"];
+  edge [style=invis]; m6 -> lm; s3 -> ls [weight=0]; b2 -> lb [weight=0];
+}

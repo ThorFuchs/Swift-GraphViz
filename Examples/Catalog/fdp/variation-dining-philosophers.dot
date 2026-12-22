@@ -1,0 +1,16 @@
+digraph dining_philosophers {
+  graph [layout=fdp, fontname="Helvetica", fontcolor="#334155", pad=0.3, label=<<FONT POINT-SIZE="16"><B>Everyone waits for the next fork</B></FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Green: holds. Red: wants.</FONT><BR/> >, labelloc=t, splines=true];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155", style=filled];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  g0 [pos="1.9,0!", label="Ada", shape=circle, width=0.85, fixedsize=true, color="#4F46E5", fillcolor="#EEF2FF"]; f0 [pos="1.54,-1.12!", label="fork 1", shape=box, fontsize=9, color="#F59E0B", fillcolor="#FEF3C7"];
+  g1 [pos="0.59,1.81!", label="Ben", shape=circle, width=0.85, fixedsize=true, color="#4F46E5", fillcolor="#EEF2FF"]; f1 [pos="1.54,1.12!", label="fork 2", shape=box, fontsize=9, color="#F59E0B", fillcolor="#FEF3C7"];
+  g2 [pos="-1.54,1.12!", label="Cleo", shape=circle, width=0.85, fixedsize=true, color="#4F46E5", fillcolor="#EEF2FF"]; f2 [pos="-0.59,1.81!", label="fork 3", shape=box, fontsize=9, color="#F59E0B", fillcolor="#FEF3C7"];
+  g3 [pos="-1.54,-1.12!", label="Dov", shape=circle, width=0.85, fixedsize=true, color="#4F46E5", fillcolor="#EEF2FF"]; f3 [pos="-1.9,0!", label="fork 4", shape=box, fontsize=9, color="#F59E0B", fillcolor="#FEF3C7"];
+  g4 [pos="0.59,-1.81!", label="Eva", shape=circle, width=0.85, fixedsize=true, color="#4F46E5", fillcolor="#EEF2FF"]; f4 [pos="-0.58,-1.81!", label="fork 5", shape=box, fontsize=9, color="#F59E0B", fillcolor="#FEF3C7"];
+  f0 -> g0 [color="#0D9488", penwidth=2]; g0 -> f1 [style=dashed, color="#E11D48"];
+  f1 -> g1 [color="#0D9488", penwidth=2]; g1 -> f2 [style=dashed, color="#E11D48"];
+  f2 -> g2 [color="#0D9488", penwidth=2]; g2 -> f3 [style=dashed, color="#E11D48"];
+  f3 -> g3 [color="#0D9488", penwidth=2]; g3 -> f4 [style=dashed, color="#E11D48"];
+  f4 -> g4 [color="#0D9488", penwidth=2]; g4 -> f0 [style=dashed, color="#E11D48"];
+}

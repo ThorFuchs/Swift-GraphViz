@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The example catalogue grows from 45 to 68 graphs. After its three tiers a
+  type can list variations, entries without a `tier` key; 23 of them cover
+  further forms of the Graphviz gallery, all original.
+
 ## 0.2.0 — 2026-12-21
 
 - The package depends on

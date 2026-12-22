@@ -1,0 +1,13 @@
+digraph process {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, nodesep=0.5, ranksep=0.45];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155", shape=box, style="rounded,filled", fillcolor="#EEF2FF", color="#4F46E5"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  subgraph cluster_baker { label="Baker"; style="rounded,filled"; color="#EEF2FF"; fontcolor="#4F46E5";
+    node [color="#4F46E5", fillcolor="#FFFFFF"]; mix [label="Mix dough"]; rest [label="Let it rest"]; shape_ [label="Shape loaves"]; sell [label="Sell"]; mix -> rest -> shape_ -> sell; }
+  subgraph cluster_oven { label="Oven"; style="rounded,filled"; color="#FFF1EE"; fontcolor="#F97362";
+    node [color="#F97362", fillcolor="#FFFFFF"]; heat [label="Heat to 240 C"]; bake [label="Bake 35 min"]; cool [label="Cool down"]; heat -> bake -> cool; }
+  start [shape=circle, label="", width=0.25, color="#0D9488", fillcolor="#0D9488"]; end [shape=doublecircle, label="", width=0.2, color="#334155", fillcolor="#334155"];
+  start -> {mix heat}; shape_ -> bake [label="in", constraint=false]; bake -> sell [label="out", constraint=false]; {sell cool} -> end;
+  shape_ -> mix [label="next batch", style=dashed, constraint=false];
+}

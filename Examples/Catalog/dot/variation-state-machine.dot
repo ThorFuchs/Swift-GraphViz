@@ -1,0 +1,20 @@
+digraph state_machine {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, label=<<FONT POINT-SIZE="16"><B>A ticket gate</B></FONT><BR/> >, labelloc=t, rankdir=LR, nodesep=0.6, ranksep=0.9];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  start [shape=point, width=0.12, color="#334155"];
+  node [shape=circle, style=filled, width=1.05, fixedsize=true];
+  locked   [label="Locked", color="#4F46E5", fillcolor="#EEF2FF"];
+  open     [label="Open", color="#0D9488", fillcolor="#CCFBF1"];
+  alarm    [label="Alarm", color="#E11D48", fillcolor="#FFE4E6"];
+  service  [label="Service", shape=doublecircle, width=0.95, color="#64748B", fillcolor="#F1F5F9"];
+  start -> locked;
+  locked -> open [label="valid ticket"];
+  open -> locked [label="one person through"];
+  locked -> locked [label="bad ticket"];
+  open -> open [label="valid ticket"];
+  locked -> alarm [label="forced"];
+  alarm -> locked [label="reset key"];
+  alarm -> service [label="3 alarms"];
+}

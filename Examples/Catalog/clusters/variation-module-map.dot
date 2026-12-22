@@ -1,0 +1,14 @@
+digraph module_map {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, ranksep=0.9, nodesep=0.35];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155", shape=box, style="rounded,filled", fillcolor="#EEF2FF", color="#4F46E5"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  compound=true;
+  subgraph cluster_ui { label="Interface"; style="rounded,filled"; color="#E0F2FE"; node [color="#0EA5E9", fillcolor="#FFFFFF"]; List; Detail; Settings; }
+  subgraph cluster_core { label="Core"; style="rounded,filled"; color="#EDE9FE"; node [color="#8B5CF6", fillcolor="#FFFFFF"];
+    subgraph cluster_model { label="Model"; color="#DDD6FE"; Trip; Stop; Photo; }
+    subgraph cluster_rules { label="Rules"; color="#DDD6FE"; Search; Import; } }
+  subgraph cluster_base { label="Base"; style="rounded,filled"; color="#CCFBF1"; node [color="#0D9488", fillcolor="#FFFFFF"]; Store; Network; Clock; }
+  Detail -> Stop [ltail=cluster_ui, lhead=cluster_model]; List -> Search [ltail=cluster_ui, lhead=cluster_rules];
+  Search -> Trip [constraint=false]; Import -> Network; Trip -> Store [ltail=cluster_model, lhead=cluster_base]; Trip -> Stop -> Photo [constraint=false]; Photo -> Store [style=invis]; Import -> Clock;
+}

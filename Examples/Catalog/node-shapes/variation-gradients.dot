@@ -1,0 +1,17 @@
+digraph gradients {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, nodesep=0.25, ranksep=0.25];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155", shape=box, width=1.5, height=1.1, penwidth=0, fontsize=13, fontcolor="#FFFFFF"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  g0 [label="0 degrees", fillcolor="#4F46E5:#0EA5E9", gradientangle=0, style="filled"];
+  g1 [label="45 degrees", fillcolor="#4F46E5:#0EA5E9", gradientangle=45, style="filled"];
+  g2 [label="90 degrees", fillcolor="#4F46E5:#0EA5E9", gradientangle=90, style="filled"];
+  g3 [label="135 degrees", fillcolor="#4F46E5:#0EA5E9", gradientangle=135, style="filled"];
+  g4 [label="radial", fillcolor="#FEF3C7:#F59E0B", gradientangle=0, style="radial"];
+  g5 [label="radial, turned", fillcolor="#FFE4DE:#F97362", gradientangle=90, style="radial"];
+  g6 [label="30 % stop", fillcolor="#0D9488;0.3:#F59E0B", gradientangle=0, style="filled"];
+  g7 [label="70 % stop", fillcolor="#0D9488;0.7:#F59E0B", gradientangle=0, style="filled"];
+  g4, g5 [fontcolor="#334155"];
+  edge [style=invis]; g0 -> g4; g1 -> g5; g2 -> g6; g3 -> g7;
+  { rank=same; g0; g1; g2; g3; }  { rank=same; g4; g5; g6; g7; }
+}

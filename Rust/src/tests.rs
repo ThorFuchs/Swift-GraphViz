@@ -251,6 +251,6 @@ fn catalog_examples_render_without_warnings() {
             count += 1;
         }
     }
-    assert_eq!(count, manifest.matches("\"tier\":").count(), "every example has a layout");
+    assert_eq!(count, manifest.matches("\"file\":").count(), "every example has a layout");
     assert!(count >= 45);
 }
