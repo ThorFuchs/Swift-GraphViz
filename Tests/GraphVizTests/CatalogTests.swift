@@ -8,7 +8,7 @@ import VectorKit
 struct Catalog: Decodable {
     struct Example: Decodable, Sendable, CustomTestStringConvertible {
         let file: String
-        let tier: String
+        let tier: String?
         let title: String
         let summary: String
         let features: [String]
@@ -59,12 +59,13 @@ struct Catalog: Decodable {
             #expect(catalog.types.contains { $0.id == layout.rawValue }, "a type for \(layout)")
         }
         for type in catalog.types {
-            #expect(type.examples.map(\.tier) == catalog.tiers, "\(type.id) has one example per tier, in order")
+            #expect(type.examples.prefix(catalog.tiers.count).map(\.tier) == catalog.tiers.map(Optional.some), "\(type.id) has one example per tier, in order")
+            #expect(type.examples.dropFirst(catalog.tiers.count).allSatisfy { $0.tier == nil }, "\(type.id) lists its variations after the tiers")
             #expect(!type.title.isEmpty && !type.symbol.isEmpty && !type.summary.isEmpty)
             for example in type.examples {
                 let name = (example.file as NSString).lastPathComponent
                 #expect(example.file.hasPrefix(type.id + "/"), "\(example.file) is in its type's folder")
-                #expect(name.hasPrefix(example.tier + "-") && name.hasSuffix(".dot"), "\(example.file)")
+                #expect(name.hasPrefix((example.tier ?? "variation") + "-") && name.hasSuffix(".dot"), "\(example.file)")
                 #expect((2...6).contains(example.features.count), "\(example.file) lists 2-6 features")
                 #expect(!example.title.isEmpty && !example.summary.isEmpty)
                 #expect(FileManager.default.fileExists(atPath: Catalog.directory.appendingPathComponent(example.file).path))

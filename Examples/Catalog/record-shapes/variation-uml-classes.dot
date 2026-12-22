@@ -1,0 +1,14 @@
+digraph uml_classes {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, ranksep=0.6, nodesep=0.9];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  node [shape=record, style=filled, fontsize=10, color="#4F46E5", fillcolor="#EEF2FF"];
+  Vehicle [label="{Vehicle|+ plate : String\l+ seats : Int\l|+ rent()\l+ bringBack()\l}"];
+  Bike [label="{Bike|+ gears : Int\l|+ adjustSaddle()\l}", color="#0D9488", fillcolor="#CCFBF1"];
+  Van [label="{Van|+ volume : Double\l|+ openDoors()\l}", color="#0D9488", fillcolor="#CCFBF1"];
+  Tandem [label="{Tandem||+ ringBothBells()\l}", color="#0D9488", fillcolor="#CCFBF1"];
+  Shop [label="{Shop|+ name : String\l|+ find(plate)\l}", color="#F59E0B", fillcolor="#FEF3C7"];
+  edge [dir=back, arrowtail=empty, arrowsize=1]; Vehicle -> {Bike Van}; Bike -> Tandem;
+  edge [arrowtail=diamond, arrowsize=1]; Shop -> Vehicle [label="  owns", headlabel="0..*   ", labeldistance=1.8];
+}

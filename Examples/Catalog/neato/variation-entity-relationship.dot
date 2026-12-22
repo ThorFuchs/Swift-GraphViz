@@ -1,0 +1,12 @@
+graph entity_relationship {
+  graph [layout=neato, fontname="Helvetica", fontcolor="#334155", pad=0.3, start=3];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155", style=filled];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  node [shape=box, color="#4F46E5", fillcolor="#EEF2FF", width=1.1, height=0.5]; Gardener; Bed; Plant;
+  node [shape=diamond, color="#F59E0B", fillcolor="#FEF3C7"]; tends; holds;
+  node [shape=ellipse, color="#0D9488", fillcolor="#CCFBF1", fontsize=9, width=0.6, height=0.35];
+  g1 [label=<<U>name</U>>]; g2 [label="phone"]; b1 [label=<<U>number</U>>]; b2 [label="soil"]; b3 [label="size"]; p1 [label=<<U>species</U>>]; p2 [label="sown on"];
+  Gardener -- tends [label="n", len=1.5]; tends -- Bed [label="m", len=1.5]; Bed -- holds [label="1", len=1.5]; holds -- Plant [label="n", len=1.5];
+  edge [len=1.05]; Gardener -- {g1 g2}; Bed -- {b1 b2 b3}; Plant -- {p1 p2};
+}

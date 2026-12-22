@@ -1,0 +1,11 @@
+digraph parse_tree {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, ordering=out, nodesep=0.35, ranksep=0.4];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  node [shape=plaintext, fontsize=13, fontcolor="#4F46E5"]; edge [arrowhead=none];
+  S; NP1 [label="NP"]; VP; D1 [label="Det"]; A [label="Adj"]; N1 [label="N"]; V; PP; P; NP2 [label="NP"]; D2 [label="Det"]; N2 [label="N"];
+  S -> {NP1 VP}; NP1 -> {D1 A N1}; VP -> {V PP}; PP -> {P NP2}; NP2 -> {D2 N2};
+  { rank=same; node [fontcolor="#0D9488", fontname="Helvetica"]; the; small; otter; dives; under; a; boat; }
+  edge [style=dotted]; D1 -> the; A -> small; N1 -> otter; V -> dives; P -> under; D2 -> a; N2 -> boat;
+}

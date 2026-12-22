@@ -1,0 +1,17 @@
+digraph family {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, splines=ortho, nodesep=0.4, ranksep=0.35];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155", shape=box, style="rounded,filled", fillcolor="#EEF2FF", color="#4F46E5"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  node [width=1.05]; edge [arrowhead=none, penwidth=1.6];
+  node [color="#0EA5E9", fillcolor="#E0F2FE"]; Anton; Karl; Jonas; Emil; Noah;
+  node [color="#F97362", fillcolor="#FFE4DE"]; Berta; Lena; Marie; Clara;
+  node [shape=point, width=0.08, color="#64748B"]; c1; c2; c3; s1; s2; s3; h1; h2; h3; h4;
+  { rank=same; Anton -> c1 -> Berta; }
+  c1 -> s2; { rank=same; s1 -> s2 -> s3; } s1 -> Karl; s3 -> Marie;
+  { rank=same; Lena -> c2 -> Karl; } { rank=same; Marie -> c3 -> Jonas; } { rank=same; Karl -> Marie [style=invis]; }
+  c2 -> h1 -> Emil; c3 -> h3;
+  { rank=same; h1 -> h2 [style=invis]; h2 -> h3 -> h4; }
+  h2 -> Clara; h4 -> Noah;
+  { rank=same; Emil -> Clara -> Noah [style=invis]; }
+}

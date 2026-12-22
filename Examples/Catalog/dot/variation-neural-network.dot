@@ -1,0 +1,14 @@
+digraph neural_network {
+  graph [layout=dot, fontname="Helvetica", fontcolor="#334155", pad=0.3, rankdir=LR, splines=line, nodesep=0.12, ranksep=1.4];
+  node  [fontname="Helvetica", fontsize=11, fontcolor="#334155"];
+  edge  [fontname="Helvetica", fontsize=9, fontcolor="#64748B", color="#94A3B8", arrowsize=0.7];
+
+  subgraph cluster_x { label="Pixels"; fontsize=12; color=none; node [shape=circle, width=0.45, label="", style=filled, color="#0EA5E9", fillcolor="#0EA5E9"]; x0; x1; x2; x3; x4; }
+  subgraph cluster_h { label="Edges"; fontsize=12; color=none; node [shape=circle, width=0.45, label="", style=filled, color="#4F46E5", fillcolor="#4F46E5"]; h0; h1; h2; h3; h4; h5; h6; }
+  subgraph cluster_m { label="Shapes"; fontsize=12; color=none; node [shape=circle, width=0.45, label="", style=filled, color="#8B5CF6", fillcolor="#8B5CF6"]; m0; m1; m2; m3; m4; m5; m6; }
+  subgraph cluster_y { label="Digit"; fontsize=12; color=none; node [shape=circle, width=0.45, label="", style=filled, color="#F97362", fillcolor="#F97362"]; y0; y1; y2; }
+  edge [arrowhead=none, color="#94A3B880", penwidth=0.8];
+  {x0 x1 x2 x3 x4} -> {h0 h1 h2 h3 h4 h5 h6};
+  {h0 h1 h2 h3 h4 h5 h6} -> {m0 m1 m2 m3 m4 m5 m6};
+  {m0 m1 m2 m3 m4 m5 m6} -> {y0 y1 y2};
+}
