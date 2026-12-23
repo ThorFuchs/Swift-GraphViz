@@ -41,7 +41,10 @@ public struct GraphvizOptions: Hashable, Sendable, Codable {
     public static let maximumDimension: Double = 16_384
     /// The largest width or height of a layout, in points. Geometry needs no canvas, so a graph
     /// that is too large to draw as a whole can still be placed and shown in parts.
-    public static let maximumLayoutDimension: Double = 1_000_000
+    ///
+    /// Graphviz writes coordinates with five significant digits. Up to this size they are off by
+    /// half a point at most, beyond it routes would visibly miss their nodes.
+    public static let maximumLayoutDimension: Double = 100_000
 
     /// Creates options.
     /// - Parameters:

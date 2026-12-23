@@ -130,7 +130,7 @@ import Testing
         let result = try layout(source)
         #expect(result.size.height > GraphvizOptions.maximumDimension && result.nodes.count == 400 && result.edges.allSatisfy { !$0.sections.isEmpty })
         #expect(throws: GraphvizError.self) { _ = try GraphvizEngine().svg(source) }
-        #expect(throws: GraphvizError.self) { _ = try layout("digraph { a [width=20000] }") }
+        #expect(throws: GraphvizError.self) { _ = try layout("digraph { a [width=2000] }") }
     }
 
     /// Every engine on every catalogue graph, not only on the one it was written for.

@@ -10,7 +10,7 @@ import Foundation
 /// because the bridge is a separate binary that may have another version.
 struct LayoutDecoder: Sendable {
     static let maximumBytes = 16 * 1024 * 1024
-    static let maximumCoordinate = GraphvizOptions.maximumLayoutDimension
+    static let maximumCoordinate = 1_000_000.0
 
     private struct Envelope: Decodable {
         struct Expected: Decodable {

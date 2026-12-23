@@ -32,7 +32,7 @@ SwiftPM caches the manifest, so pass `--manifest-cache none` once after adding o
 | Missing routes | The edge stays, without sections, and a warning names it. Invisible edges are marked. patchwork and `splines=none` set `routesEdges` to false instead. |
 | Malformed data | Non-finite or oversized numbers, broken references, duplicate names and output over 16 MiB are errors. |
 
-A drawing may be 16,384 points wide and high, a layout 1,000,000: geometry needs no canvas. dot places random flowcharts with 1,000 nodes in 0.1 s and with 5,000 nodes in 0.5 s (Linux x86_64, release build, 2026-12-23); the second is 62,892 points high.
+A drawing may be 16,384 points wide and high, a layout 100,000: geometry needs no canvas, but Graphviz writes only five significant digits, so larger coordinates would be off by several points. dot places random flowcharts with 1,000 nodes in 0.1 s and with 5,000 nodes in 0.5 s (Linux x86_64, release build, 2026-12-23); the second is 62,892 points high.
 
 Not reported by Graphviz, and therefore not here: the size of edge labels, the boxes of cells in HTML-like labels, and expanded label escapes.
 
