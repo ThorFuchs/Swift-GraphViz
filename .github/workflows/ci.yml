@@ -53,7 +53,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Test with the released bridge
         # No manifest cache: it would remember that Artifacts/ is missing.
-        run: swift test --manifest-cache none --scratch-path "$RUNNER_TEMP/released-bridge" --filter "layoutNeedsAMatchingBridge|LayoutDecoderTests|EngineTests"
+        run: swift test --manifest-cache none --scratch-path "$RUNNER_TEMP/released-bridge" --filter "layoutNeedsAMatchingBridge|LayoutDecoderTests|EngineOutput"
       - name: Install pinned Rust toolchain
         run: |
           rustup toolchain install 1.94.1 --profile minimal

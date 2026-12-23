@@ -115,7 +115,8 @@ pub fn check(graph: &Graph, engine: &str, json0: &str, maximum_dimension: f64) -
     // fdp turns an edge's `cluster_x` end into the cluster of that name and drops the node.
     let clusters: HashSet<&str> = graph.subgraphs.iter().filter(|s| s.is_cluster).map(|s| s.name.as_str()).collect();
     for node in &graph.nodes {
-        if !nodes.contains(node.name.as_str()) && !(engine == "fdp" && clusters.contains(node.name.as_str())) {
+        let is_cluster_end = engine == "fdp" && clusters.contains(node.name.as_str());
+        if !is_cluster_end && !nodes.contains(node.name.as_str()) {
             return Err(Problem::Invalid(format!("The layout lost the node {}", node.name)));
         }
     }
