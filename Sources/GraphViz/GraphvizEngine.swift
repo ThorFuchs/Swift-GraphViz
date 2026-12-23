@@ -96,6 +96,70 @@ public struct GraphvizEngine: Sendable {
     /// - Returns: The SVG, its size and Graphviz's warnings.
     /// - Throws: ``GraphvizError``.
     public func svg(_ source: String, options: GraphvizOptions = GraphvizOptions()) throws -> GraphvizSVG {
+        try run(source, options: options, call: gvz_render) { result, warnings in
+            var width = 0.0
+            var height = 0.0
+            gvz_result_size(result, &width, &height)
+            return GraphvizSVG(
+                svg: Self.text(gvz_result_svg(result), gvz_result_svg_length(result)),
+                size: CGSize(width: width, height: height), warnings: warnings)
+        }
+    }
+
+    /// Whether the linked bridge can return geometry. `false` for `bridge-v0.1.0`, which only draws SVG.
+    public static var supportsLayout: Bool {
+        #if GRAPHVIZ_LAYOUT
+        true
+        #else
+        false
+        #endif
+    }
+
+    /// Lays out a graph and returns the geometry instead of a drawing.
+    ///
+    /// The same input rules, limits and engines as ``svg(_:options:)`` apply. To place boxes that
+    /// you measured yourself, give each node `shape=box, fixedsize=true, label=""` and its size
+    /// in inches (points divided by 72):
+    ///
+    /// ```swift
+    /// let result = try GraphvizEngine().layout("""
+    /// digraph { node [shape=box, fixedsize=true, label=""]
+    ///   a [width=2, height=0.5]; b [width=1.5, height=0.5]; a -> b [id=e1] }
+    /// """)
+    /// result.nodes[0].frame          // 144 × 36 points
+    /// result.edges[0].sections       // Bézier curves and arrow tips
+    /// ```
+    /// - Parameters:
+    ///   - source: The graph in the DOT language.
+    ///   - options: The layout engine and limits.
+    /// - Returns: Every node, subgraph and edge of the source, with its place and Graphviz's warnings.
+    /// - Throws: ``GraphvizError``, with ``GraphvizError/engine(_:)`` if ``supportsLayout`` is `false`.
+    public func layout(_ source: String, options: GraphvizOptions = GraphvizOptions()) throws -> GraphvizLayoutResult {
+        #if GRAPHVIZ_LAYOUT
+        try run(source, options: options, call: gvz_layout) { result, warnings in
+            let count = gvz_result_layout_json_length(result)
+            guard count > 0, count <= LayoutDecoder.maximumBytes, let pointer = gvz_result_layout_json(result) else {
+                throw GraphvizError.engine("Invalid layout: no data")
+            }
+            // Copied, so nothing refers to the buffer after the result is freed.
+            return try LayoutDecoder.decode(Data(bytes: pointer, count: count), options: options, warnings: warnings)
+        }
+        #else
+        throw GraphvizError.engine("The linked bridge has no layout geometry")
+        #endif
+    }
+
+    private static func text(_ pointer: UnsafePointer<UInt8>?, _ length: Int) -> String {
+        guard let pointer, length > 0 else { return "" }
+        return String(decoding: UnsafeBufferPointer(start: pointer, count: length), as: UTF8.self)
+    }
+
+    /// Checks the arguments, calls the bridge, maps failures and frees the result after `read`.
+    private func run<Value>(
+        _ source: String, options: GraphvizOptions,
+        call: (UnsafePointer<UInt8>?, Int, UnsafePointer<GVZRenderOptions>?) -> OpaquePointer?,
+        read: (OpaquePointer?, [String]) throws -> Value
+    ) throws -> Value {
         guard source.utf8.count <= Self.maximumSourceLength else { throw GraphvizError.tooLong }
         guard options.maximumNodes > 0, options.maximumEdges > 0 else {
             throw GraphvizError.invalidOptions("maximumNodes and maximumEdges must be positive")
@@ -107,18 +171,13 @@ public struct GraphvizEngine: Sendable {
             maximum_edges: UInt32(clamping: options.maximumEdges),
             maximum_dimension: GraphvizOptions.maximumDimension
         )
-        var bytes = Array(source.utf8)
-        let result = bytes.withUnsafeMutableBufferPointer { buffer in
-            gvz_render(buffer.baseAddress, buffer.count, &bridgeOptions)
+        let result = Array(source.utf8).withUnsafeBufferPointer { buffer in
+            call(buffer.baseAddress, buffer.count, &bridgeOptions)
         }
         defer { gvz_result_free(result) }
-        func text(_ pointer: UnsafePointer<UInt8>?, _ length: Int) -> String {
-            guard let pointer, length > 0 else { return "" }
-            return String(decoding: UnsafeBufferPointer(start: pointer, count: length), as: UTF8.self)
-        }
         let status = Int(gvz_result_status(result))
         guard status == GVZ_STATUS_OK else {
-            let message = text(gvz_result_message(result), gvz_result_message_length(result))
+            let message = Self.text(gvz_result_message(result), gvz_result_message_length(result))
             var line: UInt32 = 0
             var column: UInt32 = 0
             gvz_result_position(result, &line, &column)
@@ -131,14 +190,7 @@ public struct GraphvizEngine: Sendable {
                 throw GraphvizError.engine(message)
             }
         }
-        var width = 0.0
-        var height = 0.0
-        gvz_result_size(result, &width, &height)
-        let warnings = text(gvz_result_warnings(result), gvz_result_warnings_length(result))
-        return GraphvizSVG(
-            svg: text(gvz_result_svg(result), gvz_result_svg_length(result)),
-            size: CGSize(width: width, height: height),
-            warnings: warnings.isEmpty ? [] : warnings.components(separatedBy: "\n")
-        )
+        let warnings = Self.text(gvz_result_warnings(result), gvz_result_warnings_length(result))
+        return try read(result, warnings.isEmpty ? [] : warnings.components(separatedBy: "\n"))
     }
 }

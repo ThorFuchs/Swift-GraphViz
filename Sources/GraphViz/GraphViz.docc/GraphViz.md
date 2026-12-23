@@ -25,6 +25,20 @@ try drawing.png(scale: 2).data  // PNG
 the SVG with [Swift-VectorKit](https://github.com/ThorFuchs/Swift-VectorKit),
 also without WebKit and on any thread.
 
+### Draw the graph yourself
+
+``GraphvizEngine/layout(_:options:)`` returns only geometry, for apps with
+their own renderer:
+
+```swift
+let result = try GraphvizEngine().layout("digraph { a -> b }")
+result.nodes[0].frame                 // in points, y down
+result.edges[0].sections[0].curves    // cubic Bézier curves
+```
+
+It needs a bridge that reports geometry; check
+``GraphvizEngine/supportsLayout``. The released `bridge-v0.1.0` doesn't.
+
 ## Topics
 
 ### Rendering
@@ -33,6 +47,10 @@ also without WebKit and on any thread.
 - ``GraphvizOptions``
 - ``GraphvizLayout``
 - ``GraphvizSVG``
+
+### Geometry
+
+- ``GraphvizLayoutResult``
 
 ### Errors
 

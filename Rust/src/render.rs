@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-//! DOT to SVG: validate, lay out offline, and check the SVG before it leaves.
+//! DOT to SVG or geometry: validate, lay out offline, and check the output before it leaves.
 
 use std::collections::HashSet;
 use std::sync::{Mutex, Once};
@@ -9,6 +9,7 @@ use graphviz_pure_core::charset::Decoded;
 use graphviz_pure_core::graph::AttrMap;
 use graphviz_pure_core::GraphvizErrorKind;
 
+use crate::geometry::{self, Problem};
 use crate::validate::{self, Limits};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -115,18 +116,14 @@ fn produce(source: &str, options: &Options, geometry: bool) -> Result<Output, Fa
     if geometry {
         let layout_json = rendered.into_output().into_iter().next()
             .ok_or_else(|| Failure::new(Status::RenderFailed, "No layout was produced"))?;
-        // Bound transfer separately from input. The Swift preview must validate
-        // geometry before use. json0 has no SVG viewport size.
-        if layout_json.len() > 16 * 1024 * 1024 {
-            return Err(Failure::new(Status::LimitExceeded, "Layout exceeds 16 MiB"));
-        }
-        return Ok(Output {
-            svg: String::new(),
-            layout_json,
-            width: 0.0,
-            height: 0.0,
-            warnings: warnings.join("\n"),
-        });
+        let engine = validate::effective_engine(&graphs[0], engine);
+        let checked = geometry::check(&graphs[0], engine, &layout_json, options.maximum_dimension).map_err(|problem| match problem {
+            Problem::TooLarge(message) => Failure::new(Status::LimitExceeded, message),
+            Problem::Invalid(message) => Failure::new(Status::RenderFailed, message),
+        })?;
+        warnings.extend(checked.missing.iter().map(|edge| format!("Warning: the edge {edge} has no route in the layout")));
+        let (width, height) = checked.size;
+        return Ok(Output { svg: String::new(), layout_json: checked.json, width, height, warnings: warnings.join("\n") });
     }
     let svg = rendered.into_output().into_iter().next().ok_or_else(|| Failure::new(Status::RenderFailed, "No SVG was produced"))?;
     let svg = strip_prolog(&svg).ok_or_else(|| Failure::new(Status::Internal, "The SVG has no root element"))?;
