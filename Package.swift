@@ -7,12 +7,12 @@ import PackageDescription
 // Apps resolve the release asset below. Contributors build it locally with
 // `Scripts/build-xcframework.sh`; a local build in Artifacts/ takes precedence.
 // `Scripts/set-bridge-release.py` updates the release and checksum.
-let bridgeRelease = "bridge-v0.1.0"
-let bridgeChecksum = "a825289276e444c549a8c95b9a8c70fb081ebb63db2579a17a4e6cdd3aa5346e"
+let bridgeRelease = "bridge-v0.2.0"
+let bridgeChecksum = "32206ce71d7bb1e942303a3b7d9c35ca4579fe64ee9e8d0373c479bdaec3acbc"
 
-// Whether that release exports `gvz_layout`. Set it to true together with the first release that
-// does. Until then only a local build enables `GraphvizEngine.layout`.
-let releaseHasLayout = false
+// Whether that release exports `gvz_layout`, which `GraphvizEngine.layout` needs. bridge-v0.1.0
+// doesn't. The script sets it.
+let releaseHasLayout = true
 
 let localBridge = "Artifacts/CGraphVizBridge.xcframework"
 let usesLocalBridge = FileManager.default.fileExists(atPath: Context.packageDirectory + "/" + localBridge)

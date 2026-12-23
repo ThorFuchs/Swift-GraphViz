@@ -106,7 +106,7 @@ public struct GraphvizEngine: Sendable {
         }
     }
 
-    /// Whether the linked bridge can return geometry. `false` for `bridge-v0.1.0`, which only draws SVG.
+    /// Whether the linked bridge can return geometry. `false` only with `bridge-v0.1.0`, which just draws SVG.
     public static var supportsLayout: Bool {
         #if GRAPHVIZ_LAYOUT
         true

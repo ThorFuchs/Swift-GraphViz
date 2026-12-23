@@ -8,11 +8,11 @@
 | --- | --- |
 | [GV01 · Rust and C](https://github.com/ThorFuchs/Swift-GraphViz/issues/12) | Implemented. `gvz_layout` shares validation, engine precedence, serialization and warnings with `gvz_render`. |
 | [GV02 · Swift](https://github.com/ThorFuchs/Swift-GraphViz/issues/13) | Implemented. `GraphvizLayoutResult` is public; the JSON is not. |
-| [GV03 · Qualification](https://github.com/ThorFuchs/Swift-GraphViz/issues/14) | Qualified with a bridge built from source. Publishing the binary needs the maintainer's approval. |
+| [GV03 · Qualification](https://github.com/ThorFuchs/Swift-GraphViz/issues/14) | Qualified with a bridge built from source and with `bridge-v0.2.0`. |
 
-The released `bridge-v0.1.0` has no `gvz_layout`. The package therefore references the symbol only with a local bridge in `Artifacts/`, or once `releaseHasLayout` in `Package.swift` is true. Otherwise `GraphvizEngine.supportsLayout` is false and `layout` throws. [RELEASING.md](../RELEASING.md) covers rollout and rollback.
+The package uses `bridge-v0.2.0`, the first release with `gvz_layout`. It references the symbol only with a local bridge in `Artifacts/`, or while `releaseHasLayout` in `Package.swift` is true. Otherwise `GraphvizEngine.supportsLayout` is false and `layout` throws. [RELEASING.md](../RELEASING.md) covers rollout and rollback.
 
-To use it today:
+To build the bridge yourself:
 
 ```sh
 Scripts/build-xcframework.sh aarch64-apple-darwin aarch64-apple-ios-sim
