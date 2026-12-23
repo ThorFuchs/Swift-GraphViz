@@ -25,4 +25,36 @@ import Testing
     #expect(graph.edges?.count == 3)
     #expect(graph.edges?.allSatisfy { $0.pos?.isEmpty == false } == true)
 }
+
+#if os(macOS)
+@Test func layoutPreviewDecodesTheCatalog() throws {
+    struct Catalog: Decodable {
+        struct Group: Decodable {
+            struct Example: Decodable {
+                let file: String
+                let layout: GraphvizLayout
+            }
+            let examples: [Example]
+        }
+        let types: [Group]
+    }
+    let folder = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        .appendingPathComponent("Examples/Catalog")
+    let data = try Data(contentsOf: folder.appendingPathComponent("catalog.json"))
+    let examples = try JSONDecoder().decode(Catalog.self, from: data).types.flatMap(\.examples)
+    #expect(examples.count >= 68)
+    #expect(Set(examples.map(\.layout)) == Set(GraphvizLayout.allCases))
+    let engine = GraphvizEngine()
+    for example in examples {
+        let source = try String(contentsOf: folder.appendingPathComponent(example.file), encoding: .utf8)
+        do {
+            let (layout, _) = try engine.layoutPreview(source, options: .init(layout: example.layout))
+            #expect(layout.objects?.isEmpty == false, "Missing objects in \(example.file)")
+        } catch {
+            Issue.record("Layout failed for \(example.file): \(error)")
+        }
+    }
+}
+#endif
 #endif

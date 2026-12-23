@@ -62,6 +62,8 @@ jobs:
         run: Scripts/build-docc.sh "$RUNNER_TEMP/graphviz-docc-build" "$RUNNER_TEMP/GraphViz.doccarchive"
       - name: Test macOS
         run: swift test
+      - name: Test layout preview with the source-built bridge
+        run: swift test -Xswiftc -DGRAPHVIZ_LAYOUT_PREVIEW --filter layoutPreview
       - name: Test macOS release build
         run: swift test -c release
       - name: Measure release rendering time
