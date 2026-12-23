@@ -44,3 +44,11 @@ Not reported by Graphviz, and therefore not here: the size of edge labels, the b
 | patchwork | 68 of 68 | 0 | 1,448, by design | 29 |
 
 Two known defects of dot with record ports remain: a flat edge to a field of a neighbour in the same rank, and an edge to a field nested in a flipped record. Both keep their edge and get a warning; see [known upstream issues](KNOWN-UPSTREAM-ISSUES.md).
+
+200 mixed layout and SVG calls on concurrent tasks return identical results. 2,880 layouts and as many SVGs of twelve catalogue graphs in one process on Linux grew the resident memory from 32.9 to 33.0 MB after the first round.
+
+[Swift-Graph-Graphics](https://github.com/ThorFuchs/Swift-Graph-Graphics/blob/main/Documentation/Profiles.md) is the first consumer: groups, ports, edge labels, cluster endpoints and constraints with all routing engines.
+
+## Not verified yet
+
+A clean consumer with the published binary. That needs the next bridge release; the sequence is in [RELEASING.md](../RELEASING.md).
