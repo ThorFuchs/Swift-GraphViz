@@ -34,7 +34,7 @@ import Testing
         func edge(_ position: String) -> String { #""bb":"0,0,20,20","objects":[\#(node)],"edges":[{"tail":0,"head":0,"pos":"\#(position)"}]"# }
         _ = try decode(edge("0,0 1,1 2,2 3,3"), expected: loop)
         let bad: [(String, String)] = [
-            (#""bb":"0,0,nan,10""#, ""), (#""bb":"0,,0,0,1""#, ""), (#""bb":"1,1,0,0""#, ""), (#""bb":"0,0,999999,20""#, ""), (#""bb":"0,0,inf,1""#, ""),
+            (#""bb":"0,0,nan,10""#, ""), (#""bb":"0,,0,0,1""#, ""), (#""bb":"1,1,0,0""#, ""), (#""bb":"0,0,100001,20""#, ""), (#""bb":"0,0,inf,1""#, ""),
             (#""bb":"0,0,20,20","objects":[\#(node),\#(node)]"#, ""),
             (#""bb":"0,0,20,20","objects":[\#(node),{"_gvid":1,"name":"x","pos":"1,1","width":"1","height":"1"}]"#, ""),
             (#""bb":"0,0,20,20","objects":[{"_gvid":0,"name":"x","pos":"1,nan","width":"1","height":"1"}]"#, ""),

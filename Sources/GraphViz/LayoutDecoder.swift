@@ -203,7 +203,7 @@ struct LayoutDecoder: Sendable {
 
         init(bounds: String) throws {
             let b = try Self.numbers(bounds, count: 4)
-            let limit = GraphvizOptions.maximumDimension
+            let limit = GraphvizOptions.maximumLayoutDimension
             guard (0...limit).contains(b[2] - b[0]), (0...limit).contains(b[3] - b[1]) else { throw broken("invalid or oversized bounds") }
             left = b[0]
             top = b[3]
@@ -230,7 +230,7 @@ struct LayoutDecoder: Sendable {
 
         func inches(_ text: String) throws -> Double {
             let points = try Self.numbers(text, count: 1)[0] * 72
-            guard (0...GraphvizOptions.maximumDimension).contains(points) else { throw broken("invalid or oversized box") }
+            guard (0...GraphvizOptions.maximumLayoutDimension).contains(points) else { throw broken("invalid or oversized box") }
             return points
         }
 

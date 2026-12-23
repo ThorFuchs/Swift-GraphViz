@@ -8,11 +8,11 @@
 | --- | --- |
 | [GV01 · Rust and C](https://github.com/ThorFuchs/Swift-GraphViz/issues/12) | Implemented. `gvz_layout` shares validation, engine precedence, serialization and warnings with `gvz_render`. |
 | [GV02 · Swift](https://github.com/ThorFuchs/Swift-GraphViz/issues/13) | Implemented. `GraphvizLayoutResult` is public; the JSON is not. |
-| [GV03 · Qualification](https://github.com/ThorFuchs/Swift-GraphViz/issues/14) | Qualified with a bridge built from source. Publishing the binary needs the maintainer's approval. |
+| [GV03 · Qualification](https://github.com/ThorFuchs/Swift-GraphViz/issues/14) | Qualified with a bridge built from source and with `bridge-v0.2.0`. |
 
-The released `bridge-v0.1.0` has no `gvz_layout`. The package therefore references the symbol only with a local bridge in `Artifacts/`, or once `releaseHasLayout` in `Package.swift` is true. Otherwise `GraphvizEngine.supportsLayout` is false and `layout` throws. [RELEASING.md](../RELEASING.md) covers rollout and rollback.
+The package uses `bridge-v0.2.0`, the first release with `gvz_layout`. It references the symbol only with a local bridge in `Artifacts/`, or while `releaseHasLayout` in `Package.swift` is true. Otherwise `GraphvizEngine.supportsLayout` is false and `layout` throws. [RELEASING.md](../RELEASING.md) covers rollout and rollback.
 
-To use it today:
+To build the bridge yourself:
 
 ```sh
 Scripts/build-xcframework.sh aarch64-apple-darwin aarch64-apple-ios-sim
@@ -31,6 +31,8 @@ SwiftPM caches the manifest, so pass `--manifest-cache none` once after adding o
 | Edges | Compared with the parsed source by endpoints and number. fdp moves edges between clusters to the end; they return to source order. Extra, missing or redirected edges are errors. |
 | Missing routes | The edge stays, without sections, and a warning names it. Invisible edges are marked. patchwork and `splines=none` set `routesEdges` to false instead. |
 | Malformed data | Non-finite or oversized numbers, broken references, duplicate names and output over 16 MiB are errors. |
+
+A drawing may be 16,384 points wide and high, a layout 100,000: geometry needs no canvas, but Graphviz writes only five significant digits, so larger coordinates would be off by several points. dot places random flowcharts with 1,000 nodes in 0.1 s and with 5,000 nodes in 0.5 s (Linux x86_64, release build, 2026-12-23); the second is 62,892 points high.
 
 Not reported by Graphviz, and therefore not here: the size of edge labels, the boxes of cells in HTML-like labels, and expanded label escapes.
 

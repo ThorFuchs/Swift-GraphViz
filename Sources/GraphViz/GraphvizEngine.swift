@@ -39,6 +39,12 @@ public struct GraphvizOptions: Hashable, Sendable, Codable {
 
     /// The largest width or height of a drawing, in points.
     public static let maximumDimension: Double = 16_384
+    /// The largest width or height of a layout, in points. Geometry needs no canvas, so a graph
+    /// that is too large to draw as a whole can still be placed and shown in parts.
+    ///
+    /// Graphviz writes coordinates with five significant digits. Up to this size they are off by
+    /// half a point at most, beyond it routes would visibly miss their nodes.
+    public static let maximumLayoutDimension: Double = 100_000
 
     /// Creates options.
     /// - Parameters:
@@ -106,7 +112,7 @@ public struct GraphvizEngine: Sendable {
         }
     }
 
-    /// Whether the linked bridge can return geometry. `false` for `bridge-v0.1.0`, which only draws SVG.
+    /// Whether the linked bridge can return geometry. `false` only with `bridge-v0.1.0`, which just draws SVG.
     public static var supportsLayout: Bool {
         #if GRAPHVIZ_LAYOUT
         true
@@ -117,7 +123,8 @@ public struct GraphvizEngine: Sendable {
 
     /// Lays out a graph and returns the geometry instead of a drawing.
     ///
-    /// The same input rules, limits and engines as ``svg(_:options:)`` apply. To place boxes that
+    /// The same input rules, limits and engines as ``svg(_:options:)`` apply, except that a layout
+    /// may be ``GraphvizOptions/maximumLayoutDimension`` points wide and high. To place boxes that
     /// you measured yourself, give each node `shape=box, fixedsize=true, label=""` and its size
     /// in inches (points divided by 72):
     ///
@@ -136,7 +143,7 @@ public struct GraphvizEngine: Sendable {
     /// - Throws: ``GraphvizError``, with ``GraphvizError/engine(_:)`` if ``supportsLayout`` is `false`.
     public func layout(_ source: String, options: GraphvizOptions = GraphvizOptions()) throws -> GraphvizLayoutResult {
         #if GRAPHVIZ_LAYOUT
-        try run(source, options: options, call: gvz_layout) { result, warnings in
+        try run(source, options: options, maximumDimension: GraphvizOptions.maximumLayoutDimension, call: gvz_layout) { result, warnings in
             let count = gvz_result_layout_json_length(result)
             guard count > 0, count <= LayoutDecoder.maximumBytes, let pointer = gvz_result_layout_json(result) else {
                 throw GraphvizError.engine("Invalid layout: no data")
@@ -156,7 +163,7 @@ public struct GraphvizEngine: Sendable {
 
     /// Checks the arguments, calls the bridge, maps failures and frees the result after `read`.
     private func run<Value>(
-        _ source: String, options: GraphvizOptions,
+        _ source: String, options: GraphvizOptions, maximumDimension: Double = GraphvizOptions.maximumDimension,
         call: (UnsafePointer<UInt8>?, Int, UnsafePointer<GVZRenderOptions>?) -> OpaquePointer?,
         read: (OpaquePointer?, [String]) throws -> Value
     ) throws -> Value {
@@ -169,7 +176,7 @@ public struct GraphvizEngine: Sendable {
             maximum_length: UInt64(Self.maximumSourceLength),
             maximum_nodes: UInt32(clamping: options.maximumNodes),
             maximum_edges: UInt32(clamping: options.maximumEdges),
-            maximum_dimension: GraphvizOptions.maximumDimension
+            maximum_dimension: maximumDimension
         )
         let result = Array(source.utf8).withUnsafeBufferPointer { buffer in
             call(buffer.baseAddress, buffer.count, &bridgeOptions)

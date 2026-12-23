@@ -10,7 +10,7 @@ Graphviz for Swift on macOS and iOS: DOT graphs laid out by
 [graphviz-pure](https://github.com/graphviz-pure/graphviz-pure), a Rust port of
 Graphviz 16.1.0 linked into the app, and drawn as SVG.
 
-- **Geometry for your own renderer**: `GraphvizEngine().layout(_:)` returns boxes, routes, arrow tips and label positions. It needs the next bridge release or [a local bridge](Documentation/LayoutPlan.md).
+- **Geometry for your own renderer**: `GraphvizEngine().layout(_:)` returns boxes, routes, arrow tips and label positions. [How it works](Documentation/LayoutPlan.md).
 - **All eight layout engines**: dot, neato, fdp, sfdp, twopi, circo, osage, patchwork.
 - **No process, no network, no WebKit**: callable from any thread, typically in a millisecond.
 - **Deterministic**: the same graph gives the same SVG on every platform.

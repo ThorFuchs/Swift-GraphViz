@@ -50,8 +50,9 @@ most ``GraphvizOptions/maximumNodes`` nodes and ``GraphvizOptions/maximumEdges``
 edges, and the attributes that set how much work a layout does are bounded:
 `maxiter` 100,000, `nslimit` and `nslimit1` 1,000, `mclimit` 100, `searchsize`
 100,000, and `dpi` and `resolution` 1,000. A drawing is at most
-``GraphvizOptions/maximumDimension`` points wide and high. A graph that
-exceeds a limit is rejected with ``GraphvizError/parse(_:)``.
+``GraphvizOptions/maximumDimension`` points wide and high, a layout
+``GraphvizOptions/maximumLayoutDimension``. A graph that exceeds a limit is
+rejected with ``GraphvizError/parse(_:)``.
 
 A layout has no deadline: within these limits, time still grows with the size
 of the graph, so render large graphs off the main thread.

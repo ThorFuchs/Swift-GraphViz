@@ -5,8 +5,9 @@
 - `GraphvizEngine.layout(_:options:)` returns the geometry of a graph instead
   of a drawing: node boxes, record fields, clusters, every edge with its
   route, arrow tips and label positions, in points with the origin at the
-  upper left. All eight engines share the input rules and limits of `svg`. It
-  needs the next bridge release; with `bridge-v0.1.0`,
+  upper left. All eight engines share the input rules and limits of `svg`, but
+  a layout may be 100,000 points wide and high instead of 16,384. It
+  comes with the bridge `bridge-v0.2.0`; with an older one,
   `GraphvizEngine.supportsLayout` is `false` and `layout` throws.
 - The example catalogue grows from 45 to 68 graphs. After its three tiers a
   type can list variations, entries without a `tier` key; 23 of them cover

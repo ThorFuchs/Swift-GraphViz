@@ -36,8 +36,8 @@ result.nodes[0].frame                 // in points, y down
 result.edges[0].sections[0].curves    // cubic Bézier curves
 ```
 
-It needs a bridge that reports geometry; check
-``GraphvizEngine/supportsLayout``. The released `bridge-v0.1.0` doesn't.
+It needs the bridge `bridge-v0.2.0` or later, which this package includes;
+``GraphvizEngine/supportsLayout`` tells.
 
 ## Topics
 
