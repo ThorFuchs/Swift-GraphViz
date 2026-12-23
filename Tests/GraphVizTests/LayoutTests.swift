@@ -101,7 +101,7 @@ import Testing
     @Test func attributesOverrideOptionsAndErrorsKeepPositions() throws {
         #expect(try layout("graph { layout=circo; a -- b -- c -- a }").engine == .circo)
         #expect(try layout("digraph {}").size == .zero)
-        for source in ["digraph {\n  a -> ;\n}", "digraph {\n b [label=\"ü\", URL=\"y\"]\n}", "digraph a { x }\ndigraph b { y }", "digraph { a [width=300] }"] {
+        for source in ["digraph {\n  a -> ;\n}", "digraph {\n b [label=\"ü\", URL=\"y\"]\n}", "digraph a { x }\ndigraph b { y }"] {
             func failure(_ body: () throws -> Void) -> GraphvizError? { do { try body(); return nil } catch { return error as? GraphvizError } }
             let geometry = failure { _ = try layout(source) }, drawing = failure { _ = try GraphvizEngine().svg(source) }
             #expect(geometry != nil && geometry == drawing, "\(source)")
@@ -130,7 +130,10 @@ import Testing
         let result = try layout(source)
         #expect(result.size.height > GraphvizOptions.maximumDimension && result.nodes.count == 400 && result.edges.allSatisfy { !$0.sections.isEmpty })
         #expect(throws: GraphvizError.self) { _ = try GraphvizEngine().svg(source) }
-        #expect(throws: GraphvizError.self) { _ = try layout("digraph { a [width=2000] }") }
+        // 21,600 points fit a layout only, 144,000 neither.
+        #expect(try layout("digraph { a [width=300] }").size.width >= 21_600)
+        #expect(throws: GraphvizError.parse("The drawing is larger than 16384 points")) { _ = try GraphvizEngine().svg("digraph { a [width=300] }") }
+        #expect(throws: GraphvizError.parse("The drawing is larger than 100000 points")) { _ = try layout("digraph { a [width=2000] }") }
     }
 
     /// Every engine on every catalogue graph, not only on the one it was written for.
