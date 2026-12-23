@@ -124,6 +124,15 @@ import Testing
         }
     }
 
+    /// A chain of 400 layers is higher than any drawing may be.
+    @Test func layoutsMayBeLargerThanDrawings() throws {
+        let source = "digraph { node [shape=box]; \((0..<400).map { "n\($0)" }.joined(separator: " -> ")) }"
+        let result = try layout(source)
+        #expect(result.size.height > GraphvizOptions.maximumDimension && result.nodes.count == 400 && result.edges.allSatisfy { !$0.sections.isEmpty })
+        #expect(throws: GraphvizError.self) { _ = try GraphvizEngine().svg(source) }
+        #expect(throws: GraphvizError.self) { _ = try layout("digraph { a [width=20000] }") }
+    }
+
     /// Every engine on every catalogue graph, not only on the one it was written for.
     @Test func everyEngineKeepsTheCatalogTopology() throws {
         let examples = Catalog.examples
