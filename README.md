@@ -41,7 +41,7 @@ as state machines, class and entity diagrams, family trees and network maps.
 Add the package to `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.2.0"),
+.package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.3.0"),
 ```
 
 and the product `GraphViz` to your target. SwiftPM downloads the prebuilt
