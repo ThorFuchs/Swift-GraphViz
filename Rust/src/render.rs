@@ -35,6 +35,7 @@ pub struct Options {
 #[derive(Debug)]
 pub struct Output {
     pub svg: String,
+    pub layout_json: String,
     pub width: f64,
     pub height: f64,
     pub warnings: String,
@@ -60,6 +61,14 @@ static LOCK: Mutex<()> = Mutex::new(());
 static OFFLINE: Once = Once::new();
 
 pub fn render(source: &str, options: &Options) -> Result<Output, Failure> {
+    produce(source, options, false)
+}
+
+pub fn layout(source: &str, options: &Options) -> Result<Output, Failure> {
+    produce(source, options, true)
+}
+
+fn produce(source: &str, options: &Options, geometry: bool) -> Result<Output, Failure> {
     if source.len() > options.maximum_length {
         return Err(Failure::new(Status::LimitExceeded, format!("The graph exceeds {} bytes", options.maximum_length)));
     }
@@ -93,7 +102,8 @@ pub fn render(source: &str, options: &Options) -> Result<Output, Failure> {
         return Err(Failure { status, message: rejection.message, line, column });
     }
 
-    let rendered = graphviz_pure::render_dot_all_with_options(source, engine, "svg", &globals, LayoutOptions::default())
+    let format = if geometry { "json0" } else { "svg" };
+    let rendered = graphviz_pure::render_dot_all_with_options(source, engine, format, &globals, LayoutOptions::default())
         .map_err(|error| {
             let status = match error.kind() {
                 GraphvizErrorKind::Syntax | GraphvizErrorKind::Attribute => Status::InvalidInput,
@@ -102,6 +112,22 @@ pub fn render(source: &str, options: &Options) -> Result<Output, Failure> {
             Failure { status, message: error.message().to_string(), line: error.line().unwrap_or(0), column: error.column().unwrap_or(0) }
         })?;
     let mut warnings: Vec<String> = rendered.diagnostics().iter().map(|d| d.message().trim_end().to_string()).collect();
+    if geometry {
+        let layout_json = rendered.into_output().into_iter().next()
+            .ok_or_else(|| Failure::new(Status::RenderFailed, "No layout was produced"))?;
+        // Bound transfer separately from input. The Swift preview must validate
+        // geometry before use. json0 has no SVG viewport size.
+        if layout_json.len() > 16 * 1024 * 1024 {
+            return Err(Failure::new(Status::LimitExceeded, "Layout exceeds 16 MiB"));
+        }
+        return Ok(Output {
+            svg: String::new(),
+            layout_json,
+            width: 0.0,
+            height: 0.0,
+            warnings: warnings.join("\n"),
+        });
+    }
     let svg = rendered.into_output().into_iter().next().ok_or_else(|| Failure::new(Status::RenderFailed, "No SVG was produced"))?;
     let svg = strip_prolog(&svg).ok_or_else(|| Failure::new(Status::Internal, "The SVG has no root element"))?;
     let checked = inspect_output(&svg).map_err(|message| Failure::new(Status::Internal, message))?;
@@ -113,7 +139,7 @@ pub fn render(source: &str, options: &Options) -> Result<Output, Failure> {
     for edge in validate::missing_edges(&graphs[0], engine, &checked.edge_ids) {
         warnings.push(format!("Warning: the edge {edge} could not be drawn and is missing from the SVG"));
     }
-    Ok(Output { svg, width, height, warnings: warnings.join("\n") })
+    Ok(Output { svg, layout_json: String::new(), width, height, warnings: warnings.join("\n") })
 }
 
 /// The SVG from its root element on: without the XML declaration, the doctype

@@ -31,6 +31,12 @@ const char *gvz_version(void);
 
 /* Renders UTF-8 DOT source to SVG. Never returns NULL. */
 GVZResult *gvz_render(const uint8_t *source, size_t length, const GVZRenderOptions *options);
+/* Preview. Same input policy and ownership as gvz_render. On success
+   returns UTF-8 json0, up to 16 MiB. The caller must validate geometry and
+   maximum_dimension. The SVG buffer is empty and SVG size is zero. */
+GVZResult *gvz_layout(const uint8_t *source, size_t length, const GVZRenderOptions *options);
+const uint8_t *gvz_result_layout_json(const GVZResult *result);
+size_t gvz_result_layout_json_length(const GVZResult *result);
 uint32_t gvz_result_status(const GVZResult *result);
 /* The SVG on success; UTF-8, not NUL-terminated. */
 const uint8_t *gvz_result_svg(const GVZResult *result);
