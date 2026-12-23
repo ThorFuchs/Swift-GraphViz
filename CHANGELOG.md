@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-23
 
 - `GraphvizEngine.layout(_:options:)` returns the geometry of a graph instead
   of a drawing: node boxes, record fields, clusters, every edge with its
