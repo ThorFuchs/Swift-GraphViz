@@ -33,6 +33,7 @@ pub struct GVZRenderOptions {
 pub struct GVZResult {
     status: Status,
     svg: Vec<u8>,
+    layout_json: Vec<u8>,
     message: Vec<u8>,
     warnings: Vec<u8>,
     line: u32,
@@ -46,6 +47,7 @@ impl GVZResult {
         Self {
             status: failure.status,
             svg: Vec::new(),
+            layout_json: Vec::new(),
             message: failure.message.into_bytes(),
             warnings: Vec::new(),
             line: failure.line,
@@ -78,6 +80,24 @@ pub extern "C" fn gvz_version() -> *const c_char {
 /// `source` must be null or point to `length` readable bytes; `options` must be null or valid.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gvz_render(source: *const u8, length: usize, options: *const GVZRenderOptions) -> *mut GVZResult {
+    unsafe { invoke(source, length, options, render::render) }
+}
+
+/// Experimental UTF-8 json0 output for the layout decoder.
+///
+/// # Safety
+/// The same buffer and options requirements as `gvz_render` apply.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn gvz_layout(source: *const u8, length: usize, options: *const GVZRenderOptions) -> *mut GVZResult {
+    unsafe { invoke(source, length, options, render::layout) }
+}
+
+unsafe fn invoke(
+    source: *const u8,
+    length: usize,
+    options: *const GVZRenderOptions,
+    operation: fn(&str, &Options) -> Result<render::Output, Failure>,
+) -> *mut GVZResult {
     let bytes = if source.is_null() || length == 0 { &[][..] } else { unsafe { slice::from_raw_parts(source, length) } };
     let options = if options.is_null() { None } else { Some(unsafe { *options }) };
     let result = catch_unwind(AssertUnwindSafe(|| {
@@ -93,10 +113,11 @@ pub unsafe extern "C" fn gvz_render(source: *const u8, length: usize, options: *
             limits: Limits { maximum_nodes: options.maximum_nodes as usize, maximum_edges: options.maximum_edges as usize },
             maximum_dimension: options.maximum_dimension,
         };
-        match render::render(text, &options) {
+        match operation(text, &options) {
             Ok(output) => GVZResult {
                 status: Status::Ok,
                 svg: output.svg.into_bytes(),
+                layout_json: output.layout_json.into_bytes(),
                 message: Vec::new(),
                 warnings: output.warnings.into_bytes(),
                 line: 0,
@@ -114,55 +135,69 @@ pub unsafe extern "C" fn gvz_render(source: *const u8, length: usize, options: *
 }
 
 /// # Safety
-/// `result` must come from `gvz_render`.
+/// `result` must come from `gvz_render` or `gvz_layout`.
 unsafe fn result<'a>(result: *const GVZResult) -> Option<&'a GVZResult> {
     unsafe { result.as_ref() }
 }
 
 /// # Safety
-/// `value` must come from `gvz_render` and not be freed.
+/// `value` must come from `gvz_render` or `gvz_layout` and not be freed.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gvz_result_status(value: *const GVZResult) -> u32 {
     unsafe { result(value) }.map_or(Status::Internal as u32, |r| r.status as u32)
 }
 
 /// # Safety
-/// `value` must come from `gvz_render` and not be freed.
+/// `value` must come from `gvz_render` or `gvz_layout` and not be freed.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn gvz_result_layout_json(value: *const GVZResult) -> *const u8 {
+    unsafe { result(value) }.map_or(std::ptr::null(), |r| r.layout_json.as_ptr())
+}
+
+/// # Safety
+/// `value` must come from `gvz_render` or `gvz_layout` and be live.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn gvz_result_layout_json_length(value: *const GVZResult) -> usize {
+    unsafe { result(value) }.map_or(0, |r| r.layout_json.len())
+}
+
+/// # Safety
+/// `value` must come from `gvz_render` or `gvz_layout` and be live.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gvz_result_svg(value: *const GVZResult) -> *const u8 {
     unsafe { result(value) }.map_or(std::ptr::null(), |r| r.svg.as_ptr())
 }
 
 /// # Safety
-/// `value` must come from `gvz_render` and not be freed.
+/// `value` must come from `gvz_render` or `gvz_layout` and not be freed.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gvz_result_svg_length(value: *const GVZResult) -> usize {
     unsafe { result(value) }.map_or(0, |r| r.svg.len())
 }
 
 /// # Safety
-/// `value` must come from `gvz_render` and not be freed.
+/// `value` must come from `gvz_render` or `gvz_layout` and not be freed.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gvz_result_message(value: *const GVZResult) -> *const u8 {
     unsafe { result(value) }.map_or(std::ptr::null(), |r| r.message.as_ptr())
 }
 
 /// # Safety
-/// `value` must come from `gvz_render` and not be freed.
+/// `value` must come from `gvz_render` or `gvz_layout` and not be freed.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gvz_result_message_length(value: *const GVZResult) -> usize {
     unsafe { result(value) }.map_or(0, |r| r.message.len())
 }
 
 /// # Safety
-/// `value` must come from `gvz_render` and not be freed.
+/// `value` must come from `gvz_render` or `gvz_layout` and not be freed.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gvz_result_warnings(value: *const GVZResult) -> *const u8 {
     unsafe { result(value) }.map_or(std::ptr::null(), |r| r.warnings.as_ptr())
 }
 
 /// # Safety
-/// `value` must come from `gvz_render` and not be freed.
+/// `value` must come from `gvz_render` or `gvz_layout` and not be freed.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gvz_result_warnings_length(value: *const GVZResult) -> usize {
     unsafe { result(value) }.map_or(0, |r| r.warnings.len())
@@ -171,7 +206,7 @@ pub unsafe extern "C" fn gvz_result_warnings_length(value: *const GVZResult) -> 
 /// The 1-based line and column of the problem, or 0 when unknown.
 ///
 /// # Safety
-/// `value` must come from `gvz_render` and not be freed; `line` and `column` must be valid.
+/// `value` must come from `gvz_render` or `gvz_layout` and not be freed; `line` and `column` must be valid.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gvz_result_position(value: *const GVZResult, line: *mut u32, column: *mut u32) {
     let (l, c) = unsafe { result(value) }.map_or((0, 0), |r| (r.line, r.column));
@@ -184,7 +219,7 @@ pub unsafe extern "C" fn gvz_result_position(value: *const GVZResult, line: *mut
 /// The drawing's size in points.
 ///
 /// # Safety
-/// `value` must come from `gvz_render` and not be freed; `width` and `height` must be valid.
+/// `value` must come from `gvz_render` or `gvz_layout` and not be freed; `width` and `height` must be valid.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gvz_result_size(value: *const GVZResult, width: *mut f64, height: *mut f64) {
     let (w, h) = unsafe { result(value) }.map_or((0.0, 0.0), |r| (r.width, r.height));
@@ -195,7 +230,7 @@ pub unsafe extern "C" fn gvz_result_size(value: *const GVZResult, width: *mut f6
 }
 
 /// # Safety
-/// `value` must come from `gvz_render` and not be freed before.
+/// `value` must come from `gvz_render` or `gvz_layout` and not be freed before.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gvz_result_free(value: *mut GVZResult) {
     if !value.is_null() {

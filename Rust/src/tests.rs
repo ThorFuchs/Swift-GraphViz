@@ -254,3 +254,38 @@ fn catalog_examples_render_without_warnings() {
     assert_eq!(count, manifest.matches("\"file\":").count(), "every example has a layout");
     assert!(count >= 45);
 }
+
+#[test]
+fn layout_shares_input_policy_and_keeps_svg_separate() {
+    let output = crate::render::layout(FLOW, &options(1)).unwrap();
+    assert!(output.svg.is_empty());
+    assert!(output.layout_json.trim_start().starts_with('{'));
+    for key in ["\"bb\"", "\"objects\"", "\"pos\"", "\"edges\""] {
+        assert!(output.layout_json.contains(key), "missing {key}");
+    }
+    assert!(render(FLOW, &options(1)).unwrap().layout_json.is_empty());
+    for bad in ["digraph { a [image=\"logo.png\"] }", "digraph {", "graph {} graph {}"] {
+        assert_eq!(crate::render::layout(bad, &options(1)).unwrap_err().status, Status::InvalidInput);
+    }
+    let mut tiny = options(1);
+    tiny.limits.maximum_nodes = 1;
+    assert_eq!(crate::render::layout(FLOW, &tiny).unwrap_err().status, Status::LimitExceeded);
+}
+
+#[test]
+fn layout_bytes_live_until_the_result_is_freed() {
+    let options = crate::GVZRenderOptions {
+        engine: 1, maximum_length: 4096, maximum_nodes: 100,
+        maximum_edges: 100, maximum_dimension: 16384.0,
+    };
+    unsafe {
+        let result = crate::gvz_layout(FLOW.as_ptr(), FLOW.len(), &options);
+        assert_eq!(crate::gvz_result_status(result), Status::Ok as u32);
+        assert_eq!(crate::gvz_result_svg_length(result), 0);
+        let count = crate::gvz_result_layout_json_length(result);
+        assert!(count > 0);
+        let bytes = std::slice::from_raw_parts(crate::gvz_result_layout_json(result), count);
+        assert!(std::str::from_utf8(bytes).unwrap().contains("\"pos\""));
+        crate::gvz_result_free(result);
+    }
+}

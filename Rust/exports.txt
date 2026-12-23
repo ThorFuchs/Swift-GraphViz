@@ -1,5 +1,8 @@
+_gvz_layout
 _gvz_render
 _gvz_result_free
+_gvz_result_layout_json
+_gvz_result_layout_json_length
 _gvz_result_message
 _gvz_result_message_length
 _gvz_result_position
