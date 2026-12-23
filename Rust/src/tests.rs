@@ -248,6 +248,11 @@ fn catalog_examples_render_without_warnings() {
             let output = render(&source, &options(engine)).unwrap_or_else(|failure| panic!("{path}: {failure:?}"));
             assert!(output.warnings.is_empty(), "{path}: {}", output.warnings);
             assert!(output.width > 10.0 && output.height > 10.0, "{path}");
+            let geometry = crate::render::layout(&source, &options(engine)).unwrap_or_else(|failure| panic!("{path}: {failure:?}"));
+            assert_eq!(geometry.warnings, "", "{path}");
+            if geometry.layout_json.contains("\"routes\":true") {
+                assert!(!geometry.layout_json.contains("\"invisible\":false,\"routed\":false"), "{path}");
+            }
             count += 1;
         }
     }
@@ -264,7 +269,7 @@ fn layout_shares_input_policy_and_keeps_svg_separate() {
         assert!(output.layout_json.contains(key), "missing {key}");
     }
     assert!(render(FLOW, &options(1)).unwrap().layout_json.is_empty());
-    for bad in ["digraph { a [image=\"logo.png\"] }", "digraph {", "graph {} graph {}"] {
+    for bad in ["digraph { a [image=\"logo.png\"] }", "digraph {", "graph {}\ngraph {}"] {
         assert_eq!(crate::render::layout(bad, &options(1)).unwrap_err().status, Status::InvalidInput);
     }
     let mut tiny = options(1);
@@ -288,4 +293,103 @@ fn layout_bytes_live_until_the_result_is_freed() {
         assert!(std::str::from_utf8(bytes).unwrap().contains("\"pos\""));
         crate::gvz_result_free(result);
     }
+}
+
+fn layout(source: &str, engine: u32) -> crate::render::Output {
+    crate::render::layout(source, &options(engine)).unwrap_or_else(|failure| panic!("{source}: {failure:?}"))
+}
+
+#[test]
+fn layout_lists_every_expected_edge_in_source_order() {
+    let source = "digraph { subgraph cluster_x { a [id=\"q\\\"uote\"]; b } a:n -> b:s [id=e1]; b -> a [style=\"dashed,invis\"]; a -> b [id=e2]; a -> b; b -> b; c }";
+    let output = layout(source, 1);
+    let start = "{\"format\":1,\"engine\":\"dot\",\"routes\":true,\"clusters\":true,\"expected\":[\
+        {\"tail\":\"a\",\"head\":\"b\",\"tailPort\":\"n\",\"headPort\":\"s\",\"invisible\":false,\"routed\":true,\"edge\":0},\
+        {\"tail\":\"b\",\"head\":\"a\",\"invisible\":true,\"routed\":true,\"edge\":1},\
+        {\"tail\":\"a\",\"head\":\"b\",\"invisible\":false,\"routed\":true,\"edge\":2},\
+        {\"tail\":\"a\",\"head\":\"b\",\"invisible\":false,\"routed\":true,\"edge\":3},\
+        {\"tail\":\"b\",\"head\":\"b\",\"invisible\":false,\"routed\":true,\"edge\":4}],\"layout\":{";
+    assert!(output.layout_json.starts_with(start), "{}", &output.layout_json[..700]);
+    assert!(output.width > 50.0 && output.height > 50.0);
+    assert!(output.warnings.is_empty());
+}
+
+#[test]
+fn layout_reports_missing_routes_and_known_modes() {
+    // Both record-port cases of Documentation/KNOWN-UPSTREAM-ISSUES.md.
+    for (source, edge) in [
+        ("digraph { node [shape=record]; a [label=\"<x> x|y\"]; {rank=same; a; c} c -> a:x }", "c -> a:x"),
+        ("digraph { node [shape=record]; a [label=\"<x> x|y\"]; {rank=same; a; c} c -> a:x [pos=\"0,0 1,1 2,2 3,3\"] }", "c -> a:x"),
+        ("digraph { node [shape=record]; s1 [label=\"<f0> left|<f2> right\"]; s3 [label=\"{ b |{c|<here> d|e}| f}\"]; s1:f2 -> s3:here; }", "s1:f2 -> s3:here"),
+    ] {
+        let output = layout(source, 1);
+        assert!(output.warnings.contains(&format!("Warning: the edge {edge} has no route in the layout")), "{}", output.warnings);
+        assert!(output.layout_json.contains("\"routed\":false"));
+    }
+    for (source, engine) in [("digraph { a -> b }", 8), ("digraph { splines=none; a -> b }", 1), ("digraph { splines=\"\"; a -> b }", 1)] {
+        let output = layout(source, engine);
+        assert!(output.layout_json.contains("\"routes\":false") && !output.warnings.contains("no route"), "{}", output.warnings);
+    }
+    assert!(layout("digraph { layout=circo; a -> b }", 1).layout_json.contains("\"engine\":\"circo\""));
+}
+
+#[test]
+fn layout_keeps_edges_to_clusters() {
+    let source = "graph { subgraph cluster_a { a; b } subgraph cluster_b { c } a -- c; cluster_a -- cluster_b; cluster_b -- d }";
+    for engine in 1..=8 {
+        let output = layout(source, engine);
+        assert_eq!(output.layout_json.matches("\"routed\":").count(), 3, "engine {engine}");
+        assert!(output.warnings.is_empty(), "engine {engine}: {}", output.warnings);
+    }
+    // fdp moves edges to clusters behind the others and deletes those into their own content.
+    let output = layout("digraph { subgraph cluster_a { a } cluster_a -> x [id=1]; a -> x; cluster_a -> x [id=2]; cluster_a -> a }", 3);
+    let places: Vec<&str> = output.layout_json.split("\"layout\":").next().unwrap().split("\"edge\":").skip(1).map(|rest| &rest[..1]).collect();
+    assert_eq!(places, ["1", "0", "2"]);
+    assert!(output.warnings.contains("the edge cluster_a -> a has no route"), "{}", output.warnings);
+}
+
+#[test]
+fn layout_never_returns_broken_geometry() {
+    let nan = crate::render::layout("digraph { layout=neato; a [pos=\"1e400,2\"]; a -> b }", &options(0)).unwrap_err();
+    assert_eq!(nan.status, Status::RenderFailed);
+    assert!(nan.message.contains("invalid"), "{}", nan.message);
+    let wide = crate::render::layout("digraph { a [width=300] }", &options(0)).unwrap_err();
+    assert_eq!(wide.status, Status::LimitExceeded, "{}", wide.message);
+    let twins = crate::render::layout("digraph { b; <b> }", &options(0)).unwrap_err();
+    assert!(twins.message.contains("share the name"), "{}", twins.message);
+    let empty = layout("digraph { }", 1);
+    assert_eq!((empty.width, empty.height), (0.0, 0.0));
+}
+
+#[test]
+fn layout_c_interface_reports_failures_and_mixes_with_svg() {
+    let options = crate::GVZRenderOptions { engine: 0, maximum_length: 1 << 20, maximum_nodes: 100, maximum_edges: 100, maximum_dimension: 16_384.0 };
+    unsafe {
+        for (source, status, position) in [(&b"digraph {\n a -> ;\n}"[..], 1, (2, 0)), (&b"\xff\xfe"[..], 1, (0, 0)), (&b"digraph { a [URL=x] }"[..], 1, (1, 14))] {
+            let result = crate::gvz_layout(source.as_ptr(), source.len(), &options);
+            assert_eq!(crate::gvz_result_status(result), status);
+            assert_eq!(crate::gvz_result_layout_json_length(result), 0);
+            let (mut line, mut column) = (0, 0);
+            crate::gvz_result_position(result, &mut line, &mut column);
+            assert_eq!(line, position.0);
+            assert!(position.1 == 0 || column == position.1);
+            crate::gvz_result_free(result);
+        }
+        let none = crate::gvz_layout(std::ptr::null(), 0, std::ptr::null());
+        assert_eq!(crate::gvz_result_status(none), 4);
+        crate::gvz_result_free(none);
+        assert!(crate::gvz_result_layout_json(std::ptr::null()).is_null());
+        crate::gvz_result_free(std::ptr::null_mut());
+    }
+    let (first_svg, first_layout) = (svg(FLOW), layout(FLOW, 0).layout_json);
+    std::thread::scope(|scope| {
+        for thread in 0..8 {
+            let (first_svg, first_layout) = (&first_svg, &first_layout);
+            scope.spawn(move || {
+                for round in 0..10 {
+                    if (thread + round) % 2 == 0 { assert_eq!(&svg(FLOW), first_svg) } else { assert_eq!(&layout(FLOW, 0).layout_json, first_layout) }
+                }
+            });
+        }
+    });
 }

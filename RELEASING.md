@@ -23,6 +23,12 @@ whose asset `Package.swift` references by URL and checksum).
    `Artifacts/` downloads the asset and builds, and opens a pull request.
 4. Merge that pull request.
 
+`Scripts/set-bridge-release.py` also sets `releaseHasLayout`, which turns on
+`GraphvizEngine.layout`. `bridge-v0.1.0` has no `gvz_layout`; linking it from
+a package that calls the symbol would fail for every app. To roll back, run
+the script with the previous release and checksum and publish a patch version:
+`layout` then throws, and SVG, PDF and PNG keep working.
+
 To do the same by hand: create the release `bridge-vX.Y.Z` at `main`, run the
 **Release bridge** workflow with `release: bridge-vX.Y.Z`, then run
 `Scripts/set-bridge-release.py bridge-vX.Y.Z <checksum>` with the checksum from

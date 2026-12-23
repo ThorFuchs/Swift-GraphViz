@@ -7,6 +7,8 @@ use std::collections::HashSet;
 use graphviz_pure_core::Graph;
 use graphviz_pure_core::graph::AttrMap;
 
+use crate::geometry::is_invisible;
+
 /// Attributes that link, load a file or refer to a resource outside the graph.
 /// Graphviz names are case-sensitive; these are matched without case.
 pub const DENIED: &[&str] = &[
@@ -208,6 +210,11 @@ fn position(source: &str, offset: usize) -> (u32, u32) {
     (line as u32, column as u32)
 }
 
+/// The engine that lays `graph` out: its `layout` attribute, or else the one asked for.
+pub fn effective_engine<'a>(graph: &'a Graph, engine: &'a str) -> &'a str {
+    graph.graph_attrs.get("layout").map(|value| value.trim()).filter(|value| !value.is_empty()).unwrap_or(engine)
+}
+
 /// The edges of `graph` that the SVG doesn't draw, as `tail -> head` (with ports), in
 /// source order. Graphviz leaves an edge out of the SVG when it can't route it
 /// (for example a flat edge to a record port between adjacent nodes), and only says
@@ -221,7 +228,7 @@ fn position(source: &str, offset: usize) -> (u32, u32) {
 /// checked: fdp draws it to the cluster as a new edge with a new number.
 pub fn missing_edges(graph: &Graph, engine: &str, drawn: &HashSet<String>) -> Vec<String> {
     let attribute = |map: &AttrMap, key: &str| map.get(key).is_some_and(|value| !value.trim().is_empty());
-    let layout = graph.graph_attrs.get("layout").map(|value| value.trim()).filter(|value| !value.is_empty()).unwrap_or(engine);
+    let layout = effective_engine(graph, engine);
     if layout == "patchwork" || ["layers", "layerselect", "viewport"].iter().any(|key| attribute(&graph.graph_attrs, key)) {
         return Vec::new();
     }
@@ -241,9 +248,7 @@ pub fn missing_edges(graph: &Graph, engine: &str, drawn: &HashSet<String>) -> Ve
         if is_cluster(edge.tail) || is_cluster(edge.head) {
             continue;
         }
-        let invisible = edge.attrs.get("style").is_some_and(|style| {
-            style.split(|c: char| c == ',' || c.is_whitespace()).any(|item| item.trim().eq_ignore_ascii_case("invis"))
-        });
+        let invisible = is_invisible(edge.attrs.get("style"));
         // An `id` may hold escapes such as `\E`, which Graphviz expands; such an edge can't be looked up.
         let id = match edge.attrs.get("id").filter(|id| !id.is_empty()) {
             Some(id) if id.contains('\\') => continue,

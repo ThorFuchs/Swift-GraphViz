@@ -5,6 +5,7 @@
 //! object is owned by Rust and released with its matching `*_free` function.
 //! Every entry point catches panics, so no unwinding crosses the C boundary.
 
+mod geometry;
 mod render;
 mod validate;
 
@@ -29,7 +30,7 @@ pub struct GVZRenderOptions {
     pub maximum_dimension: f64,
 }
 
-/// The outcome of one render call.
+/// The outcome of one render or layout call.
 pub struct GVZResult {
     status: Status,
     svg: Vec<u8>,
@@ -83,7 +84,7 @@ pub unsafe extern "C" fn gvz_render(source: *const u8, length: usize, options: *
     unsafe { invoke(source, length, options, render::render) }
 }
 
-/// Experimental UTF-8 json0 output for the layout decoder.
+/// Lays UTF-8 DOT source out and returns checked geometry as JSON for the Swift decoder.
 ///
 /// # Safety
 /// The same buffer and options requirements as `gvz_render` apply.

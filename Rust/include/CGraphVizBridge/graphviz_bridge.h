@@ -31,9 +31,15 @@ const char *gvz_version(void);
 
 /* Renders UTF-8 DOT source to SVG. Never returns NULL. */
 GVZResult *gvz_render(const uint8_t *source, size_t length, const GVZRenderOptions *options);
-/* Preview. Same input policy and ownership as gvz_render. On success
-   returns UTF-8 json0, up to 16 MiB. The caller must validate geometry and
-   maximum_dimension. The SVG buffer is empty and SVG size is zero. */
+/* Lays UTF-8 DOT source out. Same input policy, engine precedence and ownership as
+   gvz_render, and never NULL. On success the layout JSON is a UTF-8 object of at most 16 MiB:
+     {"format": 1, "engine": name, "routes": bool, "clusters": bool,
+      "expected": [{"tail", "head", "tailPort"?, "headPort"?, "invisible", "routed", "edge"?}],
+      "layout": json0}
+   "expected" lists the edges of the parsed graph in source order. "edge" is the index in the
+   layout's "edges", absent if the engine deleted the edge.
+   All coordinates are finite, the bounds respect maximum_dimension, and a warning names every
+   visible edge without a route. The SVG is empty. The size is that of the bounds. */
 GVZResult *gvz_layout(const uint8_t *source, size_t length, const GVZRenderOptions *options);
 const uint8_t *gvz_result_layout_json(const GVZResult *result);
 size_t gvz_result_layout_json_length(const GVZResult *result);

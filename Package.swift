@@ -10,14 +10,21 @@ import PackageDescription
 let bridgeRelease = "bridge-v0.1.0"
 let bridgeChecksum = "a825289276e444c549a8c95b9a8c70fb081ebb63db2579a17a4e6cdd3aa5346e"
 
+// Whether that release exports `gvz_layout`. Set it to true together with the first release that
+// does. Until then only a local build enables `GraphvizEngine.layout`.
+let releaseHasLayout = false
+
 let localBridge = "Artifacts/CGraphVizBridge.xcframework"
-let bridge: Target = FileManager.default.fileExists(atPath: Context.packageDirectory + "/" + localBridge)
+let usesLocalBridge = FileManager.default.fileExists(atPath: Context.packageDirectory + "/" + localBridge)
+let bridge: Target = usesLocalBridge
     ? .binaryTarget(name: "CGraphVizBridge", path: localBridge)
     : .binaryTarget(
         name: "CGraphVizBridge",
         url: "https://github.com/ThorFuchs/Swift-GraphViz/releases/download/\(bridgeRelease)/CGraphVizBridge.xcframework.zip",
         checksum: bridgeChecksum
     )
+
+let bridgeSettings: [SwiftSetting] = usesLocalBridge || releaseHasLayout ? [.define("GRAPHVIZ_LAYOUT")] : []
 
 let package = Package(
     name: "Swift-GraphViz",
@@ -36,7 +43,7 @@ let package = Package(
             "CGraphVizBridge",
             .product(name: "VectorKit", package: "Swift-VectorKit"),
             .product(name: "DiagramKit", package: "Swift-DiagramKit"),
-        ]),
+        ], swiftSettings: bridgeSettings),
         .testTarget(name: "GraphVizTests", dependencies: ["GraphViz"]),
     ],
     swiftLanguageModes: [.v6]

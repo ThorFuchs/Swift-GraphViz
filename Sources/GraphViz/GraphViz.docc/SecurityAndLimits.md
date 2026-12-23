@@ -33,6 +33,16 @@ missing edge: `Warning: the edge c -> a:x could not be drawn and is missing
 from the SVG`. Invisible edges, patchwork (which draws no edges), graphs with
 `layers` or a `viewport`, and fdp's edges to clusters aren't checked.
 
+## Geometry
+
+``GraphvizEngine/layout(_:options:)`` applies the same input rules and limits.
+Every number is checked to be finite and within bounds, every reference to
+exist, and every edge of the source to be present, in the right direction and
+number; otherwise it throws ``GraphvizError/engine(_:)``. A visible edge
+without a route stays in the result and is named in
+``GraphvizLayoutResult/warnings``. Names, labels and `id` attributes come from
+the source unchanged: escape them before writing them into markup.
+
 ## Limits
 
 ``GraphvizEngine/maximumSourceLength`` is 1,000,000 UTF-8 bytes. A graph has at
