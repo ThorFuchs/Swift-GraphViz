@@ -1,0 +1,55 @@
+name: Consumer
+
+# Uses the package like an app: the newest release, this commit with the bridge built from source,
+# and this commit set back to the first bridge. Publishes nothing.
+on:
+  pull_request:
+    paths:
+      - .github/workflows/consumer.yml
+      - Package.swift
+      - Rust/**
+      - Scripts/check-consumer.sh
+      - Scripts/Consumer/**
+      - Scripts/set-bridge-release.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: consumer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  consumer:
+    name: Empty package on macOS and iOS
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Start the iOS simulator
+        run: |
+          simulator=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          print(next(d["udid"] for runtime, group in devices.items()
+                     if runtime.endswith("iOS-27-2") for d in group if d["name"] == "iPhone 17"))
+          ')
+          xcrun simctl bootstatus "$simulator" -b
+          echo "IOS_SIMULATOR=$simulator" >> "$GITHUB_ENV"
+      - name: Newest release
+        run: Scripts/check-consumer.sh published
+      - name: Rollback to the bridge without layouts
+        run: Scripts/check-consumer.sh rollback
+      - name: Build the bridge from source
+        run: |
+          rustup toolchain install 1.94.1 --profile minimal
+          rustup default 1.94.1
+          rustup target add aarch64-apple-darwin aarch64-apple-ios-sim
+          Scripts/build-xcframework.sh aarch64-apple-darwin aarch64-apple-ios-sim
+      - name: Bridge from source
+        run: Scripts/check-consumer.sh source

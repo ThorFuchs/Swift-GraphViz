@@ -51,6 +51,14 @@ Two known defects of dot with record ports remain: a flat edge to a field of a n
 
 [Swift-Graph-Graphics](https://github.com/ThorFuchs/Swift-Graph-Graphics/blob/main/Documentation/Profiles.md) is the first consumer: groups, ports, edge labels, cluster endpoints and constraints with all routing engines.
 
-## Not verified yet
+## In an empty package
 
-A clean consumer with the published binary. That needs the next bridge release; the sequence is in [RELEASING.md](../RELEASING.md).
+[`Scripts/check-consumer.sh`](../Scripts/check-consumer.sh) builds an empty package with empty caches and runs [the same tests](../Scripts/Consumer/ConsumerTests.swift) on macOS and the iOS simulator. The **Consumer** workflow runs it in three modes:
+
+| Mode | Package | Bridge | `layout` |
+| --- | --- | --- | --- |
+| `published` | newest release from GitHub | the asset it names | returns nodes, groups, ports, labels, loops and parallel edges; a missing route has a warning |
+| `source` | current commit | built from source | same |
+| `rollback` | current commit | `bridge-v0.1.0` | throws; `gvz_layout` isn't referenced; SVG, PDF and PNG work |
+
+The log of each run names the commit, the bridge, its checksum and its slices. The notices of the bridge are in [THIRD-PARTY.md](../THIRD-PARTY.md).
