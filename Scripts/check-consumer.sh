@@ -43,6 +43,8 @@ else
   sed -n 's/^let \(bridge[RC][a-z]* = .*\)$/\1/p; s/^let \(releaseHasLayout = .*\)$/\1/p' "$copy/Package.swift"
 fi
 
+# Not inside the here-document: the sh of macOS removes the quotes there.
+if [ -n "$layout" ]; then settings='.define("EXPECTS_LAYOUT")'; else settings=''; fi
 consumer="$work/consumer"
 mkdir -p "$consumer/Tests/ConsumerTests"
 cp "$root/Scripts/Consumer/ConsumerTests.swift" "$consumer/Tests/ConsumerTests/"
@@ -56,7 +58,7 @@ let package = Package(
     dependencies: [$dependency],
     targets: [
         .testTarget(name: "ConsumerTests", dependencies: [.product(name: "GraphViz", package: "Swift-GraphViz")],
-                    swiftSettings: [${layout:+.define("EXPECTS_LAYOUT")}]),
+                    swiftSettings: [$settings]),
     ]
 )
 EOF
