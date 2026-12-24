@@ -36,6 +36,13 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python3 Scripts/check-dependency-age.py
       - name: Check Python scripts
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile Scripts/*.py
+      - name: Switch the bridge back and forth
+        run: |
+          python3 Scripts/set-bridge-release.py bridge-v0.1.0 a825289276e444c549a8c95b9a8c70fb081ebb63db2579a17a4e6cdd3aa5346e
+          grep -q '^let releaseHasLayout = false$' Package.swift
+          python3 Scripts/set-bridge-release.py bridge-v0.2.0 32206ce71d7bb1e942303a3b7d9c35ca4579fe64ee9e8d0373c479bdaec3acbc
+          grep -q '^let releaseHasLayout = true$' Package.swift
+          git checkout Package.swift
       - name: Check shell scripts
         run: shellcheck Scripts/*.sh
       - name: Check the C exports match the header
