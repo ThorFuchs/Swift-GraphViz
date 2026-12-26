@@ -16,7 +16,7 @@ crate-type = ["staticlib"]
 graphviz-pure = "=1.2.0"
 graphviz-pure-core = "=1.2.0"
 graphviz-pure-parser = "=1.2.0"
-roxmltree = "=0.21.2"
+roxmltree = "=0.21.3"
 
 # The release profile of the Swift-VectorKit bridge: fat LTO and one codegen
 # unit keep the archive small; unwinding stays enabled because every FFI entry
